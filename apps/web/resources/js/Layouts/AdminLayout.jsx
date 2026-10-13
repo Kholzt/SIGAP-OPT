@@ -6,20 +6,18 @@ import {
     Bug,
     TrendingUp,
     MapPin,
-    BarChart3,
-    Settings,
-    HelpCircle,
-    LogOut,
-    Menu,
-    UserCircle,
-    Bell,
     Database,
     Map,
+    Search,
+    RefreshCw,
+    Menu,
+    UserCircle,
+    LogOut
 } from "lucide-react";
 import Sidebar from "@/Components/Sidebar";
 
 export default function AdminLayout({ children, currentTab = "Dashboard" }) {
-    const [sidebarOpen, setSidebarOpen] = useState(true);
+    const [sidebarOpen, setSidebarOpen] = useState(false);
     const user = usePage().props.auth?.user;
 
     const navItems = [
@@ -32,90 +30,84 @@ export default function AdminLayout({ children, currentTab = "Dashboard" }) {
     ];
 
     return (
-        <div className="h-screen bg-[#F8FAFC] flex text-slate-800 font-sans ">
-            <Sidebar
-                navItems={navItems}
-                currentTab={currentTab}
-                sidebarOpen={sidebarOpen}
-                setSidebarOpen={setSidebarOpen}
-            />
-
-            {/* Main Content Area */}
-            <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
-                {/* Header Navbar */}
-                <header className="py-4 bg-white border-b border-slate-200 px-6 flex items-center justify-between sticky top-0 z-30 shadow-xs">
-                    <div className="flex items-center gap-4">
-                        <button
-                            onClick={() => setSidebarOpen(!sidebarOpen)}
-                            className="p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition focus:outline-none"
-                            aria-label="Toggle Navigation"
-                        >
-                            <Menu className="w-5 h-5" />
-                        </button>
-                    </div>
-
-                    <div className="flex items-center gap-4">
-                        <button className="p-2 text-slate-400 hover:text-slate-600 relative rounded-full hover:bg-slate-100">
-                            <Bell className="w-5 h-5" />
-                            <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-rose-500 rounded-full"></span>
-                        </button>
-                        <div className="flex items-center gap-3 pl-4 border-l border-slate-200">
-                            <Dropdown>
-                                <Dropdown.Trigger>
-                                    <button data-testid="dropdown-user" className="flex items-center gap-3 focus:outline-none text-left hover:opacity-80 transition-opacity">
-                                        <div className="hidden sm:block">
-                                            <p className="text-sm font-bold text-slate-800 leading-none">
-                                                {user?.nama || "Admin Utama"}
-                                            </p>
-                                            <p className="text-[11px] font-semibold text-slate-400 tracking-wider uppercase mt-1">
-                                                DINAS PERTANIAN
-                                            </p>
-                                        </div>
-                                        <UserCircle className="w-9 h-9 text-slate-700 stroke-[1.5]" />
-                                    </button>
-                                </Dropdown.Trigger>
-                                <Dropdown.Content>
-                                    <Dropdown.Link href={route('profile.edit')}>
-                                        <div className="flex items-center gap-2">
-                                            <UserCircle className="w-4 h-4" />
-                                            Profil
-                                        </div>
-                                    </Dropdown.Link>
-                                    <Dropdown.Link href={route('logout')} method="post" as="button">
-                                        <div data-testid="dropdown-link-logout" className="flex items-center gap-2 text-rose-600 font-medium">
-                                            <LogOut className="w-4 h-4" />
-                                            Keluar
-                                        </div>
-                                    </Dropdown.Link>
-                                </Dropdown.Content>
-                            </Dropdown>
+        <div className="min-h-screen bg-slate-100 flex flex-col text-slate-800 font-sans p-4 sm:p-6 gap-4 sm:gap-6">
+            <header className="sticky top-4 sm:top-6 z-40 bg-white/90 backdrop-blur-md rounded-3xl shadow-sm border border-slate-200/50 px-4 sm:px-6 h-[72px] flex items-center justify-between shrink-0">
+                <div className="flex items-center gap-3 sm:gap-4">
+                    <button
+                        onClick={() => setSidebarOpen(!sidebarOpen)}
+                        className="p-2 -ml-2 rounded-xl text-slate-600 hover:bg-slate-100 lg:hidden focus:outline-none"
+                    >
+                        <Menu className="w-5 h-5" />
+                    </button>
+                    
+                    <div className="flex items-center gap-2 sm:gap-3">
+                        <div className="text-rose-500 bg-rose-50 p-2 rounded-xl">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M4 20h16" />
+                                <path d="M12 4l-8 16" />
+                                <path d="M12 4l8 16" />
+                                <path d="M8 12h8" />
+                            </svg>
                         </div>
+                        <h1 className="text-xl sm:text-2xl font-bold text-slate-900 hidden sm:block">
+                            {currentTab}
+                        </h1>
                     </div>
-                </header>
+                </div>
 
-                {/* Main Body */}
-                <main className="flex-1 p-6 lg:p-8">
+                <div className="flex items-center gap-2 sm:gap-4">
+                    <button className="p-2 sm:p-2.5 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-50 transition border border-slate-100 shadow-sm hidden md:block">
+                        <Search className="w-4 h-4" />
+                    </button>
+                    <button className="p-2 sm:p-2.5 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-50 transition border border-slate-100 shadow-sm hidden md:block">
+                        <RefreshCw className="w-4 h-4" />
+                    </button>
+
+                    <div className="flex items-center gap-3 sm:pl-4 md:border-l border-slate-200">
+                        <Dropdown>
+                            <Dropdown.Trigger>
+                                <button className="flex items-center gap-2 sm:gap-3 focus:outline-none text-left hover:opacity-80 transition-opacity bg-slate-50 px-2 sm:px-3 py-1.5 rounded-full border border-slate-100">
+                                    <UserCircle className="w-7 h-7 sm:w-8 sm:h-8 text-slate-700 stroke-[1.5]" />
+                                    <div className="hidden lg:block pr-2">
+                                        <p className="text-sm font-bold text-slate-800 leading-none">
+                                            {user?.nama || "Admin Utama"}
+                                        </p>
+                                        <p className="text-[11px] font-semibold text-slate-400 mt-1 truncate max-w-[120px]">
+                                            {user?.email || "admin@dinas.go.id"}
+                                        </p>
+                                    </div>
+                                </button>
+                            </Dropdown.Trigger>
+                            <Dropdown.Content>
+                                <Dropdown.Link href={route('profile.edit')}>
+                                    <div className="flex items-center gap-2">
+                                        <UserCircle className="w-4 h-4" />
+                                        Profil
+                                    </div>
+                                </Dropdown.Link>
+                                <Dropdown.Link href={route('logout')} method="post" as="button">
+                                    <div className="flex items-center gap-2 text-rose-600 font-medium">
+                                        <LogOut className="w-4 h-4" />
+                                        Keluar
+                                    </div>
+                                </Dropdown.Link>
+                            </Dropdown.Content>
+                        </Dropdown>
+                    </div>
+                </div>
+            </header>
+
+            <div className="flex-1 flex gap-4 sm:gap-6 relative">
+                <Sidebar
+                    navItems={navItems}
+                    currentTab={currentTab}
+                    sidebarOpen={sidebarOpen}
+                    setSidebarOpen={setSidebarOpen}
+                />
+
+                <main className="flex-1 w-full min-w-0 pb-10">
                     {children}
                 </main>
-
-                {/* Footer */}
-                <footer className="bg-white border-t border-slate-200 py-4 px-6 text-xs text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-2">
-                    <p>
-                        © 2025 AgriPredict GIS - Sistem Informasi Geografis &
-                        Prediksi OPT Nasional.
-                    </p>
-                    <div className="flex gap-4 font-medium text-slate-600">
-                        <a href="#" className="hover:underline">
-                            Syarat & Ketentuan
-                        </a>
-                        <a href="#" className="hover:underline">
-                            Kebijakan Privasi
-                        </a>
-                        <a href="#" className="hover:underline">
-                            Kontak Teknis
-                        </a>
-                    </div>
-                </footer>
             </div>
         </div>
     );

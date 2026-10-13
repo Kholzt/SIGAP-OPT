@@ -2,26 +2,65 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\DataSeranganService;
+use App\Services\KecamatanService;
 use App\Services\OPTService;
 use App\Services\StatusEndemisService;
-use Fruitcake\LaravelDebugbar\Facades\Debugbar;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 class DashboardController extends Controller
 {
-    public function __construct(protected OPTService $optService, protected StatusEndemisService $statusEndemisService) {}
+    public function __construct(
+        protected OPTService $optService, 
+        protected StatusEndemisService $statusEndemisService,
+        protected DataSeranganService $dataSeranganService,
+        protected KecamatanService $kecamatanService
+    ) {}
 
-    public function index()
+    public function index(Request $request)
     {
-        Debugbar::info('sd');
-        Debugbar::error('Error!');
-        Debugbar::warning('Watch out…');
-        Debugbar::addMessage('Another message', 'mylabel');
-        $countOPT = 0;
+        $currentYear = (int) $request->input('year', date('Y'));
+        $optId = $request->input('opt_id') ? (int) $request->input('opt_id') : null;
+        $musim = $request->input('musim') ?: null;
+        
+        $lastYear = $currentYear - 1;
+
+        $availableYears = $this->dataSeranganService->getAvailableYears();
+        $optList = $this->optService->getAllOPT(['id', 'nama_opt']);
+        $kecamatanList = $this->kecamatanService->getAllKecamatan();
+        
+        $statusMatrix = $this->statusEndemisService->getStatusMatrix3D();
+        $luasMatrix = $this->dataSeranganService->getLuasMatrix3D();
 
         return Inertia::render('dashboard/Dashboard', [
-            'countOPT' => $countOPT,
+            'all_kecamatan' => $kecamatanList,
+            'status_matrix' => $statusMatrix,
+            'luas_matrix' => $luasMatrix,
+            'filters' => [
+                'year' => $currentYear,
+                'opt_id' => $optId,
+                'musim' => $musim,
+                'available_years' => $availableYears,
+                'opt_list' => $optList,
+            ],
+            'kpi' => [
+                'total_serangan' => number_format($this->dataSeranganService->getTotalSeranganByYear($currentYear, $optId, $musim), 1, ',', '.'),
+                'kec_terdampak' => $this->dataSeranganService->getKecamatanTerdampakCountByYear($currentYear, $optId, $musim),
+                'opt_aktif' => $this->optService->getActiveOPTCount(),
+                'endemis_tinggi' => $this->statusEndemisService->getEndemisTinggiCount($currentYear, $optId, $musim),
+                'puncak_serangan' => $this->dataSeranganService->getPuncakSeranganBulanByYear($currentYear, $optId, $musim),
+                'prediksi_serangan' => '-', // Belum ada model Prediksi
+            ],
+            'tren_serangan' => [
+                'current_year' => $currentYear,
+                'last_year' => $lastYear,
+                'data_current' => $this->dataSeranganService->getTrendSeranganByYear($currentYear, $optId, $musim),
+                'data_last' => $this->dataSeranganService->getTrendSeranganByYear($lastYear, $optId, $musim),
+            ],
+            "kecamatan"=>$kecamatanList,
+            'endemic_distribution' => $this->statusEndemisService->getEndemicDistribution($currentYear, $optId, $musim),
+            'opt_distribution' => $this->dataSeranganService->getOptDistribution($currentYear, $musim),
         ]);
     }
 

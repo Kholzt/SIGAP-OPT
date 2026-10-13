@@ -12,6 +12,7 @@ export default function StatusEndemis({
     allOPT = [],
     musimList = [],
     statusMatrix = {},
+    luasMatrix = {},
     filters
 }) {
     const defaultOpt = filters?.selectedOpt ?? (allOPT.length > 0 ? allOPT[0].id : null);
@@ -28,9 +29,23 @@ export default function StatusEndemis({
                         selectedKecamatanId={se.selectedKecamatan}
                         selectedOPTId={se.selectedOpt}
                         statusMatrix={statusMatrix}
+                        luasMatrix={luasMatrix}
+                        defaultMode="endemis"
+                        showModeFilter
+                        hideModeSelector
+                        filters={{
+                            opt_list: allOPT,
+                            opt_id: se.selectedOpt,
+                            musim: se.selectedMusimTanaman
+                        }}
+                        onFilterChange={(key, val) => {
+                            if (key === 'kecamatan_id') se.setSelectedKecamatan(val);
+                            if (key === 'opt_id') se.setSelectedOpt(val);
+                            if (key === 'musim') se.setSelectedMusimTanaman(val);
+                        }}
                     />
 
-                    <FilterWilayahCard
+                    {/* <FilterWilayahCard
                         allKecamatan={allKecamatan}
                         allOPT={allOPT}
                         musimList={musimList}
@@ -46,7 +61,7 @@ export default function StatusEndemis({
                         selectedOPTName={
                             allOPT.find(o => String(o.id) === String(se.selectedOpt))?.nama_opt || "Data OPT"
                         }
-                    />
+                    /> */}
                 </div>
 
                 {/* Bottom Section - Klasifikasi Status Desa Table */}

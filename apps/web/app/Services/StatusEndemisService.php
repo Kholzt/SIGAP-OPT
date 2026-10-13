@@ -53,6 +53,20 @@ class StatusEndemisService
     }
 
     /**
+     * getStatusMatrix3D
+     * Format: [musim_tanaman][kecamatan_id][opt_id] => status
+     */
+    public function getStatusMatrix3D(): array
+    {
+        $statusRecords = $this->getAllStatusEndemis(['status', 'kecamatan_id', 'opt_id', 'musim_tanaman']);
+        $statusMatrix = [];
+        foreach ($statusRecords as $rec) {
+            $statusMatrix[$rec->musim_tanaman][$rec->kecamatan_id][$rec->opt_id] = $rec->status;
+        }
+        return $statusMatrix;
+    }
+
+    /**
      * calculateEndemicStatus
      *
      * @return void
@@ -236,5 +250,44 @@ class StatusEndemisService
         } else {
             return 'Aman';
         }
+    }
+
+    public function getEndemisTinggiCount(int $year, ?int $optId = null, ?string $musim = null): int
+    {
+        $shortYear = substr((string)$year, -2);
+        
+        return StatusEndemis::where('status', 'Endemis')
+            ->where(function($q) use ($year, $shortYear) {
+                $q->where('musim_tanaman', 'like', "%$year%")
+                  ->orWhere('musim_tanaman', 'like', "%$shortYear%");
+            })
+            ->when($optId, fn($q) => $q->where('opt_id', $optId))
+            ->when($musim === 'MK', fn($q) => $q->where('musim_tanaman', 'not like', '%/%'))
+            ->when($musim === 'MP', fn($q) => $q->where('musim_tanaman', 'like', '%/%'))
+            ->count();
+    }
+
+    public function getEndemicDistribution(int $year, ?int $optId = null, ?string $musim = null): array
+    {
+        $shortYear = substr((string)$year, -2);
+
+        $distribution = StatusEndemis::selectRaw('status, COUNT(*) as count')
+            ->where(function($q) use ($year, $shortYear) {
+                $q->where('musim_tanaman', 'like', "%$year%")
+                  ->orWhere('musim_tanaman', 'like', "%$shortYear%");
+            })
+            ->when($optId, fn($q) => $q->where('opt_id', $optId))
+            ->when($musim === 'MK', fn($q) => $q->where('musim_tanaman', 'not like', '%/%'))
+            ->when($musim === 'MP', fn($q) => $q->where('musim_tanaman', 'like', '%/%'))
+            ->groupBy('status')
+            ->pluck('count', 'status')
+            ->toArray();
+
+        return [
+            'Endemis' => $distribution['Endemis'] ?? 0,
+            'Sporadis' => $distribution['Sporadis'] ?? 0,
+            'Potensial' => $distribution['Potensial'] ?? 0,
+            'Aman' => $distribution['Aman'] ?? 0,
+        ];
     }
 }

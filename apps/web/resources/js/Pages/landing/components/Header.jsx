@@ -12,23 +12,7 @@ export default function Header({ activeTab, setActiveTab }) {
                 </Link>
 
                 {/* Navigation Tabs */}
-                <nav className="hidden md:flex items-center gap-8 h-16">
-                    {["Luas Serangan", "Puncak Serangan", "Status Endemis"].map(
-                        (tab) => (
-                            <button
-                                key={tab}
-                                onClick={() => setActiveTab(tab)}
-                                className={`h-full text-sm font-semibold flex items-center border-b-2 transition ${
-                                    activeTab === tab
-                                        ? "border-primary-600 text-primary-700"
-                                        : "border-transparent text-slate-500 hover:text-slate-900"
-                                }`}
-                            >
-                                {tab}
-                            </button>
-                        ),
-                    )}
-                </nav>
+                
             </div>
 
             <div className="flex items-center gap-4">

@@ -128,4 +128,124 @@ class DataSeranganService
         ];
 
     }
+
+    // --- Dashboard Methods ---
+    
+    public function getTotalSeranganByYear(int $year, ?int $optId = null, ?string $musim = null): float
+    {
+        return (float) HistoriSerangan::where('tahun', $year)
+            ->when($optId, fn($q) => $q->where('opt_id', $optId))
+            ->when($musim === 'MK', fn($q) => $q->where('musim_tanaman', 'not like', '%/%'))
+            ->when($musim === 'MP', fn($q) => $q->where('musim_tanaman', 'like', '%/%'))
+            ->sum('jumlah_serangan');
+    }
+
+    public function getKecamatanTerdampakCountByYear(int $year, ?int $optId = null, ?string $musim = null): int
+    {
+        return HistoriSerangan::where('tahun', $year)
+            ->where('jumlah_serangan', '>', 0)
+            ->when($optId, fn($q) => $q->where('opt_id', $optId))
+            ->when($musim === 'MK', fn($q) => $q->where('musim_tanaman', 'not like', '%/%'))
+            ->when($musim === 'MP', fn($q) => $q->where('musim_tanaman', 'like', '%/%'))
+            ->distinct('kecamatan_id')
+            ->count('kecamatan_id');
+    }
+
+    public function getPuncakSeranganBulanByYear(int $year, ?int $optId = null, ?string $musim = null): string
+    {
+        $data = HistoriSerangan::selectRaw('bulan, SUM(jumlah_serangan) as total')
+            ->where('tahun', $year)
+            ->when($optId, fn($q) => $q->where('opt_id', $optId))
+            ->when($musim === 'MK', fn($q) => $q->where('musim_tanaman', 'not like', '%/%'))
+            ->when($musim === 'MP', fn($q) => $q->where('musim_tanaman', 'like', '%/%'))
+            ->groupBy('bulan')
+            ->orderByDesc('total')
+            ->first();
+            
+        $namaBulan = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+        return $data ? $namaBulan[$data->bulan - 1] : '-';
+    }
+
+    public function getTrendSeranganByYear(int $year, ?int $optId = null, ?string $musim = null): array
+    {
+        $raw = HistoriSerangan::selectRaw('bulan, SUM(jumlah_serangan) as total')
+            ->where('tahun', $year)
+            ->when($optId, fn($q) => $q->where('opt_id', $optId))
+            ->when($musim === 'MK', fn($q) => $q->where('musim_tanaman', 'not like', '%/%'))
+            ->when($musim === 'MP', fn($q) => $q->where('musim_tanaman', 'like', '%/%'))
+            ->groupBy('bulan')
+            ->pluck('total', 'bulan');
+            
+        $trend = [];
+        for ($i = 1; $i <= 12; $i++) {
+            $trend[] = $raw->get($i) ?? 0;
+        }
+        return $trend;
+    }
+
+    public function getAvailableYears(): array
+    {
+        $years = HistoriSerangan::select('tahun')
+            ->distinct()
+            ->orderByDesc('tahun')
+            ->pluck('tahun')
+            ->toArray();
+            
+        // Make sure current year is in the list even if no data
+        $currentYear = (int) date('Y');
+        if (!in_array($currentYear, $years)) {
+            array_unshift($years, $currentYear);
+        }
+        
+        return $years;
+    }
+
+    public function getOptDistribution(int $year, ?string $musim = null): array
+    {
+        $data = HistoriSerangan::with('opt:id,nama_opt')
+            ->selectRaw('opt_id, SUM(jumlah_serangan) as total')
+            ->where('tahun', $year)
+            ->when($musim === 'MK', fn($q) => $q->where('musim_tanaman', 'not like', '%/%'))
+            ->when($musim === 'MP', fn($q) => $q->where('musim_tanaman', 'like', '%/%'))
+            ->groupBy('opt_id')
+            ->orderByDesc('total')
+            ->take(6)
+            ->get();
+            
+        $labels = [];
+        $values = [];
+        
+        foreach ($data as $item) {
+            $labels[] = $item->opt ? $item->opt->nama_opt : 'Unknown';
+            $values[] = (float) $item->total;
+        }
+        
+        return [
+            'labels' => $labels,
+            'values' => $values,
+        ];
+    }
+
+    /**
+     * getLuasMatrix3D
+     * Format: [musim_tanaman][kecamatan_id][opt_id] => luas
+     */
+    public function getLuasMatrix3D(): array
+    {
+        $histori = HistoriSerangan::select('kecamatan_id', 'opt_id', 'musim_tanaman', \Illuminate\Support\Facades\DB::raw('SUM(jumlah_serangan) as total_luas'))
+            ->groupBy('kecamatan_id', 'opt_id', 'musim_tanaman')
+            ->get();
+            
+        $luasMatrix = [];
+        foreach ($histori as $h) {
+            $musim = $h->musim_tanaman;
+            // Jika MK (4 digit tahun, misal 2020), ubah jadi 2 digit ("20") agar konsisten
+            if (is_numeric($musim) && strlen($musim) == 4) {
+                $musim = substr($musim, 2);
+            }
+            $luasMatrix[$musim][$h->kecamatan_id][$h->opt_id] = (float) $h->total_luas;
+        }
+        
+        return $luasMatrix;
+    }
 }

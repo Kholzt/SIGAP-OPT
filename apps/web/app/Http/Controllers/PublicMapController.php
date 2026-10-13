@@ -18,18 +18,15 @@ class PublicMapController extends Controller
         $allKecamatan  = Kecamatan::orderBy('nama_kecamatan', 'asc')->get();
         $allOPT        = $this->optService->getAllOPT();
         $musimList     = $this->statusEndemisService->getMusimList();
-        $statusRecords = $this->statusEndemisService->getAllStatusEndemis();
-        // Build status matrix: [ kecamatan_id => [ opt_id => status ] ]
-        $statusMatrix = [];
-        foreach ($statusRecords as $rec) {
-            $statusMatrix[$rec->kecamatan_id][$rec->opt_id] = $rec->status;
-        }
-
+        
+        $statusMatrix = $this->statusEndemisService->getStatusMatrix3D();
+        $luasMatrix   = $this->dataSerangan->getLuasMatrix3D();
         return Inertia::render('landing/Landing', [
             'allKecamatan' => $allKecamatan,
             'allOPT'       => $allOPT,
             'musimList'    => $musimList,
             'statusMatrix' => $statusMatrix,
+            'luasMatrix'   => $luasMatrix,
         ]);
     }
 

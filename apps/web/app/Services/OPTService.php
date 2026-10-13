@@ -43,4 +43,9 @@ class OPTService
     {
         return $opt->delete();
     }
+
+    public function getActiveOPTCount(): int
+    {
+        return OPT::count();
+    }
 }

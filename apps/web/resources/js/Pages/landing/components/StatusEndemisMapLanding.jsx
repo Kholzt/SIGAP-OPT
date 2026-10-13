@@ -7,11 +7,13 @@ export default function StatusEndemisMapLanding({
     allOPT = [],
     musimList = [],
     statusMatrix = {},
+    luasMatrix = {},
 }) {
     const [selectedKecamatan, setSelectedKecamatan] = useState("");
     const [selectedOPTId, setSelectedOPTId] = useState(
         allOPT.length > 0 ? allOPT[0].id : "",
     );
+    
     const [selectedMusim, setSelectedMusim] = useState(
         musimList.length > 0 ? musimList[0] : "2024/2025",
     );
@@ -26,24 +28,21 @@ export default function StatusEndemisMapLanding({
                 selectedKecamatanId={selectedKecamatan}
                 selectedOPTId={selectedOPTId}
                 statusMatrix={statusMatrix}
-            />
-
-            <FilterWilayahCard
-                allKecamatan={allKecamatan}
-                allOPT={allOPT}
-                musimList={musimList}
-                selectedKecamatan={selectedKecamatan}
-                setSelectedKecamatan={setSelectedKecamatan}
-                selectedOPTId={selectedOPTId}
-                setSelectedOPTId={setSelectedOPTId}
-                selectedMusim={selectedMusim}
-                setSelectedMusim={setSelectedMusim}
-            />
-
-            <LegendaStatusCard
-                selectedOPTName={
-                    selectedOPT ? selectedOPT.nama_opt : "Wereng Batang Coklat"
-                }
+                luasMatrix={luasMatrix}
+                defaultMode="endemis"
+                // hideModeSelector={true}
+                showModeFilter={true}
+                filterPosition="sidebar"
+                filters={{
+                    opt_list: allOPT,
+                    opt_id: selectedOPTId,
+                    musim: selectedMusim,
+                }}
+                onFilterChange={(key, val) => {
+                    if (key === "kecamatan_id") setSelectedKecamatan(val);
+                    if (key === "opt_id") setSelectedOPTId(val);
+                    if (key === "musim") setSelectedMusim(val);
+                }}
             />
         </div>
     );

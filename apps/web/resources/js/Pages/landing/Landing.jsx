@@ -17,6 +17,7 @@ export default function Landing({
     allOPT = [],
     musimList = [],
     statusMatrix = {},
+    luasMatrix = {},
 }) {
     const [activeTab, setActiveTab] = useState("Luas Serangan");
     const [desa, setDesa] = useState("Semua Desa");
@@ -54,6 +55,7 @@ export default function Landing({
                     allOPT={allOPT}
                     musimList={musimList}
                     statusMatrix={statusMatrix}
+                    luasMatrix={luasMatrix}
                 />
             </main>
         </div>

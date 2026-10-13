@@ -27,19 +27,15 @@ class StatusEndemisController extends Controller
         $allKecamatan   = $this->kecamatanService->getAllKecamatan(select: ['nama_kecamatan', 'id']);
         $allOPT         = $this->optService->getAllOPT(select: ['nama_opt', 'id']);
         $musimList      = $this->statusEndemisService->getMusimList();
-        $statusRecords  = $this->statusEndemisService->getAllStatusEndemis(select: ['status', 'kecamatan_id', 'opt_id']);
-
-        // Build status matrix: [ kecamatan_id => [ opt_id => status ] ]
-        $statusMatrix = [];
-        foreach ($statusRecords as $rec) {
-            $statusMatrix[$rec->kecamatan_id][$rec->opt_id] = $rec->status;
-        }
+        $statusMatrix = $this->statusEndemisService->getStatusMatrix3D();
+        $luasMatrix   = $this->dataSerangan->getLuasMatrix3D();
 
         return Inertia::render('status-endemis/StatusEndemis', [
             'allKecamatan' => $allKecamatan,
             'allOPT'       => $allOPT,
             'musimList'    => $musimList,
             'statusMatrix' => $statusMatrix,
+            'luasMatrix'   => $luasMatrix,
             "filters"=>[
                 "opt_id"        =>$opt_id,
                 "musim"         =>$musim,
