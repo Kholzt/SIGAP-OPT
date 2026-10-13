@@ -1,5 +1,5 @@
 import Pagination from "@/Components/Pagination";
-import { Pencil, Rows3Icon, Trash2 } from "lucide-react";
+import { Pencil, Trash2 } from "lucide-react";
 
 const BULAN_NAMES = [
     "Januari",
@@ -33,10 +33,10 @@ export default function DataSeranganTable({
                     <thead>
                         <tr className="bg-slate-50/70 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                             <th className="py-4 px-5 w-10 text-center">#</th>
-                            <th className="py-4 px-5">Bulan</th>
-                            <th className="py-4 px-5">Tahun</th>
+                            <th className="py-4 px-5">Periode</th>
+                            {/* <th className="py-4 px-5">Tahun</th> */}
                             <th className="py-4 px-5">Kecamatan</th>
-                            <th className="py-4 px-5">Musim Tanaman</th>
+                            <th className="py-4 px-5">Musim Tanam</th>
                             <th className="py-4 px-5">Luas Serangan (HA)</th>
                             <th className="py-4 px-5">Luas Puso (HA)</th>
                             <th className="py-4 px-5">Jenis OPT</th>
@@ -64,11 +64,11 @@ export default function DataSeranganTable({
                                     </td>
                                     <td className="py-4 px-5 text-slate-800 font-semibold">
                                         {BULAN_NAMES[row.bulan - 1] ??
-                                            row.bulan}
+                                            row.bulan} {row.tahun}
                                     </td>
-                                    <td className="py-4 px-5 text-slate-600">
+                                    {/* <td className="py-4 px-5 text-slate-600">
                                         {row.tahun}
-                                    </td>
+                                    </td> */}
                                     <td className="py-4 px-5 font-bold text-slate-900">
                                         {row.kecamatan?.nama_kecamatan ?? "-"}
                                     </td>
@@ -88,7 +88,7 @@ export default function DataSeranganTable({
                                         <div className="flex justify-end gap-2">
                                             <button
                                                 onClick={() =>
-                                                    onEdit(Rows3Icon)
+                                                    onEdit(row)
                                                 }
                                                 className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-primary-600 bg-primary-50 hover:bg-primary-100 rounded-lg transition"
                                             >

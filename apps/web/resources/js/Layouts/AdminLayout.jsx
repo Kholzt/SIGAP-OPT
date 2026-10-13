@@ -18,6 +18,32 @@ import Sidebar from "@/Components/Sidebar";
 
 export default function AdminLayout({ children, currentTab = "Dashboard" }) {
     const [sidebarOpen, setSidebarOpen] = useState(false);
+    const [isDesktopExpanded, setIsDesktopExpanded] = useState(() => {
+        if (typeof window !== "undefined") {
+            const saved = localStorage.getItem("admin_sidebar_expanded");
+            return saved !== null ? saved === "true" : true;
+        }
+        return true;
+    });
+
+    const toggleDesktopSidebar = (val) => {
+        setIsDesktopExpanded((prev) => {
+            const next = typeof val === "function" ? val(prev) : typeof val === "boolean" ? val : !prev;
+            if (typeof window !== "undefined") {
+                localStorage.setItem("admin_sidebar_expanded", String(next));
+            }
+            return next;
+        });
+    };
+
+    const toggleSidebar = () => {
+        if (typeof window !== "undefined" && window.innerWidth >= 1024) {
+            toggleDesktopSidebar();
+        } else {
+            setSidebarOpen((prev) => !prev);
+        }
+    };
+
     const user = usePage().props.auth?.user;
 
     const navItems = [
@@ -34,8 +60,14 @@ export default function AdminLayout({ children, currentTab = "Dashboard" }) {
             <header className="sticky top-4 sm:top-6 z-40 bg-white/90 backdrop-blur-md rounded-3xl shadow-sm border border-slate-200/50 px-4 sm:px-6 h-[72px] flex items-center justify-between shrink-0">
                 <div className="flex items-center gap-3 sm:gap-4">
                     <button
-                        onClick={() => setSidebarOpen(!sidebarOpen)}
-                        className="p-2 -ml-2 rounded-xl text-slate-600 hover:bg-slate-100 lg:hidden focus:outline-none"
+                        type="button"
+                        onClick={toggleSidebar}
+                        className="p-2 -ml-2 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none transition-colors"
+                        title={
+                            sidebarOpen || isDesktopExpanded
+                                ? "Ciutkan / Tutup Menu"
+                                : "Buka / Perluas Menu"
+                        }
                     >
                         <Menu className="w-5 h-5" />
                     </button>
@@ -103,6 +135,8 @@ export default function AdminLayout({ children, currentTab = "Dashboard" }) {
                     currentTab={currentTab}
                     sidebarOpen={sidebarOpen}
                     setSidebarOpen={setSidebarOpen}
+                    isDesktopExpanded={isDesktopExpanded}
+                    setIsDesktopExpanded={toggleDesktopSidebar}
                 />
 
                 <main className="flex-1 w-full min-w-0 pb-10">
