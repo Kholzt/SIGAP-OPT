@@ -23,25 +23,25 @@ Aplikasi ini berfokus pada desain monokrom berani (Slate/Hitam/Putih) yang disel
 - **Warning (Amber):** Digunakan pada peringatan waspada atau data medium-risk.
 
 ## 3. Spacing, Layout & Border Radius
-Desain aplikasi mengadopsi tampilan *Floating UI* (melayang), sudut bundar yang besar, dan batasan ketat pada efek bayangan/kaca (*glassmorphism*).
+Desain aplikasi mengadopsi tampilan *Adminator Dashboard* yang bersih, rapi, dengan sudut lengkung yang halus dan tegas (*subtle border-radius*).
 
-- **Global Scroll:** Menggunakan `min-h-screen` pada kontainer terluar untuk memungkinkan *scroll* alami pada jendela peramban, bukan *scroll* terisolasi di dalam kontainer utama.
-- **Radius Kecil & Menengah (`rounded-md` - `rounded-2xl`):** Elemen pendukung, *dropdown*, *form inputs*, tombol (*badges*), dan kontainer ikon kecil.
-- **Radius Utama (`rounded-3xl`):** Semua kartu konten utama, Sidebar, Header, dan Modal.
-- **Efek Melayang (Floating Component):** Tidak ada komponen (*sidebar*/*header*) yang menyentuh ujung layar secara mutlak. Selalu dibingkai dengan padding dan gap seragam (contoh: `p-4 sm:p-6` dan `gap-4 sm:gap-6`).
-- **Glassmorphism:** Sangat dibatasi sesuai aturan *anti-slop* (maksimal 1-2 elemen di layar) yaitu hanya pada elemen tetap/melayang di atas konten lain, seperti *sticky header* (`bg-white/90 backdrop-blur-md`) atau *overlay backdrop* modal/sidebar.
+- **Global Scroll:** Menggunakan `min-h-screen` pada kontainer terluar untuk memungkinkan *scroll* alami pada jendela peramban.
+- **Radius Tombol & Form Inputs (`rounded-md` ~ 6px):** Tombol aksi (*PrimaryButton*, *SecondaryButton*, *DangerButton*), field input, select filter, dan pagination item.
+- **Radius Kartu & Panel Konten (`rounded-lg` ~ 8px):** Semua kartu dashboard, panel master data, tabel, container peta, dan modal dialog.
+- **Radius Elemen Kecil (`rounded` / `rounded-sm` ~ 2-4px):** Badge status, kbd shortcut, dan tag kecil.
+- **Sidebar & Header:** Flush ke tepi layar (tidak mengambang/floating pill), sidebar *full-height* `h-screen border-r border-slate-200`, header `border-b border-slate-200`.
 
 ## 4. Komponen & Styling Pattern
 
 ### Navigation (Header & Sidebar)
-- **Header:** Mengambang merentang penuh (*full-width floating*) di bagian atas, berposisi `sticky`.
-- **Sidebar:** Model *compact floating pill* (`w-20 rounded-3xl`), diletakkan berdampingan dengan konten. Pada tampilan desktop ia bersifat `sticky` sejajar, sementara pada mobile ia menjadi *fixed drawer* yang melayang di atas *header* (`z-[60]`).
-- **Sidebar Menu (Active):** Status aktif tidak menggunakan warna terang, melainkan mode kontras tinggi (kotak `bg-slate-900 text-white rounded-2xl`).
+- **Header:** Menempel di bagian atas (`sticky top-0 bg-white border-b border-slate-200`), memuat breadcrumb, search, icon aksi, dan avatar user.
+- **Sidebar:** Flush di sisi kiri penuh (`h-screen border-r`), mendukung mode *expanded* (`w-64`) dan *compact* (`w-[72px]`).
+- **Sidebar Menu (Active):** Menggunakan aksen garis kiri biru (`border-l-[3px] border-primary-500 text-primary-600 bg-primary-50/60`).
 
 ### Data Cards (Dashboard & Panel)
-- **Standard Card:** `bg-white p-6 rounded-3xl border border-slate-100 shadow-sm`.
-- **Focal Point Card:** Direkomendasikan minimal ada 1 kartu ringkasan menggunakan mode gelap (`bg-slate-900 text-white`) dengan ikon latar belakang besar (*watermark*) untuk memberikan variasi visual dan titik berat fokus bagi pengguna.
-- **Stat Badges:** Label indikator angka/perubahan (misal `+12%`) dibuat dalam bentuk pil bulat yang terang (contoh: `bg-emerald-500/20 text-emerald-400 font-bold`).
+- **Standard Card:** `bg-white p-6 rounded-lg border border-slate-200 shadow-xs`.
+- **Focal Point Card:** Kartu ringkasan dengan mode gelap (`bg-slate-900 text-white rounded-lg shadow-xs`).
+- **Stat Badges:** Label indikator angka/perubahan (misal `+12%`) dibuat dalam bentuk badge ringkas (`rounded-md` atau `rounded-full`).
 
 ## 5. Implementasi & Dependencies
 - Menggunakan Tailwind CSS v4.

@@ -63,7 +63,7 @@ export default function AttackTrendChart() {
     };
 
     return (
-        <div className="lg:col-span-2 bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col">
+        <div className="lg:col-span-2 bg-white p-6 rounded-lg border border-slate-200 shadow-xs flex flex-col">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-4">
                 <h2 className="text-base font-bold text-slate-800">Tren Luas Serangan</h2>
                 

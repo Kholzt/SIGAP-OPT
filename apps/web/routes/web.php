@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CurahHujanController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DataSeranganController;
 use App\Http\Controllers\KecamatanController;
@@ -25,6 +26,15 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/data-serangan/import', [DataSeranganController::class, 'import'])->name('data-serangan.import');
     Route::put('/data-serangan/{data_serangan}', [DataSeranganController::class, 'update'])->name('data-serangan.update');
     Route::delete('/data-serangan/{data_serangan}', [DataSeranganController::class, 'destroy'])->name('data-serangan.destroy');
+
+    // CRUD: Data Curah Hujan
+    Route::get('/curah-hujan', [CurahHujanController::class, 'index'])->name('curah-hujan.index');
+    Route::post('/curah-hujan', [CurahHujanController::class, 'store'])->name('curah-hujan.store');
+    Route::post('/curah-hujan/import', [CurahHujanController::class, 'import'])->name('curah-hujan.import');
+    Route::get('/curah-hujan/export', [CurahHujanController::class, 'export'])->name('curah-hujan.export');
+    Route::get('/curah-hujan/template', [CurahHujanController::class, 'template'])->name('curah-hujan.template');
+    Route::put('/curah-hujan/{curah_hujan}', [CurahHujanController::class, 'update'])->name('curah-hujan.update');
+    Route::delete('/curah-hujan/{curah_hujan}', [CurahHujanController::class, 'destroy'])->name('curah-hujan.destroy');
 
     Route::get('/model-prediksi', [ModelPrediksiController::class, 'index'])->name('model-prediksi');
 

@@ -10,20 +10,15 @@ export default function SidebarMenu({
     as,
     isDesktopExpanded = true,
     onClick,
+    badge,
 }) {
     const isLogout = type === "logout";
 
-    // On mobile: always full row (w-full, flex items-center gap-3 px-3.5 py-2.5)
-    // On desktop: if isDesktopExpanded: full row. If !isDesktopExpanded: w-12 h-12 p-0 justify-center
-    const baseClass = isDesktopExpanded
-        ? "flex items-center gap-3 w-full px-3.5 py-2.5 rounded-2xl transition-all text-sm font-medium text-left"
-        : "flex items-center gap-3 w-full px-3.5 py-2.5 lg:w-12 lg:h-12 lg:p-0 lg:justify-center rounded-2xl transition-all text-sm font-medium text-left";
-
     const activeClass = isActive
-        ? "bg-slate-900 text-white shadow-sm font-semibold"
+        ? "text-primary-600 bg-primary-50/60 border-l-[3px] border-primary-500 font-semibold"
         : isLogout
-        ? "text-rose-500 hover:text-rose-700 hover:bg-rose-50"
-        : "text-slate-500 hover:text-slate-900 hover:bg-slate-100/80";
+        ? "text-slate-500 hover:text-rose-600 hover:bg-rose-50/60 border-l-[3px] border-transparent"
+        : "text-slate-500 hover:text-slate-800 hover:bg-slate-50 border-l-[3px] border-transparent";
 
     return (
         <Link
@@ -32,13 +27,19 @@ export default function SidebarMenu({
             as={as}
             title={name}
             onClick={onClick}
-            className={`${baseClass} ${activeClass}`}
+            className={`group flex items-center gap-3 w-full py-2.5 transition-colors duration-150 text-[13.5px] ${
+                isDesktopExpanded ? "px-5" : "px-5 lg:px-0 lg:justify-center"
+            } ${activeClass}`}
         >
             <Icon
-                className={`w-5 h-5 shrink-0 ${
-                    isDesktopExpanded ? "" : "lg:w-[22px] lg:h-[22px]"
-                } ${isActive ? "text-white" : ""}`}
-                strokeWidth={isActive ? 2.5 : 2}
+                className={`w-[18px] h-[18px] shrink-0 ${
+                    isActive
+                        ? "text-primary-500"
+                        : isLogout
+                        ? "text-slate-400 group-hover:text-rose-500"
+                        : "text-slate-400 group-hover:text-slate-600"
+                }`}
+                strokeWidth={isActive ? 2.2 : 1.8}
             />
             <span
                 className={`truncate ${
@@ -47,6 +48,11 @@ export default function SidebarMenu({
             >
                 {name}
             </span>
+            {badge && isDesktopExpanded && (
+                <span className="ml-auto text-[10px] font-bold uppercase tracking-wide bg-emerald-100 text-emerald-600 px-2 py-0.5 rounded-md">
+                    {badge}
+                </span>
+            )}
         </Link>
     );
 }

@@ -3,8 +3,8 @@ export default function SummaryCard({countAttacksThisMonth}) {
     return (
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             {/* Card 1 */}
-            <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex items-center gap-4 relative overflow-hidden">
-                <div className="w-12 h-12 rounded-2xl bg-teal-100/70 text-teal-700 flex items-center justify-center shrink-0">
+            <div className="bg-white rounded-lg p-5 border border-slate-200 shadow-xs flex items-center gap-4 relative overflow-hidden">
+                <div className="w-12 h-12 rounded-md bg-teal-100/70 text-teal-700 flex items-center justify-center shrink-0">
                     <Bug className="w-6 h-6" />
                 </div>
                 <div>
@@ -19,8 +19,8 @@ export default function SummaryCard({countAttacksThisMonth}) {
             </div>
 
             {/* Card 2 */}
-            <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex items-center gap-4 relative overflow-hidden">
-                <div className="w-12 h-12 rounded-2xl bg-rose-100/70 text-rose-700 flex items-center justify-center shrink-0">
+            <div className="bg-white rounded-lg p-5 border border-slate-200 shadow-xs flex items-center gap-4 relative overflow-hidden">
+                <div className="w-12 h-12 rounded-md bg-rose-100/70 text-rose-700 flex items-center justify-center shrink-0">
                     <AlertTriangle className="w-6 h-6" />
                 </div>
                 <div>
@@ -35,8 +35,8 @@ export default function SummaryCard({countAttacksThisMonth}) {
             </div>
 
             {/* Card 3 */}
-            <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex items-center gap-4 relative overflow-hidden">
-                <div className="w-12 h-12 rounded-2xl bg-primary-100/70 text-primary-700 flex items-center justify-center shrink-0">
+            <div className="bg-white rounded-lg p-5 border border-slate-200 shadow-xs flex items-center gap-4 relative overflow-hidden">
+                <div className="w-12 h-12 rounded-md bg-primary-100/70 text-primary-700 flex items-center justify-center shrink-0">
                     <Clock className="w-6 h-6" />
                 </div>
                 <div>

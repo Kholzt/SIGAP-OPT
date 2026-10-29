@@ -27,7 +27,7 @@ export default function DataSeranganForm({
             {/* Backdrop */}
             <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onClick={onClose} />
 
-            <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-2xl p-6 overflow-y-auto max-h-[90vh]">
+            <div className="relative bg-white rounded-lg shadow-xl w-full max-w-2xl p-6 overflow-y-auto max-h-[90vh]">
                 {/* Header */}
                 <div className="flex items-center justify-between mb-5">
                     <h2 className="text-lg font-bold text-slate-900">
@@ -36,7 +36,7 @@ export default function DataSeranganForm({
                     <button
                         type="button"
                         onClick={onClose}
-                        className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 transition"
+                        className="p-1.5 rounded-md hover:bg-slate-100 text-slate-500 transition"
                     >
                         <X className="w-5 h-5" />
                     </button>
@@ -52,7 +52,7 @@ export default function DataSeranganForm({
                             <select
                                 value={data.bulan}
                                 onChange={(e) => onChange('bulan', e.target.value)}
-                                className={`w-full px-4 py-2.5 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent transition ${
+                                className={`w-full px-4 py-2.5 text-sm border rounded-md focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent transition ${
                                     errors.bulan ? 'border-rose-400 bg-rose-50' : 'border-slate-200'
                                 }`}
                             >
@@ -78,7 +78,7 @@ export default function DataSeranganForm({
                                 placeholder="Contoh: 2024"
                                 min="1900"
                                 max="2100"
-                                className={`w-full px-4 py-2.5 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent transition ${
+                                className={`w-full px-4 py-2.5 text-sm border rounded-md focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent transition ${
                                     errors.tahun ? 'border-rose-400 bg-rose-50' : 'border-slate-200'
                                 }`}
                             />
@@ -95,7 +95,7 @@ export default function DataSeranganForm({
                             <select
                                 value={data.kecamatan_id}
                                 onChange={(e) => onChange('kecamatan_id', e.target.value)}
-                                className={`w-full px-4 py-2.5 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent transition ${
+                                className={`w-full px-4 py-2.5 text-sm border rounded-md focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent transition ${
                                     errors.kecamatan_id ? 'border-rose-400 bg-rose-50' : 'border-slate-200'
                                 }`}
                             >
@@ -117,7 +117,7 @@ export default function DataSeranganForm({
                             <select
                                 value={data.opt_id}
                                 onChange={(e) => onChange('opt_id', e.target.value)}
-                                className={`w-full px-4 py-2.5 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent transition ${
+                                className={`w-full px-4 py-2.5 text-sm border rounded-md focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent transition ${
                                     errors.opt_id ? 'border-rose-400 bg-rose-50' : 'border-slate-200'
                                 }`}
                             >
@@ -139,7 +139,7 @@ export default function DataSeranganForm({
                             <select
                                 value={data.musim_tanaman}
                                 onChange={(e) => onChange('musim_tanaman', e.target.value)}
-                                className={`w-full px-4 py-2.5 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent transition ${
+                                className={`w-full px-4 py-2.5 text-sm border rounded-md focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent transition ${
                                     errors.musim_tanaman ? 'border-rose-400 bg-rose-50' : 'border-slate-200'
                                 }`}
                             >
@@ -164,7 +164,7 @@ export default function DataSeranganForm({
                                 value={data.jumlah_serangan}
                                 onChange={(e) => onChange('jumlah_serangan', e.target.value)}
                                 placeholder="0.00"
-                                className={`w-full px-4 py-2.5 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent transition ${
+                                className={`w-full px-4 py-2.5 text-sm border rounded-md focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent transition ${
                                     errors.jumlah_serangan ? 'border-rose-400 bg-rose-50' : 'border-slate-200'
                                 }`}
                             />
@@ -185,7 +185,7 @@ export default function DataSeranganForm({
                                 value={data.luas_puso}
                                 onChange={(e) => onChange('luas_puso', e.target.value)}
                                 placeholder="0.00"
-                                className={`w-full px-4 py-2.5 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent transition ${
+                                className={`w-full px-4 py-2.5 text-sm border rounded-md focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent transition ${
                                     errors.luas_puso ? 'border-rose-400 bg-rose-50' : 'border-slate-200'
                                 }`}
                             />
@@ -200,14 +200,14 @@ export default function DataSeranganForm({
                         <button
                             type="button"
                             onClick={onClose}
-                            className="px-4 py-2 text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition"
+                            className="px-4 py-2 text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-md transition"
                         >
                             Batal
                         </button>
                         <button
                             type="submit"
                             disabled={processing}
-                            className="px-5 py-2 text-sm font-semibold text-white bg-primary-500 hover:bg-primary-600 rounded-xl transition disabled:opacity-60 flex items-center gap-2"
+                            className="px-5 py-2 text-sm font-semibold text-white bg-primary-500 hover:bg-primary-600 rounded-md transition disabled:opacity-60 flex items-center gap-2"
                         >
                             {processing ? 'Menyimpan...' : isCreate ? 'Simpan' : 'Perbarui'}
                         </button>

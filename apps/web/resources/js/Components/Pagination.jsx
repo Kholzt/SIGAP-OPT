@@ -49,7 +49,7 @@ export default function Pagination({ paginator }) {
                 <button
                     onClick={() => visit(paginator.prev_page_url)}
                     disabled={!paginator.prev_page_url}
-                    className="p-2 border border-slate-200 rounded-lg bg-white text-slate-400 hover:text-slate-600 transition disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="p-2 border border-slate-200 rounded-md bg-white text-slate-400 hover:text-slate-600 transition disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                     <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -59,7 +59,7 @@ export default function Pagination({ paginator }) {
                     <>
                         <button
                             onClick={() => visit(getPageUrl(1))}
-                            className="w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 flex items-center justify-center font-bold transition"
+                            className="w-8 h-8 rounded-md bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 flex items-center justify-center font-bold transition"
                         >
                             1
                         </button>
@@ -75,7 +75,7 @@ export default function Pagination({ paginator }) {
                     <button
                         key={page}
                         onClick={() => visit(getPageUrl(page))}
-                        className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold transition ${
+                        className={`w-8 h-8 rounded-md flex items-center justify-center font-bold transition ${
                             page === current_page
                                 ? "bg-primary-600 text-white shadow-sm"
                                 : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"
@@ -94,7 +94,7 @@ export default function Pagination({ paginator }) {
 
                         <button
                             onClick={() => visit(getPageUrl(last_page))}
-                            className="w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 flex items-center justify-center font-bold transition"
+                            className="w-8 h-8 rounded-md bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 flex items-center justify-center font-bold transition"
                         >
                             {last_page}
                         </button>
@@ -105,7 +105,7 @@ export default function Pagination({ paginator }) {
                 <button
                     onClick={() => visit(paginator.next_page_url)}
                     disabled={!paginator.next_page_url}
-                    className="p-2 border border-slate-200 rounded-lg bg-white text-slate-700 hover:bg-slate-50 transition disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="p-2 border border-slate-200 rounded-md bg-white text-slate-700 hover:bg-slate-50 transition disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                     <ChevronRight className="w-4 h-4" />
                 </button>

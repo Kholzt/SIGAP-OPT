@@ -15,15 +15,15 @@ export default function StatusEndemis({
     luasMatrix = {},
     filters
 }) {
-    const defaultOpt = filters?.selectedOpt ?? (allOPT.length > 0 ? allOPT[0].id : null);
-    const se = UseStatusEndemis({ ...(filters || {}), selectedOpt: defaultOpt });
+    const defaultOpt = filters?.opt_id ?? filters?.selectedOpt ?? (allOPT.length > 0 ? allOPT[0].id : null);
+    const se = UseStatusEndemis({ ...(filters || {}), opt_id: defaultOpt });
     return (
         <AdminLayout currentTab="Status Endemis">
             <Head title="Status Endemis" />
 
             <div className="space-y-8">
                 {/* GIS Interactive Satellite Map Container */}
-                <div className="relative h-[540px] md:h-[580px] w-full rounded-3xl overflow-hidden border border-slate-200/80 shadow-lg bg-slate-900 z-10">
+                <div className="relative h-[540px] md:h-[580px] w-full rounded-lg overflow-hidden border border-slate-200/80 shadow-md bg-slate-900 z-10">
                     <StatusEndemisMap
                         allKecamatan={allKecamatan}
                         selectedKecamatanId={se.selectedKecamatan}

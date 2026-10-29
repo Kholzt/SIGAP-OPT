@@ -1,16 +1,16 @@
 # Graph Report - SIGAP-TANI  (2026-10-13)
 
 ## Corpus Check
-- 311 files · ~167,462 words
+- 311 files · ~167,650 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1523 nodes · 1953 edges · 202 communities (110 shown, 92 thin omitted)
+- 1524 nodes · 1952 edges · 202 communities (111 shown, 91 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 5 edges (avg confidence: 0.58)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `aaf97175`
+- Built from commit: `66d5b6bb`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -37,13 +37,13 @@
 - StatusEndemisService
 - ML Data Preprocessing
 - validate.py
-- Database Seeders
+- Illuminate\Database\Seeder
 - DashboardController
 - ProfileController.php
 - Public Map Controller
 - Quick Reference
-- Prediction Model Controller
-- Peak Attack Controller
+- ModelPrediksiController
+- PuncakSeranganController
 - App Service Providers
 - Python ML Service
 - Custom CLI Commands
@@ -192,8 +192,8 @@
 - Dashboard.jsx
 - Panduan Sistem Peta (GIS Guide)
 - Inertia\Response
-- StoreKecamatanRequest
-- Illuminate\Support\Str
+- RegisteredUserController.php
+- DataSeranganController
 - DOCUMENTATION_POLICY.md
 
 ## God Nodes (most connected - your core abstractions)
@@ -227,23 +227,23 @@
 - **ML Forecasting Pipeline** — apps_ml_prd, apps_ml_fastapi, mysql_db [EXTRACTED 0.95]
 - **SIGAP-TANI System Architecture** — apps_web_laravel, apps_ml_fastapi, mysql_db, apps_web_vite [EXTRACTED 1.00]
 
-## Communities (202 total, 92 thin omitted)
+## Communities (202 total, 91 thin omitted)
 
 ### Community 0 - "User"
-Cohesion: 0.06
-Nodes (25): User, UserFactory, AuthenticationTest, EmailVerificationTest, PasswordConfirmationTest, PasswordResetTest, PasswordUpdateTest, RegistrationTest (+17 more)
+Cohesion: 0.05
+Nodes (26): User, UserFactory, DatabaseSeeder, AuthenticationTest, EmailVerificationTest, PasswordConfirmationTest, PasswordResetTest, PasswordUpdateTest (+18 more)
 
 ### Community 1 - "DeleteUserForm.jsx"
-Cohesion: 0.15
-Nodes (11): Checkbox(), DangerButton(), InputError(), InputLabel(), Modal(), PrimaryButton(), SecondaryButton(), GuestLayout() (+3 more)
+Cohesion: 0.09
+Nodes (16): ApplicationLogo(), Checkbox(), DangerButton(), Dropdown(), DropDownContext, InputError(), InputLabel(), Modal() (+8 more)
 
 ### Community 2 - "DataSerangan.jsx"
-Cohesion: 0.05
-Nodes (30): Alert(), ApplicationLogo(), Dropdown(), DropDownContext, NavLink(), Pagination(), ResponsiveNavLink(), Sidebar() (+22 more)
+Cohesion: 0.07
+Nodes (25): Alert(), Pagination(), Sidebar(), SidebarMenu(), BULAN_OPTIONS, EMPTY_FORM, useDataSerangan(), useSearch() (+17 more)
 
 ### Community 3 - "Illuminate\Foundation\Http\FormRequest"
-Cohesion: 0.09
-Nodes (6): DataSeranganController, ImportDataSeranganRequest, StoreDataSeranganRequest, StoreOptRequest, UpdateDataSeranganRequest, Illuminate\Foundation\Http\FormRequest
+Cohesion: 0.08
+Nodes (6): ImportDataSeranganRequest, StoreDataSeranganRequest, StoreKecamatanRequest, StoreOptRequest, UpdateDataSeranganRequest, Illuminate\Foundation\Http\FormRequest
 
 ### Community 4 - "composer.json"
 Cohesion: 0.04
@@ -274,40 +274,40 @@ Cohesion: 0.13
 Nodes (12): getStatusColor(), StatusBadge(), centerCoords, normalizeName(), StatusEndemisMap(), UseStatusEndemis(), Header(), StatusEndemisMapLanding() (+4 more)
 
 ### Community 11 - "Kecamatan"
-Cohesion: 0.13
-Nodes (6): KecamatanController, StatusEndemisController, UpdateKecamatanRequest, Kecamatan, KecamatanService, Illuminate\Support\Collection
+Cohesion: 0.15
+Nodes (6): KecamatanController, UpdateKecamatanRequest, Kecamatan, KecamatanService, Illuminate\Support\Collection, Illuminate\Support\Facades\DB
 
 ### Community 12 - "Controller"
-Cohesion: 0.14
-Nodes (11): AuthenticatedSessionController, EmailVerificationNotificationController, EmailVerificationPromptController, PasswordController, PasswordResetLinkController, RegisteredUserController, VerifyEmailController, Controller (+3 more)
+Cohesion: 0.17
+Nodes (9): EmailVerificationNotificationController, EmailVerificationPromptController, PasswordController, PasswordResetLinkController, VerifyEmailController, Controller, Illuminate\Auth\Events\Verified, Illuminate\Foundation\Auth\EmailVerificationRequest (+1 more)
 
 ### Community 13 - "Python Data Models"
 Cohesion: 0.17
 Nodes (11): HistoriSerangan, Kecamatan, ModelMetadata, Opt, Model untuk tabel model_metadata (menyimpan histori training & metrik model)., Model untuk tabel kecamatan., Model untuk tabel opt (Organisme Pengganggu Tanaman)., Model untuk tabel histori_serangan. (+3 more)
 
 ### Community 14 - "OPTService"
-Cohesion: 0.15
-Nodes (4): OptController, UpdateOptRequest, OPT, OPTService
+Cohesion: 0.14
+Nodes (5): OptController, UpdateOptRequest, OPT, OPTService, Inertia\Inertia
 
 ### Community 15 - "NewPasswordController.php"
-Cohesion: 0.24
-Nodes (7): Illuminate\Auth\Events\PasswordReset, Illuminate\Auth\Events\Registered, Illuminate\Support\Facades\Hash, Illuminate\Support\Facades\Password, Illuminate\Validation\Rules, Illuminate\Validation\Rules\Password, Illuminate\Validation\ValidationException
+Cohesion: 0.18
+Nodes (7): Illuminate\Auth\Events\Lockout, Illuminate\Auth\Events\PasswordReset, Illuminate\Support\Facades\Password, Illuminate\Support\Facades\RateLimiter, Illuminate\Support\Str, Illuminate\Validation\ValidationException, Pdo\Mysql
 
 ### Community 16 - "Laravel 13 Best Practices - Complete Guide"
 Cohesion: 0.01
 Nodes (136): 1. Architecture & Structure (CRITICAL), 2. Eloquent & Database (CRITICAL), 3. Controllers & Routing (HIGH), 4. Validation & Requests (HIGH), 5. Security (HIGH), 6. Performance (MEDIUM), 7. API Design (MEDIUM), API Resources for Response Transformation (+128 more)
 
 ### Community 17 - "Illuminate\Http\Request"
-Cohesion: 0.15
-Nodes (9): HandleInertiaRequests, Illuminate\Foundation\Application, Illuminate\Foundation\Configuration\Exceptions, Illuminate\Foundation\Configuration\Middleware, Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets, Illuminate\Http\Request, Inertia\Inertia, Inertia\Middleware (+1 more)
+Cohesion: 0.17
+Nodes (9): NewPasswordController, HandleInertiaRequests, Illuminate\Foundation\Application, Illuminate\Foundation\Configuration\Exceptions, Illuminate\Foundation\Configuration\Middleware, Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets, Illuminate\Http\Request, Inertia\Middleware (+1 more)
 
 ### Community 18 - "Excel Data Import"
 Cohesion: 0.22
 Nodes (9): HistoriSeranganImport, Maatwebsite\Excel\Concerns\Importable, Maatwebsite\Excel\Concerns\SkipsOnError, Maatwebsite\Excel\Concerns\SkipsOnFailure, Maatwebsite\Excel\Concerns\ToModel, Maatwebsite\Excel\Concerns\WithHeadingRow, Maatwebsite\Excel\Concerns\WithValidation, Maatwebsite\Excel\Validators\Failure (+1 more)
 
 ### Community 19 - "StatusEndemisService"
-Cohesion: 0.15
-Nodes (6): StatusEndemis, StatusEndemisService, Illuminate\Database\Eloquent\Model, Illuminate\Foundation\Inspiring, Illuminate\Support\Facades\Artisan, Illuminate\Support\Facades\DB
+Cohesion: 0.13
+Nodes (6): StatusEndemisController, StatusEndemis, StatusEndemisService, Illuminate\Database\Eloquent\Model, Illuminate\Foundation\Inspiring, Illuminate\Support\Facades\Artisan
 
 ### Community 20 - "ML Data Preprocessing"
 Cohesion: 0.22
@@ -317,13 +317,13 @@ Nodes (8): OptDataPreprocessor, prepare_opt_dataset(), Modul Preprocessing dan F
 Cohesion: 0.16
 Nodes (19): counter_signal_paragraphs(), has_counter_signal(), _prose_paragraphs(), Structural detection of counter-signal passages in rule bodies. A counter-…, Split body into paragraphs, treating fenced code blocks as opaque., Return prose paragraphs that open with a counter-signal marker. Paragraphs…, extract(), first_paragraph() (+11 more)
 
-### Community 22 - "Database Seeders"
-Cohesion: 0.25
-Nodes (5): DatabaseSeeder, KecamatanSeeder, OPTSeeder, Illuminate\Database\Console\Seeds\WithoutModelEvents, Illuminate\Database\Seeder
+### Community 22 - "Illuminate\Database\Seeder"
+Cohesion: 0.38
+Nodes (3): KecamatanSeeder, OPTSeeder, Illuminate\Database\Seeder
 
 ### Community 24 - "ProfileController.php"
-Cohesion: 0.14
-Nodes (9): ProfileController, ProfileUpdateRequest, Illuminate\Auth\Events\Lockout, Illuminate\Contracts\Auth\MustVerifyEmail, Illuminate\Contracts\Validation\ValidationRule, Illuminate\Support\Facades\Auth, Illuminate\Support\Facades\RateLimiter, Illuminate\Support\Facades\Redirect (+1 more)
+Cohesion: 0.18
+Nodes (6): ProfileController, ProfileUpdateRequest, Illuminate\Contracts\Auth\MustVerifyEmail, Illuminate\Contracts\Validation\ValidationRule, Illuminate\Support\Facades\Redirect, Illuminate\Validation\Rule
 
 ### Community 26 - "Quick Reference"
 Cohesion: 0.10
@@ -426,8 +426,8 @@ Cohesion: 0.25
 Nodes (7): About Laravel, Agentic Development, Code of Conduct, Contributing, Learning Laravel, License, Security Vulnerabilities
 
 ### Community 66 - "📅 Log Aktivitas & Konteks Saat Ini"
-Cohesion: 0.22
-Nodes (8): [2026-08-28] - Implementasi Auth, Standarisasi UI & Navbar Admin, [2026-09-27] - Refaktor Arsitektur Dashboard (UI & Service Pattern), [2026-09-27] (Sesi 2) - Sinkronisasi Data Historis (Luas) & Prediksi (Endemis) pada Peta, [2026-10-13] - Refaktor & Peningkatan Sidebar (Desktop Full/Compact & Mobile Full Drawer), 🏗 Arsitektur & Aturan Kode (Code Conventions), 📅 Log Aktivitas & Konteks Saat Ini, Project Context & Session Log, 🛠 Tech Stack & Environment
+Cohesion: 0.20
+Nodes (9): [2026-08-28] - Implementasi Auth, Standarisasi UI & Navbar Admin, [2026-09-27] - Refaktor Arsitektur Dashboard (UI & Service Pattern), [2026-09-27] (Sesi 2) - Sinkronisasi Data Historis (Luas) & Prediksi (Endemis) pada Peta, [2026-10-13] - Refaktor & Peningkatan Sidebar (Desktop Full/Compact & Mobile Full Drawer), [2026-10-13] (Sesi 2) - Redesign Gaya Adminator (Sidebar & Navbar), 🏗 Arsitektur & Aturan Kode (Code Conventions), 📅 Log Aktivitas & Konteks Saat Ini, Project Context & Session Log (+1 more)
 
 ### Community 67 - "Good Example"
 Cohesion: 0.29
@@ -578,28 +578,32 @@ Cohesion: 0.17
 Nodes (11): 1. Format Data Utama (3D Matrix), 2. Perbedaan Kunci Musim (Musim Keys), 3. Logika Peta (Frontend: `StatusEndemisMap.jsx`), 4. Penjelasan Kode `StatusEndemisMap.jsx`, 5. Alur Controller, A. Input Filter, B. Pemisahan Kunci Pencarian (`findKey`), C. State Rendering (React `useMemo`) (+3 more)
 
 ### Community 198 - "Inertia\Response"
-Cohesion: 0.25
-Nodes (3): ConfirmablePasswordController, NewPasswordController, Inertia\Response
+Cohesion: 0.31
+Nodes (4): AuthenticatedSessionController, ConfirmablePasswordController, Illuminate\Support\Facades\Auth, Inertia\Response
+
+### Community 199 - "RegisteredUserController.php"
+Cohesion: 0.22
+Nodes (5): RegisteredUserController, Illuminate\Auth\Events\Registered, Illuminate\Support\Facades\Hash, Illuminate\Validation\Rules, Illuminate\Validation\Rules\Password
 
 ## Knowledge Gaps
-- **643 isolated node(s):** `$schema`, `name`, `type`, `description`, `laravel` (+638 more)
+- **644 isolated node(s):** `$schema`, `name`, `type`, `description`, `laravel` (+639 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **92 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **91 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `User` connect `User` to `ProfileController.php`, `Controller`, `Database Seeders`, `NewPasswordController.php`?**
+- **Why does `User` connect `User` to `ProfileController.php`, `RegisteredUserController.php`?**
   _High betweenness centrality (0.017) - this node is a cross-community bridge._
-- **Why does `Controller` connect `Controller` to `Illuminate\Foundation\Http\FormRequest`, `Inertia\Response`, `Kecamatan`, `OPTService`, `NewPasswordController.php`, `Illuminate\Http\Request`, `DashboardController`, `ProfileController.php`, `Public Map Controller`, `Prediction Model Controller`, `Peak Attack Controller`?**
+- **Why does `Controller` connect `Controller` to `Inertia\Response`, `RegisteredUserController.php`, `DataSeranganController`, `Kecamatan`, `OPTService`, `NewPasswordController.php`, `Illuminate\Http\Request`, `StatusEndemisService`, `DashboardController`, `ProfileController.php`, `Public Map Controller`, `ModelPrediksiController`, `PuncakSeranganController`?**
   _High betweenness centrality (0.013) - this node is a cross-community bridge._
 - **Why does `Laravel 13 Best Practices - Complete Guide` connect `Laravel 13 Best Practices - Complete Guide` to `Good Example`, `Good Example`, `Good Example`, `Categories`, `Overview`?**
   _High betweenness centrality (0.009) - this node is a cross-community bridge._
 - **What connects `$schema`, `name`, `type` to the rest of the system?**
-  _643 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _644 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `User` be split into smaller, more focused modules?**
-  _Cohesion score 0.056051587301587304 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05336951605608322 - nodes in this community are weakly interconnected._
 - **Should `DeleteUserForm.jsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.14714714714714713 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09176470588235294 - nodes in this community are weakly interconnected._
 - **Should `DataSerangan.jsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.05222734254992319 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.070578231292517 - nodes in this community are weakly interconnected._

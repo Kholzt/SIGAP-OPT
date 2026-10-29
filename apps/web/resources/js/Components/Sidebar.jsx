@@ -1,6 +1,7 @@
 import React from "react";
+import { Link, usePage } from "@inertiajs/react";
 import SidebarMenu from "@/Components/SidebarMenu";
-import { HelpCircle, LogOut, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { HelpCircle, LogOut, ChevronLeft, ChevronRight, X, ChevronsUpDown } from "lucide-react";
 
 export default function Sidebar({
     navItems,
@@ -10,17 +11,16 @@ export default function Sidebar({
     isDesktopExpanded = true,
     setIsDesktopExpanded,
 }) {
-    // Mobile: full floating drawer
-    const mobileClasses = sidebarOpen
-        ? "translate-x-0 shadow-2xl fixed inset-y-4 left-4 right-4 sm:right-auto sm:w-80 h-[calc(100vh-2rem)]"
-        : "-translate-x-[150%] fixed inset-y-4 left-4 right-4 sm:right-auto sm:w-80 h-[calc(100vh-2rem)]";
+    const user = usePage().props.auth?.user;
 
-    // Desktop: sticky alongside content, width based on isDesktopExpanded
-    const desktopClasses = `lg:translate-x-0 lg:shadow-sm lg:sticky lg:top-[7.5rem] lg:h-[calc(100vh-9rem)] lg:flex ${
-        isDesktopExpanded ? "lg:w-64" : "lg:w-20"
+    const mobileClasses = sidebarOpen
+        ? "translate-x-0 shadow-2xl fixed inset-y-0 left-0 w-[280px] sm:w-64"
+        : "-translate-x-full fixed inset-y-0 left-0 w-[280px] sm:w-64";
+
+    const desktopClasses = `lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen lg:flex ${
+        isDesktopExpanded ? "lg:w-64" : "lg:w-[72px]"
     }`;
 
-    // Group navItems by groupName
     const groupedNav = navItems.reduce((acc, item) => {
         const group = item.groupName || "Menu";
         if (!acc[group]) acc[group] = [];
@@ -28,87 +28,88 @@ export default function Sidebar({
         return acc;
     }, {});
 
+    const userInitials = (user?.nama || "AU")
+        .split(" ")
+        .map((w) => w[0])
+        .join("")
+        .slice(0, 2)
+        .toUpperCase();
+
     return (
         <>
-            {/* Mobile Backdrop Overlay */}
             {sidebarOpen && (
                 <div
-                    className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-[55] lg:hidden transition-opacity duration-300"
+                    className="fixed inset-0 bg-slate-900/30 backdrop-blur-[2px] z-[55] lg:hidden transition-opacity duration-200"
                     onClick={() => setSidebarOpen(false)}
                 />
             )}
 
             <aside
-                className={`shrink-0 bg-white rounded-3xl flex flex-col justify-between transition-all duration-300 z-[60] lg:z-40 border border-slate-200/60 p-4 sm:p-5 ${
-                    isDesktopExpanded ? "lg:p-4" : "lg:py-5 lg:px-2"
-                } ${mobileClasses} ${desktopClasses}`}
+                className={`shrink-0 bg-white border-r border-slate-200 flex flex-col justify-between transition-all duration-200 ease-out z-[60] lg:z-40 overflow-hidden ${mobileClasses} ${desktopClasses}`}
             >
-                {/* Mobile Header: Brand & Close Button */}
-                <div className="flex items-center justify-between w-full pb-4 mb-2 border-b border-slate-100 lg:hidden shrink-0">
-                    <div className="flex items-center gap-3">
-                        <div className="text-rose-500 bg-rose-50 p-2 rounded-xl">
-                            <svg
-                                width="20"
-                                height="20"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="2.5"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                            >
-                                <path d="M4 20h16" />
-                                <path d="M12 4l-8 16" />
-                                <path d="M12 4l8 16" />
-                                <path d="M8 12h8" />
-                            </svg>
-                        </div>
-                        <div>
-                            <span className="font-bold text-slate-900 text-sm block leading-tight">
-                                SIGAP-TANI
-                            </span>
-                            <span className="text-[11px] font-semibold text-slate-400">
-                                Panel Navigasi
-                            </span>
-                        </div>
+                {/* Sidebar Header: Brand */}
+                <div className={`shrink-0 flex items-center h-16 border-b border-slate-100 ${
+                    isDesktopExpanded ? "px-5 gap-3" : "px-5 gap-3 lg:px-0 lg:justify-center"
+                }`}>
+                    <div className="w-9 h-9 rounded-md bg-primary-600 flex items-center justify-center shrink-0">
+                        <svg
+                            width="18"
+                            height="18"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="white"
+                            strokeWidth="2.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                        >
+                            <path d="M4 20h16" />
+                            <path d="M12 4l-8 16" />
+                            <path d="M12 4l8 16" />
+                            <path d="M8 12h8" />
+                        </svg>
                     </div>
+                    <div className={`flex flex-col min-w-0 ${isDesktopExpanded ? "" : "lg:hidden"}`}>
+                        <span className="font-bold text-slate-900 text-sm leading-tight truncate">
+                            SIGAP-TANI
+                        </span>
+                        <span className="text-[10.5px] font-medium text-slate-400 leading-tight">
+                            v1.0 · preview
+                        </span>
+                    </div>
+
+                    {/* Mobile Close */}
                     <button
                         type="button"
                         onClick={() => setSidebarOpen(false)}
-                        className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-xl transition-colors focus:outline-none"
-                        title="Tutup Menu"
+                        className="ml-auto p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition-colors lg:hidden"
                         aria-label="Tutup Menu"
                     >
-                        <X className="w-5 h-5" />
+                        <X className="w-4 h-4" />
                     </button>
                 </div>
 
-                {/* Main Navigation (Scrollable) */}
-                <div className="flex-1 w-full overflow-y-auto overflow-x-hidden py-1">
-                    <nav className="w-full flex flex-col gap-3">
+                {/* Navigation */}
+                <div className="flex-1 overflow-y-auto overflow-x-hidden py-4">
+                    <nav className="flex flex-col">
                         {Object.entries(groupedNav).map(([group, items], groupIndex) => (
-                            <div key={group} className="w-full flex flex-col gap-1.5">
-                                {/* Group Title in Expanded / Mobile mode */}
+                            <div key={group} className="mb-1">
+                                {/* Group label */}
                                 <div
-                                    className={`px-3 py-1 ${
+                                    className={`px-5 pt-3 pb-2 ${
                                         isDesktopExpanded ? "" : "lg:hidden"
-                                    }`}
+                                    } ${groupIndex > 0 ? "mt-2" : ""}`}
                                 >
-                                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                                    <span className="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-slate-400 select-none">
                                         {group}
                                     </span>
                                 </div>
 
-                                {/* Divider for Collapsed Desktop mode */}
+                                {/* Compact mode divider */}
                                 {!isDesktopExpanded && groupIndex > 0 && (
-                                    <div className="hidden lg:block w-8 mx-auto border-t border-slate-100 my-1" />
+                                    <div className="hidden lg:block w-8 mx-auto border-t border-slate-100 my-2" />
                                 )}
 
-                                <div
-                                    className={`flex flex-col gap-1.5 w-full ${
-                                        isDesktopExpanded ? "" : "lg:items-center"
-                                    }`}
-                                >
+                                <div className={`flex flex-col ${isDesktopExpanded ? "" : "lg:items-center"}`}>
                                     {items.map((item) => (
                                         <SidebarMenu
                                             key={item.name}
@@ -118,6 +119,7 @@ export default function Sidebar({
                                             isActive={currentTab === item.name}
                                             isDesktopExpanded={isDesktopExpanded}
                                             onClick={() => setSidebarOpen(false)}
+                                            badge={item.badge}
                                         />
                                     ))}
                                 </div>
@@ -126,59 +128,43 @@ export default function Sidebar({
                     </nav>
                 </div>
 
-                {/* Footer Section: Bantuan, Keluar & Desktop Toggle */}
-                <div
-                    className={`w-full flex flex-col gap-2 pt-3 border-t border-slate-100 shrink-0 ${
-                        isDesktopExpanded ? "" : "lg:items-center"
-                    }`}
-                >
-                    <SidebarMenu
-                        type="default"
-                        name="Bantuan"
-                        isActive={false}
-                        Icon={HelpCircle}
-                        href="#"
-                        isDesktopExpanded={isDesktopExpanded}
-                        onClick={() => setSidebarOpen(false)}
-                    />
-                    <SidebarMenu
-                        type="logout"
-                        name="Keluar"
-                        isActive={false}
-                        Icon={LogOut}
-                        href={route("logout")}
-                        method="post"
-                        as="button"
-                        isDesktopExpanded={isDesktopExpanded}
-                        onClick={() => setSidebarOpen(false)}
-                    />
-
-                    {/* Desktop Collapse / Expand Toggle Button */}
-                    {setIsDesktopExpanded && (
-                        <button
-                            type="button"
-                            onClick={() => setIsDesktopExpanded((prev) => !prev)}
-                            className={`hidden lg:flex items-center rounded-2xl text-slate-400 hover:text-slate-700 hover:bg-slate-50 transition-all ${
-                                isDesktopExpanded
-                                    ? "gap-3 w-full px-3.5 py-2.5 text-xs font-semibold"
-                                    : "justify-center w-12 h-12"
-                            }`}
-                            title={
-                                isDesktopExpanded
-                                    ? "Ciutkan Sidebar"
-                                    : "Perluas Sidebar"
-                            }
+                {/* Footer: User Profile */}
+                <div className={`shrink-0 border-t border-slate-100 ${
+                    isDesktopExpanded ? "p-4" : "p-4 lg:p-2"
+                }`}>
+                    {/* Compact mode: icon-only logout */}
+                    <div className={`${isDesktopExpanded ? "hidden" : "hidden lg:flex"} justify-center`}>
+                        <Link
+                            href={route("logout")}
+                            method="post"
+                            as="button"
+                            title="Keluar"
+                            className="w-10 h-10 flex items-center justify-center rounded-md text-slate-400 hover:text-rose-500 hover:bg-rose-50 transition-colors"
                         >
-                            {isDesktopExpanded ? (
-                                <>
-                                    <ChevronLeft className="w-5 h-5 shrink-0" />
-                                    <span className="truncate">Ciutkan Menu</span>
-                                </>
-                            ) : (
-                                <ChevronRight className="w-5 h-5" />
-                            )}
-                        </button>
-                    )}
+                            <LogOut className="w-[18px] h-[18px]" />
+                        </Link>
+                    </div>
+
+                    {/* Expanded mode: full user card */}
+                    <div className={`${isDesktopExpanded ? "" : "lg:hidden"}`}>
+                        <Link
+                            href={route("profile.edit")}
+                            className="flex items-center gap-3 w-full rounded-md p-2 -m-1 hover:bg-slate-50 transition-colors group"
+                        >
+                            <div className="w-9 h-9 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center text-xs font-bold shrink-0 ring-2 ring-white">
+                                {userInitials}
+                            </div>
+                            <div className="flex-1 min-w-0">
+                                <p className="text-[13px] font-semibold text-slate-800 truncate leading-tight">
+                                    {user?.nama || "Admin Utama"}
+                                </p>
+                                <p className="text-[11px] text-slate-400 truncate leading-tight mt-0.5">
+                                    admin
+                                </p>
+                            </div>
+                            <ChevronsUpDown className="w-4 h-4 text-slate-300 group-hover:text-slate-400 shrink-0 transition-colors" />
+                        </Link>
+                    </div>
                 </div>
             </aside>
         </>

@@ -12,7 +12,7 @@ export default function FilterWilayahCard({
     setSelectedMusim,
 }) {
     return (
-        <div className="absolute top-5 left-5 z-[1000] w-72 sm:w-80 bg-white/90 backdrop-blur-md p-5 rounded-2xl shadow-xl border border-white/50 space-y-3.5">
+        <div className="absolute top-5 left-5 z-[1000] w-72 sm:w-80 bg-white/95 backdrop-blur-md p-5 rounded-lg shadow-xl border border-slate-100 space-y-3.5">
             <div>
                 <h3 className="text-sm font-bold text-slate-900">
                     Filter Wilayah
@@ -27,7 +27,7 @@ export default function FilterWilayahCard({
                     <select
                         value={selectedKecamatan}
                         onChange={(e) => setSelectedKecamatan(e.target.value)}
-                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-primary-500 shadow-sm cursor-pointer"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-md px-3.5 py-2.5 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-primary-500 shadow-sm cursor-pointer"
                     >
                         <option value="">Semua Kecamatan</option>
                         {allKecamatan.map((k) => (
@@ -42,7 +42,7 @@ export default function FilterWilayahCard({
                     <select
                         value={selectedOPTId}
                         onChange={(e) => setSelectedOPTId(e.target.value)}
-                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-primary-500 shadow-sm cursor-pointer"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-md px-3.5 py-2.5 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-primary-500 shadow-sm cursor-pointer"
                     >
                         {allOPT.map((o, i) => (
                             <option key={o.id} value={o.id}>
@@ -56,7 +56,7 @@ export default function FilterWilayahCard({
                     <select
                         value={selectedMusim}
                         onChange={(e) => setSelectedMusim(e.target.value)}
-                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-primary-500 shadow-sm cursor-pointer"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-md px-3.5 py-2.5 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-primary-500 shadow-sm cursor-pointer"
                     >
                         {musimList.map((m) => (
                             <option key={m} value={m}>

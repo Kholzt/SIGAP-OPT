@@ -1,24 +1,34 @@
 import React from "react";
 import { Download } from "lucide-react";
 import StatusBadge from "../../../Components/StatusBadge";
+import { resolveMusimKey } from "../../../Components/StatusEndemisMap";
 
 export default function StatusEndemisTable({
     allKecamatan = [],
     allOPT = [],
     selectedKecamatan = "",
-    selectedMusim = "2024/2025",
+    selectedMusim = "",
     statusMatrix = {},
 }) {
+    const effectiveMusim = resolveMusimKey(statusMatrix, selectedMusim);
+
     const filteredKecamatans = selectedKecamatan
         ? allKecamatan.filter((k) => String(k.id) === String(selectedKecamatan))
         : allKecamatan;
+
+    const getStatus = (kecId, optId) => {
+        if (effectiveMusim && statusMatrix[effectiveMusim]?.[kecId]?.[optId]) {
+            return statusMatrix[effectiveMusim][kecId][optId];
+        }
+        return statusMatrix[kecId]?.[optId] || "Aman";
+    };
 
     const handleExport = () => {
         const headers = ["Nama Kecamatan", ...allOPT.map((o) => o.nama_opt)];
         const rows = filteredKecamatans.map((kec) => {
             const rowData = [kec.nama_kecamatan];
             allOPT.forEach((o) => {
-                const st = statusMatrix[kec.id]?.[o.id] || "Aman";
+                const st = getStatus(kec.id, o.id);
                 rowData.push(st);
             });
             return rowData;
@@ -32,7 +42,7 @@ export default function StatusEndemisTable({
         link.setAttribute("href", encodedUri);
         link.setAttribute(
             "download",
-            `Status_Endemis_Bondowoso_${selectedMusim.replace("/", "_")}.csv`,
+            `Status_Endemis_Bondowoso_${(effectiveMusim || selectedMusim || "semua").replace("/", "_")}.csv`,
         );
         document.body.appendChild(link);
         link.click();
@@ -47,20 +57,20 @@ export default function StatusEndemisTable({
                         Klasifikasi Status Kecamatan
                     </h2>
                     <p className="text-sm font-medium text-slate-500 mt-0.5">
-                        Data periode {selectedMusim}
+                        Data periode {effectiveMusim ? `Musim ${effectiveMusim}` : (selectedMusim || "Terbaru")}
                     </p>
                 </div>
 
                 <button
                     onClick={handleExport}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 hover:text-primary-600 font-medium text-sm rounded-lg shadow-sm transition-colors cursor-pointer self-start sm:self-auto"
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 hover:text-primary-600 font-medium text-sm rounded-md shadow-xs transition-colors cursor-pointer self-start sm:self-auto"
                 >
                     <Download className="w-4 h-4" />
                     <span>Ekspor Data</span>
                 </button>
             </div>
 
-            <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+            <div className="bg-white rounded-lg border border-slate-200/80 shadow-xs overflow-hidden">
                 <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                         <thead>
@@ -89,9 +99,7 @@ export default function StatusEndemisTable({
                                             {kec.nama_kecamatan}
                                         </td>
                                         {allOPT.map((o) => {
-                                            const status =
-                                                statusMatrix[kec.id]?.[o.id] ||
-                                                "Aman";
+                                            const status = getStatus(kec.id, o.id);
                                             return (
                                                 <td
                                                     key={o.id}

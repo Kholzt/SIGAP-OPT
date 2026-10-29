@@ -27,7 +27,7 @@ export default function DataSeranganTable({
     onDelete,
 }) {
     return (
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <div className="bg-white rounded-lg border border-slate-200 shadow-xs overflow-hidden">
             <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                     <thead>
@@ -90,14 +90,14 @@ export default function DataSeranganTable({
                                                 onClick={() =>
                                                     onEdit(row)
                                                 }
-                                                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-primary-600 bg-primary-50 hover:bg-primary-100 rounded-lg transition"
+                                                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-primary-600 bg-primary-50 hover:bg-primary-100 rounded-md transition"
                                             >
                                                 <Pencil className="w-3.5 h-3.5" />{" "}
                                                 Edit
                                             </button>
                                             <button
                                                 onClick={() => onDelete(row)}
-                                                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-lg transition"
+                                                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-md transition"
                                             >
                                                 <Trash2 className="w-3.5 h-3.5" />{" "}
                                                 Hapus

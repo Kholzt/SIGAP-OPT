@@ -10,7 +10,7 @@ export default function GuestLayout({ children }) {
                 </Link>
             </div>
 
-            <div className="mt-6 w-full overflow-hidden bg-white px-8 py-8 shadow-2xl border border-slate-200 sm:max-w-md rounded-2xl">
+            <div className="mt-6 w-full overflow-hidden bg-white px-8 py-8 shadow-xl border border-slate-200 sm:max-w-md rounded-lg">
                 {children}
             </div>
         </div>

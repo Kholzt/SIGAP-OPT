@@ -21,7 +21,7 @@ export default function Edit({ mustVerifyEmail, status }) {
             </div>
 
             <div className="space-y-6">
-                <div className="bg-white p-6 shadow-xs border border-slate-200 rounded-2xl">
+                <div className="bg-white p-6 shadow-xs border border-slate-200 rounded-lg">
                     <UpdateProfileInformationForm
                         mustVerifyEmail={mustVerifyEmail}
                         status={status}
@@ -29,11 +29,11 @@ export default function Edit({ mustVerifyEmail, status }) {
                     />
                 </div>
 
-                <div className="bg-white p-6 shadow-xs border border-slate-200 rounded-2xl">
+                <div className="bg-white p-6 shadow-xs border border-slate-200 rounded-lg">
                     <UpdatePasswordForm className="max-w-xl" />
                 </div>
 
-                <div className="bg-white p-6 shadow-xs border border-slate-200 rounded-2xl">
+                <div className="bg-white p-6 shadow-xs border border-slate-200 rounded-lg">
                     <DeleteUserForm className="max-w-xl" />
                 </div>
             </div>

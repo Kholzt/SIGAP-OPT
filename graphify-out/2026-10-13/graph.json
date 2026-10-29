@@ -60,6 +60,19 @@
       "norm_label": "userfactory"
     },
     {
+      "label": "DatabaseSeeder",
+      "file_type": "code",
+      "source_file": "apps/web/database/seeders/DatabaseSeeder.php",
+      "source_location": "L9",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "id": "apps_web_database_seeders_databaseseeder_databaseseeder",
+      "community": 0,
+      "community_name": "User",
+      "norm_label": "databaseseeder"
+    },
+    {
       "label": "AuthenticationTest",
       "file_type": "code",
       "source_file": "apps/web/tests/Feature/Auth/AuthenticationTest.php",
@@ -190,19 +203,6 @@
       "norm_label": "kecamatancontroller"
     },
     {
-      "label": "StatusEndemisController",
-      "file_type": "code",
-      "source_file": "apps/web/app/Http/Controllers/StatusEndemisController.php",
-      "source_location": "L12",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "id": "apps_web_app_http_controllers_statusendemiscontroller_statusendemiscontroller",
-      "community": 11,
-      "community_name": "Kecamatan",
-      "norm_label": "statusendemiscontroller"
-    },
-    {
       "label": "UpdateKecamatanRequest",
       "file_type": "code",
       "source_file": "apps/web/app/Http/Requests/UpdateKecamatanRequest.php",
@@ -240,19 +240,6 @@
       "community": 11,
       "community_name": "Kecamatan",
       "norm_label": "kecamatanservice"
-    },
-    {
-      "label": "AuthenticatedSessionController",
-      "file_type": "code",
-      "source_file": "apps/web/app/Http/Controllers/Auth/AuthenticatedSessionController.php",
-      "source_location": "L14",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "id": "apps_web_app_http_controllers_auth_authenticatedsessioncontroller_authenticatedsessioncontroller",
-      "community": 12,
-      "community_name": "Controller",
-      "norm_label": "authenticatedsessioncontroller"
     },
     {
       "label": "EmailVerificationNotificationController",
@@ -305,19 +292,6 @@
       "community": 12,
       "community_name": "Controller",
       "norm_label": "passwordresetlinkcontroller"
-    },
-    {
-      "label": "RegisteredUserController",
-      "file_type": "code",
-      "source_file": "apps/web/app/Http/Controllers/Auth/RegisteredUserController.php",
-      "source_location": "L17",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "id": "apps_web_app_http_controllers_auth_registeredusercontroller_registeredusercontroller",
-      "community": 12,
-      "community_name": "Controller",
-      "norm_label": "registeredusercontroller"
     },
     {
       "label": "VerifyEmailController",
@@ -463,6 +437,19 @@
       "norm_label": "optservice"
     },
     {
+      "label": "NewPasswordController",
+      "file_type": "code",
+      "source_file": "apps/web/app/Http/Controllers/Auth/NewPasswordController.php",
+      "source_location": "L17",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "id": "apps_web_app_http_controllers_auth_newpasswordcontroller_newpasswordcontroller",
+      "community": 17,
+      "community_name": "Illuminate\\Http\\Request",
+      "norm_label": "newpasswordcontroller"
+    },
+    {
       "label": "HandleInertiaRequests",
       "file_type": "code",
       "source_file": "apps/web/app/Http/Middleware/HandleInertiaRequests.php",
@@ -487,6 +474,19 @@
       "community": 18,
       "community_name": "Excel Data Import",
       "norm_label": "historiseranganimport"
+    },
+    {
+      "label": "StatusEndemisController",
+      "file_type": "code",
+      "source_file": "apps/web/app/Http/Controllers/StatusEndemisController.php",
+      "source_location": "L12",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "id": "apps_web_app_http_controllers_statusendemiscontroller_statusendemiscontroller",
+      "community": 19,
+      "community_name": "StatusEndemisService",
+      "norm_label": "statusendemiscontroller"
     },
     {
       "label": "StatusEndemis",
@@ -515,6 +515,19 @@
       "norm_label": "statusendemisservice"
     },
     {
+      "label": "AuthenticatedSessionController",
+      "file_type": "code",
+      "source_file": "apps/web/app/Http/Controllers/Auth/AuthenticatedSessionController.php",
+      "source_location": "L14",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "id": "apps_web_app_http_controllers_auth_authenticatedsessioncontroller_authenticatedsessioncontroller",
+      "community": 198,
+      "community_name": "Inertia\\Response",
+      "norm_label": "authenticatedsessioncontroller"
+    },
+    {
       "label": "ConfirmablePasswordController",
       "file_type": "code",
       "source_file": "apps/web/app/Http/Controllers/Auth/ConfirmablePasswordController.php",
@@ -528,30 +541,17 @@
       "norm_label": "confirmablepasswordcontroller"
     },
     {
-      "label": "NewPasswordController",
+      "label": "RegisteredUserController",
       "file_type": "code",
-      "source_file": "apps/web/app/Http/Controllers/Auth/NewPasswordController.php",
+      "source_file": "apps/web/app/Http/Controllers/Auth/RegisteredUserController.php",
       "source_location": "L17",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
-      "id": "apps_web_app_http_controllers_auth_newpasswordcontroller_newpasswordcontroller",
-      "community": 198,
-      "community_name": "Inertia\\Response",
-      "norm_label": "newpasswordcontroller"
-    },
-    {
-      "label": "StoreKecamatanRequest",
-      "file_type": "code",
-      "source_file": "apps/web/app/Http/Requests/StoreKecamatanRequest.php",
-      "source_location": "L7",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "id": "apps_web_app_http_requests_storekecamatanrequest_storekecamatanrequest",
+      "id": "apps_web_app_http_controllers_auth_registeredusercontroller_registeredusercontroller",
       "community": 199,
-      "community_name": "StoreKecamatanRequest",
-      "norm_label": "storekecamatanrequest"
+      "community_name": "RegisteredUserController.php",
+      "norm_label": "registeredusercontroller"
     },
     {
       "label": "OptDataPreprocessor",
@@ -565,6 +565,19 @@
       "community": 20,
       "community_name": "ML Data Preprocessing",
       "norm_label": "optdatapreprocessor"
+    },
+    {
+      "label": "DataSeranganController",
+      "file_type": "code",
+      "source_file": "apps/web/app/Http/Controllers/DataSeranganController.php",
+      "source_location": "L15",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "id": "apps_web_app_http_controllers_dataserangancontroller_dataserangancontroller",
+      "community": 200,
+      "community_name": "DataSeranganController",
+      "norm_label": "dataserangancontroller"
     },
     {
       "label": "TestCase",
@@ -593,19 +606,6 @@
       "norm_label": "ruleissue"
     },
     {
-      "label": "DatabaseSeeder",
-      "file_type": "code",
-      "source_file": "apps/web/database/seeders/DatabaseSeeder.php",
-      "source_location": "L9",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "id": "apps_web_database_seeders_databaseseeder_databaseseeder",
-      "community": 22,
-      "community_name": "Database Seeders",
-      "norm_label": "databaseseeder"
-    },
-    {
       "label": "KecamatanSeeder",
       "file_type": "code",
       "source_file": "apps/web/database/seeders/KecamatanSeeder.php",
@@ -615,7 +615,7 @@
       "_origin": "ast",
       "id": "apps_web_database_seeders_kecamatanseeder_kecamatanseeder",
       "community": 22,
-      "community_name": "Database Seeders",
+      "community_name": "Illuminate\\Database\\Seeder",
       "norm_label": "kecamatanseeder"
     },
     {
@@ -628,7 +628,7 @@
       "_origin": "ast",
       "id": "apps_web_database_seeders_optseeder_optseeder",
       "community": 22,
-      "community_name": "Database Seeders",
+      "community_name": "Illuminate\\Database\\Seeder",
       "norm_label": "optseeder"
     },
     {
@@ -693,7 +693,7 @@
       "_origin": "ast",
       "id": "apps_web_app_http_controllers_modelprediksicontroller_modelprediksicontroller",
       "community": 27,
-      "community_name": "Prediction Model Controller",
+      "community_name": "ModelPrediksiController",
       "norm_label": "modelprediksicontroller"
     },
     {
@@ -706,7 +706,7 @@
       "_origin": "ast",
       "id": "apps_web_app_http_controllers_puncakserangancontroller_puncakserangancontroller",
       "community": 28,
-      "community_name": "Peak Attack Controller",
+      "community_name": "PuncakSeranganController",
       "norm_label": "puncakserangancontroller"
     },
     {
@@ -721,19 +721,6 @@
       "community": 29,
       "community_name": "App Service Providers",
       "norm_label": "appserviceprovider"
-    },
-    {
-      "label": "DataSeranganController",
-      "file_type": "code",
-      "source_file": "apps/web/app/Http/Controllers/DataSeranganController.php",
-      "source_location": "L15",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "id": "apps_web_app_http_controllers_dataserangancontroller_dataserangancontroller",
-      "community": 3,
-      "community_name": "Illuminate\\Foundation\\Http\\FormRequest",
-      "norm_label": "dataserangancontroller"
     },
     {
       "label": "ImportDataSeranganRequest",
@@ -760,6 +747,19 @@
       "community": 3,
       "community_name": "Illuminate\\Foundation\\Http\\FormRequest",
       "norm_label": "storedataseranganrequest"
+    },
+    {
+      "label": "StoreKecamatanRequest",
+      "file_type": "code",
+      "source_file": "apps/web/app/Http/Requests/StoreKecamatanRequest.php",
+      "source_location": "L7",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "id": "apps_web_app_http_requests_storekecamatanrequest_storekecamatanrequest",
+      "community": 3,
+      "community_name": "Illuminate\\Foundation\\Http\\FormRequest",
+      "norm_label": "storekecamatanrequest"
     },
     {
       "label": "StoreOptRequest",
@@ -926,6 +926,18 @@
       "community": 0,
       "community_name": "User",
       "norm_label": ".unverified()"
+    },
+    {
+      "label": ".run()",
+      "file_type": "code",
+      "source_file": "apps/web/database/seeders/DatabaseSeeder.php",
+      "source_location": "L16",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "apps_web_database_seeders_databaseseeder_databaseseeder_run",
+      "community": 0,
+      "community_name": "User",
+      "norm_label": ".run()"
     },
     {
       "label": ".test_login_screen_can_be_rendered()",
@@ -1216,6 +1228,18 @@
       "norm_label": ".test_user_can_delete_their_account()"
     },
     {
+      "label": "ApplicationLogo()",
+      "file_type": "code",
+      "source_file": "apps/web/resources/js/Components/ApplicationLogo.jsx",
+      "source_location": "L1",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "apps_web_resources_js_components_applicationlogo_applicationlogo",
+      "community": 1,
+      "community_name": "DeleteUserForm.jsx",
+      "norm_label": "applicationlogo()"
+    },
+    {
       "label": "Checkbox()",
       "file_type": "code",
       "source_file": "apps/web/resources/js/Components/Checkbox.jsx",
@@ -1238,6 +1262,54 @@
       "community": 1,
       "community_name": "DeleteUserForm.jsx",
       "norm_label": "dangerbutton()"
+    },
+    {
+      "label": "Content()",
+      "file_type": "code",
+      "source_file": "apps/web/resources/js/Components/Dropdown.jsx",
+      "source_location": "L38",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "apps_web_resources_js_components_dropdown_content",
+      "community": 1,
+      "community_name": "DeleteUserForm.jsx",
+      "norm_label": "content()"
+    },
+    {
+      "label": "Dropdown()",
+      "file_type": "code",
+      "source_file": "apps/web/resources/js/Components/Dropdown.jsx",
+      "source_location": "L7",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "apps_web_resources_js_components_dropdown_dropdown",
+      "community": 1,
+      "community_name": "DeleteUserForm.jsx",
+      "norm_label": "dropdown()"
+    },
+    {
+      "label": "DropdownLink()",
+      "file_type": "code",
+      "source_file": "apps/web/resources/js/Components/Dropdown.jsx",
+      "source_location": "L89",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "apps_web_resources_js_components_dropdown_dropdownlink",
+      "community": 1,
+      "community_name": "DeleteUserForm.jsx",
+      "norm_label": "dropdownlink()"
+    },
+    {
+      "label": "Trigger()",
+      "file_type": "code",
+      "source_file": "apps/web/resources/js/Components/Dropdown.jsx",
+      "source_location": "L21",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "apps_web_resources_js_components_dropdown_trigger",
+      "community": 1,
+      "community_name": "DeleteUserForm.jsx",
+      "norm_label": "trigger()"
     },
     {
       "label": "InputError()",
@@ -1276,6 +1348,18 @@
       "norm_label": "modal()"
     },
     {
+      "label": "NavLink()",
+      "file_type": "code",
+      "source_file": "apps/web/resources/js/Components/NavLink.jsx",
+      "source_location": "L3",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "apps_web_resources_js_components_navlink_navlink",
+      "community": 1,
+      "community_name": "DeleteUserForm.jsx",
+      "norm_label": "navlink()"
+    },
+    {
       "label": "PrimaryButton()",
       "file_type": "code",
       "source_file": "apps/web/resources/js/Components/PrimaryButton.jsx",
@@ -1288,6 +1372,18 @@
       "norm_label": "primarybutton()"
     },
     {
+      "label": "ResponsiveNavLink()",
+      "file_type": "code",
+      "source_file": "apps/web/resources/js/Components/ResponsiveNavLink.jsx",
+      "source_location": "L3",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "apps_web_resources_js_components_responsivenavlink_responsivenavlink",
+      "community": 1,
+      "community_name": "DeleteUserForm.jsx",
+      "norm_label": "responsivenavlink()"
+    },
+    {
       "label": "SecondaryButton()",
       "file_type": "code",
       "source_file": "apps/web/resources/js/Components/SecondaryButton.jsx",
@@ -1298,6 +1394,18 @@
       "community": 1,
       "community_name": "DeleteUserForm.jsx",
       "norm_label": "secondarybutton()"
+    },
+    {
+      "label": "AuthenticatedLayout()",
+      "file_type": "code",
+      "source_file": "apps/web/resources/js/Layouts/AuthenticatedLayout.jsx",
+      "source_location": "L8",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "apps_web_resources_js_layouts_authenticatedlayout_authenticatedlayout",
+      "community": 1,
+      "community_name": "DeleteUserForm.jsx",
+      "norm_label": "authenticatedlayout()"
     },
     {
       "label": "GuestLayout()",
@@ -1672,30 +1780,6 @@
       "norm_label": ".update()"
     },
     {
-      "label": ".__construct()",
-      "file_type": "code",
-      "source_file": "apps/web/app/Http/Controllers/StatusEndemisController.php",
-      "source_location": "L14",
-      "_callable": true,
-      "_origin": "ast",
-      "id": "apps_web_app_http_controllers_statusendemiscontroller_statusendemiscontroller_construct",
-      "community": 11,
-      "community_name": "Kecamatan",
-      "norm_label": ".__construct()"
-    },
-    {
-      "label": ".index()",
-      "file_type": "code",
-      "source_file": "apps/web/app/Http/Controllers/StatusEndemisController.php",
-      "source_location": "L21",
-      "_callable": true,
-      "_origin": "ast",
-      "id": "apps_web_app_http_controllers_statusendemiscontroller_statusendemiscontroller_index",
-      "community": 11,
-      "community_name": "Kecamatan",
-      "norm_label": ".index()"
-    },
-    {
       "label": ".authorize()",
       "file_type": "code",
       "source_file": "apps/web/app/Http/Requests/UpdateKecamatanRequest.php",
@@ -1806,18 +1890,6 @@
     {
       "label": ".store()",
       "file_type": "code",
-      "source_file": "apps/web/app/Http/Controllers/Auth/AuthenticatedSessionController.php",
-      "source_location": "L30",
-      "_callable": true,
-      "_origin": "ast",
-      "id": "apps_web_app_http_controllers_auth_authenticatedsessioncontroller_authenticatedsessioncontroller_store",
-      "community": 12,
-      "community_name": "Controller",
-      "norm_label": ".store()"
-    },
-    {
-      "label": ".store()",
-      "file_type": "code",
       "source_file": "apps/web/app/Http/Controllers/Auth/EmailVerificationNotificationController.php",
       "source_location": "L14",
       "_callable": true,
@@ -1871,30 +1943,6 @@
       "_callable": true,
       "_origin": "ast",
       "id": "apps_web_app_http_controllers_auth_passwordresetlinkcontroller_passwordresetlinkcontroller_store",
-      "community": 12,
-      "community_name": "Controller",
-      "norm_label": ".store()"
-    },
-    {
-      "label": ".create()",
-      "file_type": "code",
-      "source_file": "apps/web/app/Http/Controllers/Auth/RegisteredUserController.php",
-      "source_location": "L22",
-      "_callable": true,
-      "_origin": "ast",
-      "id": "apps_web_app_http_controllers_auth_registeredusercontroller_registeredusercontroller_create",
-      "community": 12,
-      "community_name": "Controller",
-      "norm_label": ".create()"
-    },
-    {
-      "label": ".store()",
-      "file_type": "code",
-      "source_file": "apps/web/app/Http/Controllers/Auth/RegisteredUserController.php",
-      "source_location": "L32",
-      "_callable": true,
-      "_origin": "ast",
-      "id": "apps_web_app_http_controllers_auth_registeredusercontroller_registeredusercontroller_store",
       "community": 12,
       "community_name": "Controller",
       "norm_label": ".store()"
@@ -2128,16 +2176,28 @@
       "norm_label": ".updateopt()"
     },
     {
-      "label": ".__construct()",
+      "label": ".create()",
       "file_type": "code",
-      "source_file": "apps/web/app/Services/StatusEndemisService.php",
-      "source_location": "L16",
+      "source_file": "apps/web/app/Http/Controllers/Auth/NewPasswordController.php",
+      "source_location": "L22",
       "_callable": true,
       "_origin": "ast",
-      "id": "apps_web_app_services_statusendemisservice_statusendemisservice_construct",
-      "community": 14,
-      "community_name": "OPTService",
-      "norm_label": ".__construct()"
+      "id": "apps_web_app_http_controllers_auth_newpasswordcontroller_newpasswordcontroller_create",
+      "community": 17,
+      "community_name": "Illuminate\\Http\\Request",
+      "norm_label": ".create()"
+    },
+    {
+      "label": ".store()",
+      "file_type": "code",
+      "source_file": "apps/web/app/Http/Controllers/Auth/NewPasswordController.php",
+      "source_location": "L35",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "apps_web_app_http_controllers_auth_newpasswordcontroller_newpasswordcontroller_store",
+      "community": 17,
+      "community_name": "Illuminate\\Http\\Request",
+      "norm_label": ".store()"
     },
     {
       "label": ".share()",
@@ -2238,6 +2298,30 @@
     {
       "label": ".__construct()",
       "file_type": "code",
+      "source_file": "apps/web/app/Http/Controllers/StatusEndemisController.php",
+      "source_location": "L14",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "apps_web_app_http_controllers_statusendemiscontroller_statusendemiscontroller_construct",
+      "community": 19,
+      "community_name": "StatusEndemisService",
+      "norm_label": ".__construct()"
+    },
+    {
+      "label": ".index()",
+      "file_type": "code",
+      "source_file": "apps/web/app/Http/Controllers/StatusEndemisController.php",
+      "source_location": "L21",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "apps_web_app_http_controllers_statusendemiscontroller_statusendemiscontroller_index",
+      "community": 19,
+      "community_name": "StatusEndemisService",
+      "norm_label": ".index()"
+    },
+    {
+      "label": ".__construct()",
+      "file_type": "code",
       "source_file": "apps/web/app/Services/DataSeranganService.php",
       "source_location": "L14",
       "_callable": true,
@@ -2282,6 +2366,18 @@
       "community": 19,
       "community_name": "StatusEndemisService",
       "norm_label": ".clasificationstatusendemis()"
+    },
+    {
+      "label": ".__construct()",
+      "file_type": "code",
+      "source_file": "apps/web/app/Services/StatusEndemisService.php",
+      "source_location": "L16",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "apps_web_app_services_statusendemisservice_statusendemisservice_construct",
+      "community": 19,
+      "community_name": "StatusEndemisService",
+      "norm_label": ".__construct()"
     },
     {
       "label": ".getAllStatusEndemis()",
@@ -2502,74 +2598,26 @@
     {
       "label": ".create()",
       "file_type": "code",
-      "source_file": "apps/web/app/Http/Controllers/Auth/NewPasswordController.php",
+      "source_file": "apps/web/app/Http/Controllers/Auth/RegisteredUserController.php",
       "source_location": "L22",
       "_callable": true,
       "_origin": "ast",
-      "id": "apps_web_app_http_controllers_auth_newpasswordcontroller_newpasswordcontroller_create",
-      "community": 198,
-      "community_name": "Inertia\\Response",
+      "id": "apps_web_app_http_controllers_auth_registeredusercontroller_registeredusercontroller_create",
+      "community": 199,
+      "community_name": "RegisteredUserController.php",
       "norm_label": ".create()"
     },
     {
       "label": ".store()",
       "file_type": "code",
-      "source_file": "apps/web/app/Http/Controllers/Auth/NewPasswordController.php",
-      "source_location": "L35",
+      "source_file": "apps/web/app/Http/Controllers/Auth/RegisteredUserController.php",
+      "source_location": "L32",
       "_callable": true,
       "_origin": "ast",
-      "id": "apps_web_app_http_controllers_auth_newpasswordcontroller_newpasswordcontroller_store",
-      "community": 198,
-      "community_name": "Inertia\\Response",
+      "id": "apps_web_app_http_controllers_auth_registeredusercontroller_registeredusercontroller_store",
+      "community": 199,
+      "community_name": "RegisteredUserController.php",
       "norm_label": ".store()"
-    },
-    {
-      "label": ".store()",
-      "file_type": "code",
-      "source_file": "apps/web/app/Http/Controllers/KecamatanController.php",
-      "source_location": "L30",
-      "_callable": true,
-      "_origin": "ast",
-      "id": "apps_web_app_http_controllers_kecamatancontroller_kecamatancontroller_store",
-      "community": 199,
-      "community_name": "StoreKecamatanRequest",
-      "norm_label": ".store()"
-    },
-    {
-      "label": ".authorize()",
-      "file_type": "code",
-      "source_file": "apps/web/app/Http/Requests/StoreKecamatanRequest.php",
-      "source_location": "L9",
-      "_callable": true,
-      "_origin": "ast",
-      "id": "apps_web_app_http_requests_storekecamatanrequest_storekecamatanrequest_authorize",
-      "community": 199,
-      "community_name": "StoreKecamatanRequest",
-      "norm_label": ".authorize()"
-    },
-    {
-      "label": ".messages()",
-      "file_type": "code",
-      "source_file": "apps/web/app/Http/Requests/StoreKecamatanRequest.php",
-      "source_location": "L21",
-      "_callable": true,
-      "_origin": "ast",
-      "id": "apps_web_app_http_requests_storekecamatanrequest_storekecamatanrequest_messages",
-      "community": 199,
-      "community_name": "StoreKecamatanRequest",
-      "norm_label": ".messages()"
-    },
-    {
-      "label": ".rules()",
-      "file_type": "code",
-      "source_file": "apps/web/app/Http/Requests/StoreKecamatanRequest.php",
-      "source_location": "L14",
-      "_callable": true,
-      "_origin": "ast",
-      "id": "apps_web_app_http_requests_storekecamatanrequest_storekecamatanrequest_rules",
-      "community": 199,
-      "community_name": "StoreKecamatanRequest",
-      "norm_label": ".rules()"
     },
     {
       "label": "Alert()",
@@ -2584,78 +2632,6 @@
       "norm_label": "alert()"
     },
     {
-      "label": "ApplicationLogo()",
-      "file_type": "code",
-      "source_file": "apps/web/resources/js/Components/ApplicationLogo.jsx",
-      "source_location": "L1",
-      "_callable": true,
-      "_origin": "ast",
-      "id": "apps_web_resources_js_components_applicationlogo_applicationlogo",
-      "community": 2,
-      "community_name": "DataSerangan.jsx",
-      "norm_label": "applicationlogo()"
-    },
-    {
-      "label": "Content()",
-      "file_type": "code",
-      "source_file": "apps/web/resources/js/Components/Dropdown.jsx",
-      "source_location": "L38",
-      "_callable": true,
-      "_origin": "ast",
-      "id": "apps_web_resources_js_components_dropdown_content",
-      "community": 2,
-      "community_name": "DataSerangan.jsx",
-      "norm_label": "content()"
-    },
-    {
-      "label": "Dropdown()",
-      "file_type": "code",
-      "source_file": "apps/web/resources/js/Components/Dropdown.jsx",
-      "source_location": "L7",
-      "_callable": true,
-      "_origin": "ast",
-      "id": "apps_web_resources_js_components_dropdown_dropdown",
-      "community": 2,
-      "community_name": "DataSerangan.jsx",
-      "norm_label": "dropdown()"
-    },
-    {
-      "label": "DropdownLink()",
-      "file_type": "code",
-      "source_file": "apps/web/resources/js/Components/Dropdown.jsx",
-      "source_location": "L89",
-      "_callable": true,
-      "_origin": "ast",
-      "id": "apps_web_resources_js_components_dropdown_dropdownlink",
-      "community": 2,
-      "community_name": "DataSerangan.jsx",
-      "norm_label": "dropdownlink()"
-    },
-    {
-      "label": "Trigger()",
-      "file_type": "code",
-      "source_file": "apps/web/resources/js/Components/Dropdown.jsx",
-      "source_location": "L21",
-      "_callable": true,
-      "_origin": "ast",
-      "id": "apps_web_resources_js_components_dropdown_trigger",
-      "community": 2,
-      "community_name": "DataSerangan.jsx",
-      "norm_label": "trigger()"
-    },
-    {
-      "label": "NavLink()",
-      "file_type": "code",
-      "source_file": "apps/web/resources/js/Components/NavLink.jsx",
-      "source_location": "L3",
-      "_callable": true,
-      "_origin": "ast",
-      "id": "apps_web_resources_js_components_navlink_navlink",
-      "community": 2,
-      "community_name": "DataSerangan.jsx",
-      "norm_label": "navlink()"
-    },
-    {
       "label": "Pagination()",
       "file_type": "code",
       "source_file": "apps/web/resources/js/Components/Pagination.jsx",
@@ -2668,22 +2644,10 @@
       "norm_label": "pagination()"
     },
     {
-      "label": "ResponsiveNavLink()",
-      "file_type": "code",
-      "source_file": "apps/web/resources/js/Components/ResponsiveNavLink.jsx",
-      "source_location": "L3",
-      "_callable": true,
-      "_origin": "ast",
-      "id": "apps_web_resources_js_components_responsivenavlink_responsivenavlink",
-      "community": 2,
-      "community_name": "DataSerangan.jsx",
-      "norm_label": "responsivenavlink()"
-    },
-    {
       "label": "Sidebar()",
       "file_type": "code",
       "source_file": "apps/web/resources/js/Components/Sidebar.jsx",
-      "source_location": "L5",
+      "source_location": "L6",
       "_callable": true,
       "_origin": "ast",
       "id": "apps_web_resources_js_components_sidebar_sidebar",
@@ -2738,18 +2702,6 @@
       "community": 2,
       "community_name": "DataSerangan.jsx",
       "norm_label": "adminlayout()"
-    },
-    {
-      "label": "AuthenticatedLayout()",
-      "file_type": "code",
-      "source_file": "apps/web/resources/js/Layouts/AuthenticatedLayout.jsx",
-      "source_location": "L8",
-      "_callable": true,
-      "_origin": "ast",
-      "id": "apps_web_resources_js_layouts_authenticatedlayout_authenticatedlayout",
-      "community": 2,
-      "community_name": "DataSerangan.jsx",
-      "norm_label": "authenticatedlayout()"
     },
     {
       "label": "DataSeranganDeleteModal()",
@@ -3004,6 +2956,66 @@
       "norm_label": "prepare_opt_dataset()"
     },
     {
+      "label": ".__construct()",
+      "file_type": "code",
+      "source_file": "apps/web/app/Http/Controllers/DataSeranganController.php",
+      "source_location": "L17",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "apps_web_app_http_controllers_dataserangancontroller_dataserangancontroller_construct",
+      "community": 200,
+      "community_name": "DataSeranganController",
+      "norm_label": ".__construct()"
+    },
+    {
+      "label": ".destroy()",
+      "file_type": "code",
+      "source_file": "apps/web/app/Http/Controllers/DataSeranganController.php",
+      "source_location": "L66",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "apps_web_app_http_controllers_dataserangancontroller_dataserangancontroller_destroy",
+      "community": 200,
+      "community_name": "DataSeranganController",
+      "norm_label": ".destroy()"
+    },
+    {
+      "label": ".import()",
+      "file_type": "code",
+      "source_file": "apps/web/app/Http/Controllers/DataSeranganController.php",
+      "source_location": "L74",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "apps_web_app_http_controllers_dataserangancontroller_dataserangancontroller_import",
+      "community": 200,
+      "community_name": "DataSeranganController",
+      "norm_label": ".import()"
+    },
+    {
+      "label": ".index()",
+      "file_type": "code",
+      "source_file": "apps/web/app/Http/Controllers/DataSeranganController.php",
+      "source_location": "L23",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "apps_web_app_http_controllers_dataserangancontroller_dataserangancontroller_index",
+      "community": 200,
+      "community_name": "DataSeranganController",
+      "norm_label": ".index()"
+    },
+    {
+      "label": ".store()",
+      "file_type": "code",
+      "source_file": "apps/web/app/Http/Controllers/DataSeranganController.php",
+      "source_location": "L50",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "apps_web_app_http_controllers_dataserangancontroller_dataserangancontroller_store",
+      "community": 200,
+      "community_name": "DataSeranganController",
+      "norm_label": ".store()"
+    },
+    {
       "label": "counter_signal_paragraphs()",
       "file_type": "code",
       "source_file": ".agents/skills/python-best-practices/src/counter_signals.py",
@@ -3150,25 +3162,13 @@
     {
       "label": ".run()",
       "file_type": "code",
-      "source_file": "apps/web/database/seeders/DatabaseSeeder.php",
-      "source_location": "L16",
-      "_callable": true,
-      "_origin": "ast",
-      "id": "apps_web_database_seeders_databaseseeder_databaseseeder_run",
-      "community": 22,
-      "community_name": "Database Seeders",
-      "norm_label": ".run()"
-    },
-    {
-      "label": ".run()",
-      "file_type": "code",
       "source_file": "apps/web/database/seeders/KecamatanSeeder.php",
       "source_location": "L13",
       "_callable": true,
       "_origin": "ast",
       "id": "apps_web_database_seeders_kecamatanseeder_kecamatanseeder_run",
       "community": 22,
-      "community_name": "Database Seeders",
+      "community_name": "Illuminate\\Database\\Seeder",
       "norm_label": ".run()"
     },
     {
@@ -3180,7 +3180,7 @@
       "_origin": "ast",
       "id": "apps_web_database_seeders_optseeder_optseeder_run",
       "community": 22,
-      "community_name": "Database Seeders",
+      "community_name": "Illuminate\\Database\\Seeder",
       "norm_label": ".run()"
     },
     {
@@ -3432,7 +3432,7 @@
       "_origin": "ast",
       "id": "apps_web_app_http_controllers_modelprediksicontroller_modelprediksicontroller_create",
       "community": 27,
-      "community_name": "Prediction Model Controller",
+      "community_name": "ModelPrediksiController",
       "norm_label": ".create()"
     },
     {
@@ -3444,7 +3444,7 @@
       "_origin": "ast",
       "id": "apps_web_app_http_controllers_modelprediksicontroller_modelprediksicontroller_destroy",
       "community": 27,
-      "community_name": "Prediction Model Controller",
+      "community_name": "ModelPrediksiController",
       "norm_label": ".destroy()"
     },
     {
@@ -3456,7 +3456,7 @@
       "_origin": "ast",
       "id": "apps_web_app_http_controllers_modelprediksicontroller_modelprediksicontroller_edit",
       "community": 27,
-      "community_name": "Prediction Model Controller",
+      "community_name": "ModelPrediksiController",
       "norm_label": ".edit()"
     },
     {
@@ -3468,7 +3468,7 @@
       "_origin": "ast",
       "id": "apps_web_app_http_controllers_modelprediksicontroller_modelprediksicontroller_index",
       "community": 27,
-      "community_name": "Prediction Model Controller",
+      "community_name": "ModelPrediksiController",
       "norm_label": ".index()"
     },
     {
@@ -3480,7 +3480,7 @@
       "_origin": "ast",
       "id": "apps_web_app_http_controllers_modelprediksicontroller_modelprediksicontroller_show",
       "community": 27,
-      "community_name": "Prediction Model Controller",
+      "community_name": "ModelPrediksiController",
       "norm_label": ".show()"
     },
     {
@@ -3492,7 +3492,7 @@
       "_origin": "ast",
       "id": "apps_web_app_http_controllers_modelprediksicontroller_modelprediksicontroller_store",
       "community": 27,
-      "community_name": "Prediction Model Controller",
+      "community_name": "ModelPrediksiController",
       "norm_label": ".store()"
     },
     {
@@ -3504,7 +3504,7 @@
       "_origin": "ast",
       "id": "apps_web_app_http_controllers_modelprediksicontroller_modelprediksicontroller_update",
       "community": 27,
-      "community_name": "Prediction Model Controller",
+      "community_name": "ModelPrediksiController",
       "norm_label": ".update()"
     },
     {
@@ -3516,7 +3516,7 @@
       "_origin": "ast",
       "id": "apps_web_app_http_controllers_puncakserangancontroller_puncakserangancontroller_create",
       "community": 28,
-      "community_name": "Peak Attack Controller",
+      "community_name": "PuncakSeranganController",
       "norm_label": ".create()"
     },
     {
@@ -3528,7 +3528,7 @@
       "_origin": "ast",
       "id": "apps_web_app_http_controllers_puncakserangancontroller_puncakserangancontroller_destroy",
       "community": 28,
-      "community_name": "Peak Attack Controller",
+      "community_name": "PuncakSeranganController",
       "norm_label": ".destroy()"
     },
     {
@@ -3540,7 +3540,7 @@
       "_origin": "ast",
       "id": "apps_web_app_http_controllers_puncakserangancontroller_puncakserangancontroller_edit",
       "community": 28,
-      "community_name": "Peak Attack Controller",
+      "community_name": "PuncakSeranganController",
       "norm_label": ".edit()"
     },
     {
@@ -3552,7 +3552,7 @@
       "_origin": "ast",
       "id": "apps_web_app_http_controllers_puncakserangancontroller_puncakserangancontroller_index",
       "community": 28,
-      "community_name": "Peak Attack Controller",
+      "community_name": "PuncakSeranganController",
       "norm_label": ".index()"
     },
     {
@@ -3564,7 +3564,7 @@
       "_origin": "ast",
       "id": "apps_web_app_http_controllers_puncakserangancontroller_puncakserangancontroller_show",
       "community": 28,
-      "community_name": "Peak Attack Controller",
+      "community_name": "PuncakSeranganController",
       "norm_label": ".show()"
     },
     {
@@ -3576,7 +3576,7 @@
       "_origin": "ast",
       "id": "apps_web_app_http_controllers_puncakserangancontroller_puncakserangancontroller_store",
       "community": 28,
-      "community_name": "Peak Attack Controller",
+      "community_name": "PuncakSeranganController",
       "norm_label": ".store()"
     },
     {
@@ -3588,7 +3588,7 @@
       "_origin": "ast",
       "id": "apps_web_app_http_controllers_puncakserangancontroller_puncakserangancontroller_update",
       "community": 28,
-      "community_name": "Peak Attack Controller",
+      "community_name": "PuncakSeranganController",
       "norm_label": ".update()"
     },
     {
@@ -3616,66 +3616,6 @@
       "norm_label": ".register()"
     },
     {
-      "label": ".__construct()",
-      "file_type": "code",
-      "source_file": "apps/web/app/Http/Controllers/DataSeranganController.php",
-      "source_location": "L17",
-      "_callable": true,
-      "_origin": "ast",
-      "id": "apps_web_app_http_controllers_dataserangancontroller_dataserangancontroller_construct",
-      "community": 3,
-      "community_name": "Illuminate\\Foundation\\Http\\FormRequest",
-      "norm_label": ".__construct()"
-    },
-    {
-      "label": ".destroy()",
-      "file_type": "code",
-      "source_file": "apps/web/app/Http/Controllers/DataSeranganController.php",
-      "source_location": "L66",
-      "_callable": true,
-      "_origin": "ast",
-      "id": "apps_web_app_http_controllers_dataserangancontroller_dataserangancontroller_destroy",
-      "community": 3,
-      "community_name": "Illuminate\\Foundation\\Http\\FormRequest",
-      "norm_label": ".destroy()"
-    },
-    {
-      "label": ".import()",
-      "file_type": "code",
-      "source_file": "apps/web/app/Http/Controllers/DataSeranganController.php",
-      "source_location": "L74",
-      "_callable": true,
-      "_origin": "ast",
-      "id": "apps_web_app_http_controllers_dataserangancontroller_dataserangancontroller_import",
-      "community": 3,
-      "community_name": "Illuminate\\Foundation\\Http\\FormRequest",
-      "norm_label": ".import()"
-    },
-    {
-      "label": ".index()",
-      "file_type": "code",
-      "source_file": "apps/web/app/Http/Controllers/DataSeranganController.php",
-      "source_location": "L23",
-      "_callable": true,
-      "_origin": "ast",
-      "id": "apps_web_app_http_controllers_dataserangancontroller_dataserangancontroller_index",
-      "community": 3,
-      "community_name": "Illuminate\\Foundation\\Http\\FormRequest",
-      "norm_label": ".index()"
-    },
-    {
-      "label": ".store()",
-      "file_type": "code",
-      "source_file": "apps/web/app/Http/Controllers/DataSeranganController.php",
-      "source_location": "L50",
-      "_callable": true,
-      "_origin": "ast",
-      "id": "apps_web_app_http_controllers_dataserangancontroller_dataserangancontroller_store",
-      "community": 3,
-      "community_name": "Illuminate\\Foundation\\Http\\FormRequest",
-      "norm_label": ".store()"
-    },
-    {
       "label": ".update()",
       "file_type": "code",
       "source_file": "apps/web/app/Http/Controllers/DataSeranganController.php",
@@ -3686,6 +3626,18 @@
       "community": 3,
       "community_name": "Illuminate\\Foundation\\Http\\FormRequest",
       "norm_label": ".update()"
+    },
+    {
+      "label": ".store()",
+      "file_type": "code",
+      "source_file": "apps/web/app/Http/Controllers/KecamatanController.php",
+      "source_location": "L30",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "apps_web_app_http_controllers_kecamatancontroller_kecamatancontroller_store",
+      "community": 3,
+      "community_name": "Illuminate\\Foundation\\Http\\FormRequest",
+      "norm_label": ".store()"
     },
     {
       "label": ".store()",
@@ -3767,6 +3719,42 @@
       "_callable": true,
       "_origin": "ast",
       "id": "apps_web_app_http_requests_storedataseranganrequest_storedataseranganrequest_rules",
+      "community": 3,
+      "community_name": "Illuminate\\Foundation\\Http\\FormRequest",
+      "norm_label": ".rules()"
+    },
+    {
+      "label": ".authorize()",
+      "file_type": "code",
+      "source_file": "apps/web/app/Http/Requests/StoreKecamatanRequest.php",
+      "source_location": "L9",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "apps_web_app_http_requests_storekecamatanrequest_storekecamatanrequest_authorize",
+      "community": 3,
+      "community_name": "Illuminate\\Foundation\\Http\\FormRequest",
+      "norm_label": ".authorize()"
+    },
+    {
+      "label": ".messages()",
+      "file_type": "code",
+      "source_file": "apps/web/app/Http/Requests/StoreKecamatanRequest.php",
+      "source_location": "L21",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "apps_web_app_http_requests_storekecamatanrequest_storekecamatanrequest_messages",
+      "community": 3,
+      "community_name": "Illuminate\\Foundation\\Http\\FormRequest",
+      "norm_label": ".messages()"
+    },
+    {
+      "label": ".rules()",
+      "file_type": "code",
+      "source_file": "apps/web/app/Http/Requests/StoreKecamatanRequest.php",
+      "source_location": "L14",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "apps_web_app_http_requests_storekecamatanrequest_storekecamatanrequest_rules",
       "community": 3,
       "community_name": "Illuminate\\Foundation\\Http\\FormRequest",
       "norm_label": ".rules()"
@@ -4214,6 +4202,18 @@
       "community": 55,
       "community_name": "build.py",
       "norm_label": "slugify()"
+    },
+    {
+      "label": ".store()",
+      "file_type": "code",
+      "source_file": "apps/web/app/Http/Controllers/Auth/AuthenticatedSessionController.php",
+      "source_location": "L30",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "apps_web_app_http_controllers_auth_authenticatedsessioncontroller_authenticatedsessioncontroller_store",
+      "community": 71,
+      "community_name": "LoginRequest",
+      "norm_label": ".store()"
     },
     {
       "label": ".authenticate()",
@@ -4693,6 +4693,17 @@
       "norm_label": "userfactory.php"
     },
     {
+      "label": "DatabaseSeeder.php",
+      "file_type": "code",
+      "source_file": "apps/web/database/seeders/DatabaseSeeder.php",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "apps_web_database_seeders_databaseseeder",
+      "community": 0,
+      "community_name": "User",
+      "norm_label": "databaseseeder.php"
+    },
+    {
       "label": "AuthenticationTest.php",
       "file_type": "code",
       "source_file": "apps/web/tests/Feature/Auth/AuthenticationTest.php",
@@ -4792,17 +4803,6 @@
       "norm_label": "testcase.php"
     },
     {
-      "label": "Illuminate\\Auth\\Events\\Verified",
-      "file_type": "code",
-      "source_file": "",
-      "source_location": "",
-      "_origin": "ast",
-      "id": "illuminate_auth_events_verified",
-      "community": 0,
-      "community_name": "User",
-      "norm_label": "illuminate\\auth\\events\\verified"
-    },
-    {
       "label": "Illuminate\\Auth\\Notifications\\ResetPassword",
       "file_type": "code",
       "source_file": "",
@@ -4812,6 +4812,17 @@
       "community": 0,
       "community_name": "User",
       "norm_label": "illuminate\\auth\\notifications\\resetpassword"
+    },
+    {
+      "label": "Illuminate\\Database\\Console\\Seeds\\WithoutModelEvents",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "illuminate_database_console_seeds_withoutmodelevents",
+      "community": 0,
+      "community_name": "User",
+      "norm_label": "illuminate\\database\\console\\seeds\\withoutmodelevents"
     },
     {
       "label": "Illuminate\\Database\\Eloquent\\Attributes\\Fillable",
@@ -4946,6 +4957,17 @@
       "norm_label": "static"
     },
     {
+      "label": "ApplicationLogo.jsx",
+      "file_type": "code",
+      "source_file": "apps/web/resources/js/Components/ApplicationLogo.jsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "apps_web_resources_js_components_applicationlogo",
+      "community": 1,
+      "community_name": "DeleteUserForm.jsx",
+      "norm_label": "applicationlogo.jsx"
+    },
+    {
       "label": "Checkbox.jsx",
       "file_type": "code",
       "source_file": "apps/web/resources/js/Components/Checkbox.jsx",
@@ -4966,6 +4988,28 @@
       "community": 1,
       "community_name": "DeleteUserForm.jsx",
       "norm_label": "dangerbutton.jsx"
+    },
+    {
+      "label": "Dropdown.jsx",
+      "file_type": "code",
+      "source_file": "apps/web/resources/js/Components/Dropdown.jsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "apps_web_resources_js_components_dropdown",
+      "community": 1,
+      "community_name": "DeleteUserForm.jsx",
+      "norm_label": "dropdown.jsx"
+    },
+    {
+      "label": "DropDownContext",
+      "file_type": "code",
+      "source_file": "apps/web/resources/js/Components/Dropdown.jsx",
+      "source_location": "L5",
+      "_origin": "ast",
+      "id": "apps_web_resources_js_components_dropdown_dropdowncontext",
+      "community": 1,
+      "community_name": "DeleteUserForm.jsx",
+      "norm_label": "dropdowncontext"
     },
     {
       "label": "InputError.jsx",
@@ -5001,6 +5045,17 @@
       "norm_label": "modal.jsx"
     },
     {
+      "label": "NavLink.jsx",
+      "file_type": "code",
+      "source_file": "apps/web/resources/js/Components/NavLink.jsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "apps_web_resources_js_components_navlink",
+      "community": 1,
+      "community_name": "DeleteUserForm.jsx",
+      "norm_label": "navlink.jsx"
+    },
+    {
       "label": "PrimaryButton.jsx",
       "file_type": "code",
       "source_file": "apps/web/resources/js/Components/PrimaryButton.jsx",
@@ -5010,6 +5065,17 @@
       "community": 1,
       "community_name": "DeleteUserForm.jsx",
       "norm_label": "primarybutton.jsx"
+    },
+    {
+      "label": "ResponsiveNavLink.jsx",
+      "file_type": "code",
+      "source_file": "apps/web/resources/js/Components/ResponsiveNavLink.jsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "apps_web_resources_js_components_responsivenavlink",
+      "community": 1,
+      "community_name": "DeleteUserForm.jsx",
+      "norm_label": "responsivenavlink.jsx"
     },
     {
       "label": "SecondaryButton.jsx",
@@ -5032,6 +5098,17 @@
       "community": 1,
       "community_name": "DeleteUserForm.jsx",
       "norm_label": "textinput.jsx"
+    },
+    {
+      "label": "AuthenticatedLayout.jsx",
+      "file_type": "code",
+      "source_file": "apps/web/resources/js/Layouts/AuthenticatedLayout.jsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "apps_web_resources_js_layouts_authenticatedlayout",
+      "community": 1,
+      "community_name": "DeleteUserForm.jsx",
+      "norm_label": "authenticatedlayout.jsx"
     },
     {
       "label": "GuestLayout.jsx",
@@ -5760,15 +5837,15 @@
       "norm_label": "kecamatanservice.php"
     },
     {
-      "label": "web.php",
+      "label": "StatusEndemisService.php",
       "file_type": "code",
-      "source_file": "apps/web/routes/web.php",
+      "source_file": "apps/web/app/Services/StatusEndemisService.php",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "apps_web_routes_web",
+      "id": "apps_web_app_services_statusendemisservice",
       "community": 11,
       "community_name": "Kecamatan",
-      "norm_label": "web.php"
+      "norm_label": "statusendemisservice.php"
     },
     {
       "label": "Illuminate\\Support\\Collection",
@@ -5780,6 +5857,17 @@
       "community": 11,
       "community_name": "Kecamatan",
       "norm_label": "illuminate\\support\\collection"
+    },
+    {
+      "label": "Illuminate\\Support\\Facades\\DB",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "illuminate_support_facades_db",
+      "community": 11,
+      "community_name": "Kecamatan",
+      "norm_label": "illuminate\\support\\facades\\db"
     },
     {
       "label": "api-deprecated-aliases.md",
@@ -6002,17 +6090,6 @@
       "norm_label": "use timezone-aware datetimes at boundaries"
     },
     {
-      "label": "AuthenticatedSessionController.php",
-      "file_type": "code",
-      "source_file": "apps/web/app/Http/Controllers/Auth/AuthenticatedSessionController.php",
-      "source_location": "L1",
-      "_origin": "ast",
-      "id": "apps_web_app_http_controllers_auth_authenticatedsessioncontroller",
-      "community": 12,
-      "community_name": "Controller",
-      "norm_label": "authenticatedsessioncontroller.php"
-    },
-    {
       "label": "EmailVerificationNotificationController.php",
       "file_type": "code",
       "source_file": "apps/web/app/Http/Controllers/Auth/EmailVerificationNotificationController.php",
@@ -6022,6 +6099,17 @@
       "community": 12,
       "community_name": "Controller",
       "norm_label": "emailverificationnotificationcontroller.php"
+    },
+    {
+      "label": "EmailVerificationPromptController.php",
+      "file_type": "code",
+      "source_file": "apps/web/app/Http/Controllers/Auth/EmailVerificationPromptController.php",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "apps_web_app_http_controllers_auth_emailverificationpromptcontroller",
+      "community": 12,
+      "community_name": "Controller",
+      "norm_label": "emailverificationpromptcontroller.php"
     },
     {
       "label": "VerifyEmailController.php",
@@ -6057,6 +6145,17 @@
       "norm_label": "routes/auth.php"
     },
     {
+      "label": "Illuminate\\Auth\\Events\\Verified",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "illuminate_auth_events_verified",
+      "community": 12,
+      "community_name": "Controller",
+      "norm_label": "illuminate\\auth\\events\\verified"
+    },
+    {
       "label": "Illuminate\\Foundation\\Auth\\EmailVerificationRequest",
       "file_type": "code",
       "source_file": "",
@@ -6077,17 +6176,6 @@
       "community": 12,
       "community_name": "Controller",
       "norm_label": "illuminate\\http\\redirectresponse"
-    },
-    {
-      "label": "Illuminate\\Support\\Facades\\Route",
-      "file_type": "code",
-      "source_file": "",
-      "source_location": "",
-      "_origin": "ast",
-      "id": "illuminate_support_facades_route",
-      "community": 12,
-      "community_name": "Controller",
-      "norm_label": "illuminate\\support\\facades\\route"
     },
     {
       "label": "data-delete-dead-variants.md",
@@ -6618,6 +6706,17 @@
       "norm_label": "use `!r` format for identifiers in error messages"
     },
     {
+      "label": "DashboardController.php",
+      "file_type": "code",
+      "source_file": "apps/web/app/Http/Controllers/DashboardController.php",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "apps_web_app_http_controllers_dashboardcontroller",
+      "community": 14,
+      "community_name": "OPTService",
+      "norm_label": "dashboardcontroller.php"
+    },
+    {
       "label": "OptController.php",
       "file_type": "code",
       "source_file": "apps/web/app/Http/Controllers/OptController.php",
@@ -6627,6 +6726,17 @@
       "community": 14,
       "community_name": "OPTService",
       "norm_label": "optcontroller.php"
+    },
+    {
+      "label": "PublicMapController.php",
+      "file_type": "code",
+      "source_file": "apps/web/app/Http/Controllers/PublicMapController.php",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "apps_web_app_http_controllers_publicmapcontroller",
+      "community": 14,
+      "community_name": "OPTService",
+      "norm_label": "publicmapcontroller.php"
     },
     {
       "label": "UpdateOptRequest.php",
@@ -6649,6 +6759,17 @@
       "community": 14,
       "community_name": "OPTService",
       "norm_label": "optservice.php"
+    },
+    {
+      "label": "Inertia\\Inertia",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "inertia_inertia",
+      "community": 14,
+      "community_name": "OPTService",
+      "norm_label": "inertia\\inertia"
     },
     {
       "label": "error-specific-exceptions.md",
@@ -6882,17 +7003,6 @@
       "norm_label": "newpasswordcontroller.php"
     },
     {
-      "label": "PasswordController.php",
-      "file_type": "code",
-      "source_file": "apps/web/app/Http/Controllers/Auth/PasswordController.php",
-      "source_location": "L1",
-      "_origin": "ast",
-      "id": "apps_web_app_http_controllers_auth_passwordcontroller",
-      "community": 15,
-      "community_name": "NewPasswordController.php",
-      "norm_label": "passwordcontroller.php"
-    },
-    {
       "label": "PasswordResetLinkController.php",
       "file_type": "code",
       "source_file": "apps/web/app/Http/Controllers/Auth/PasswordResetLinkController.php",
@@ -6904,15 +7014,59 @@
       "norm_label": "passwordresetlinkcontroller.php"
     },
     {
-      "label": "RegisteredUserController.php",
+      "label": "LoginRequest.php",
       "file_type": "code",
-      "source_file": "apps/web/app/Http/Controllers/Auth/RegisteredUserController.php",
+      "source_file": "apps/web/app/Http/Requests/Auth/LoginRequest.php",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "apps_web_app_http_controllers_auth_registeredusercontroller",
+      "id": "apps_web_app_http_requests_auth_loginrequest",
       "community": 15,
       "community_name": "NewPasswordController.php",
-      "norm_label": "registeredusercontroller.php"
+      "norm_label": "loginrequest.php"
+    },
+    {
+      "label": "cache.php",
+      "file_type": "code",
+      "source_file": "apps/web/config/cache.php",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "apps_web_config_cache",
+      "community": 15,
+      "community_name": "NewPasswordController.php",
+      "norm_label": "cache.php"
+    },
+    {
+      "label": "database.php",
+      "file_type": "code",
+      "source_file": "apps/web/config/database.php",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "apps_web_config_database",
+      "community": 15,
+      "community_name": "NewPasswordController.php",
+      "norm_label": "database.php"
+    },
+    {
+      "label": "session.php",
+      "file_type": "code",
+      "source_file": "apps/web/config/session.php",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "apps_web_config_session",
+      "community": 15,
+      "community_name": "NewPasswordController.php",
+      "norm_label": "session.php"
+    },
+    {
+      "label": "Illuminate\\Auth\\Events\\Lockout",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "illuminate_auth_events_lockout",
+      "community": 15,
+      "community_name": "NewPasswordController.php",
+      "norm_label": "illuminate\\auth\\events\\lockout"
     },
     {
       "label": "Illuminate\\Auth\\Events\\PasswordReset",
@@ -6926,28 +7080,6 @@
       "norm_label": "illuminate\\auth\\events\\passwordreset"
     },
     {
-      "label": "Illuminate\\Auth\\Events\\Registered",
-      "file_type": "code",
-      "source_file": "",
-      "source_location": "",
-      "_origin": "ast",
-      "id": "illuminate_auth_events_registered",
-      "community": 15,
-      "community_name": "NewPasswordController.php",
-      "norm_label": "illuminate\\auth\\events\\registered"
-    },
-    {
-      "label": "Illuminate\\Support\\Facades\\Hash",
-      "file_type": "code",
-      "source_file": "",
-      "source_location": "",
-      "_origin": "ast",
-      "id": "illuminate_support_facades_hash",
-      "community": 15,
-      "community_name": "NewPasswordController.php",
-      "norm_label": "illuminate\\support\\facades\\hash"
-    },
-    {
       "label": "Illuminate\\Support\\Facades\\Password",
       "file_type": "code",
       "source_file": "",
@@ -6959,26 +7091,26 @@
       "norm_label": "illuminate\\support\\facades\\password"
     },
     {
-      "label": "Illuminate\\Validation\\Rules",
+      "label": "Illuminate\\Support\\Facades\\RateLimiter",
       "file_type": "code",
       "source_file": "",
       "source_location": "",
       "_origin": "ast",
-      "id": "illuminate_validation_rules",
+      "id": "illuminate_support_facades_ratelimiter",
       "community": 15,
       "community_name": "NewPasswordController.php",
-      "norm_label": "illuminate\\validation\\rules"
+      "norm_label": "illuminate\\support\\facades\\ratelimiter"
     },
     {
-      "label": "Illuminate\\Validation\\Rules\\Password",
+      "label": "Illuminate\\Support\\Str",
       "file_type": "code",
       "source_file": "",
       "source_location": "",
       "_origin": "ast",
-      "id": "illuminate_validation_rules_password",
+      "id": "illuminate_support_str",
       "community": 15,
       "community_name": "NewPasswordController.php",
-      "norm_label": "illuminate\\validation\\rules\\password"
+      "norm_label": "illuminate\\support\\str"
     },
     {
       "label": "Illuminate\\Validation\\ValidationException",
@@ -6990,6 +7122,17 @@
       "community": 15,
       "community_name": "NewPasswordController.php",
       "norm_label": "illuminate\\validation\\validationexception"
+    },
+    {
+      "label": "Pdo\\Mysql",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "pdo_mysql",
+      "community": 15,
+      "community_name": "NewPasswordController.php",
+      "norm_label": "pdo\\mysql"
     },
     {
       "label": "naming-consistent-terminology.md",
@@ -8939,72 +9082,6 @@
       "norm_label": "use `x or default` for fallback values"
     },
     {
-      "label": "EmailVerificationPromptController.php",
-      "file_type": "code",
-      "source_file": "apps/web/app/Http/Controllers/Auth/EmailVerificationPromptController.php",
-      "source_location": "L1",
-      "_origin": "ast",
-      "id": "apps_web_app_http_controllers_auth_emailverificationpromptcontroller",
-      "community": 17,
-      "community_name": "Illuminate\\Http\\Request",
-      "norm_label": "emailverificationpromptcontroller.php"
-    },
-    {
-      "label": "DashboardController.php",
-      "file_type": "code",
-      "source_file": "apps/web/app/Http/Controllers/DashboardController.php",
-      "source_location": "L1",
-      "_origin": "ast",
-      "id": "apps_web_app_http_controllers_dashboardcontroller",
-      "community": 17,
-      "community_name": "Illuminate\\Http\\Request",
-      "norm_label": "dashboardcontroller.php"
-    },
-    {
-      "label": "ModelPrediksiController.php",
-      "file_type": "code",
-      "source_file": "apps/web/app/Http/Controllers/ModelPrediksiController.php",
-      "source_location": "L1",
-      "_origin": "ast",
-      "id": "apps_web_app_http_controllers_modelprediksicontroller",
-      "community": 17,
-      "community_name": "Illuminate\\Http\\Request",
-      "norm_label": "modelprediksicontroller.php"
-    },
-    {
-      "label": "PublicMapController.php",
-      "file_type": "code",
-      "source_file": "apps/web/app/Http/Controllers/PublicMapController.php",
-      "source_location": "L1",
-      "_origin": "ast",
-      "id": "apps_web_app_http_controllers_publicmapcontroller",
-      "community": 17,
-      "community_name": "Illuminate\\Http\\Request",
-      "norm_label": "publicmapcontroller.php"
-    },
-    {
-      "label": "PuncakSeranganController.php",
-      "file_type": "code",
-      "source_file": "apps/web/app/Http/Controllers/PuncakSeranganController.php",
-      "source_location": "L1",
-      "_origin": "ast",
-      "id": "apps_web_app_http_controllers_puncakserangancontroller",
-      "community": 17,
-      "community_name": "Illuminate\\Http\\Request",
-      "norm_label": "puncakserangancontroller.php"
-    },
-    {
-      "label": "StatusEndemisController.php",
-      "file_type": "code",
-      "source_file": "apps/web/app/Http/Controllers/StatusEndemisController.php",
-      "source_location": "L1",
-      "_origin": "ast",
-      "id": "apps_web_app_http_controllers_statusendemiscontroller",
-      "community": 17,
-      "community_name": "Illuminate\\Http\\Request",
-      "norm_label": "statusendemiscontroller.php"
-    },
-    {
       "label": "HandleInertiaRequests.php",
       "file_type": "code",
       "source_file": "apps/web/app/Http/Middleware/HandleInertiaRequests.php",
@@ -9091,17 +9168,6 @@
       "community": 17,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "illuminate\\http\\request"
-    },
-    {
-      "label": "Inertia\\Inertia",
-      "file_type": "code",
-      "source_file": "",
-      "source_location": "",
-      "_origin": "ast",
-      "id": "inertia_inertia",
-      "community": 17,
-      "community_name": "Illuminate\\Http\\Request",
-      "norm_label": "inertia\\inertia"
     },
     {
       "label": "Inertia\\Middleware",
@@ -9632,6 +9698,17 @@
       "norm_label": "ml/readme.md"
     },
     {
+      "label": "StatusEndemisController.php",
+      "file_type": "code",
+      "source_file": "apps/web/app/Http/Controllers/StatusEndemisController.php",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "apps_web_app_http_controllers_statusendemiscontroller",
+      "community": 19,
+      "community_name": "StatusEndemisService",
+      "norm_label": "statusendemiscontroller.php"
+    },
+    {
       "label": "Kecamatan.php",
       "file_type": "code",
       "source_file": "apps/web/app/Models/Kecamatan.php",
@@ -9663,17 +9740,6 @@
       "community": 19,
       "community_name": "StatusEndemisService",
       "norm_label": "statusendemis.php"
-    },
-    {
-      "label": "StatusEndemisService.php",
-      "file_type": "code",
-      "source_file": "apps/web/app/Services/StatusEndemisService.php",
-      "source_location": "L1",
-      "_origin": "ast",
-      "id": "apps_web_app_services_statusendemisservice",
-      "community": 19,
-      "community_name": "StatusEndemisService",
-      "norm_label": "statusendemisservice.php"
     },
     {
       "label": "console.php",
@@ -9718,17 +9784,6 @@
       "community": 19,
       "community_name": "StatusEndemisService",
       "norm_label": "illuminate\\support\\facades\\artisan"
-    },
-    {
-      "label": "Illuminate\\Support\\Facades\\DB",
-      "file_type": "code",
-      "source_file": "",
-      "source_location": "",
-      "_origin": "ast",
-      "id": "illuminate_support_facades_db",
-      "community": 19,
-      "community_name": "StatusEndemisService",
-      "norm_label": "illuminate\\support\\facades\\db"
     },
     {
       "label": "debugbar.php",
@@ -10072,6 +10127,17 @@
       "norm_label": "`usememo` & *dependencies*"
     },
     {
+      "label": "AuthenticatedSessionController.php",
+      "file_type": "code",
+      "source_file": "apps/web/app/Http/Controllers/Auth/AuthenticatedSessionController.php",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "apps_web_app_http_controllers_auth_authenticatedsessioncontroller",
+      "community": 198,
+      "community_name": "Inertia\\Response",
+      "norm_label": "authenticatedsessioncontroller.php"
+    },
+    {
       "label": "ConfirmablePasswordController.php",
       "file_type": "code",
       "source_file": "apps/web/app/Http/Controllers/Auth/ConfirmablePasswordController.php",
@@ -10081,6 +10147,17 @@
       "community": 198,
       "community_name": "Inertia\\Response",
       "norm_label": "confirmablepasswordcontroller.php"
+    },
+    {
+      "label": "Illuminate\\Support\\Facades\\Auth",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "illuminate_support_facades_auth",
+      "community": 198,
+      "community_name": "Inertia\\Response",
+      "norm_label": "illuminate\\support\\facades\\auth"
     },
     {
       "label": "Inertia\\Response",
@@ -10094,15 +10171,70 @@
       "norm_label": "inertia\\response"
     },
     {
-      "label": "StoreKecamatanRequest.php",
+      "label": "PasswordController.php",
       "file_type": "code",
-      "source_file": "apps/web/app/Http/Requests/StoreKecamatanRequest.php",
+      "source_file": "apps/web/app/Http/Controllers/Auth/PasswordController.php",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "apps_web_app_http_requests_storekecamatanrequest",
+      "id": "apps_web_app_http_controllers_auth_passwordcontroller",
       "community": 199,
-      "community_name": "StoreKecamatanRequest",
-      "norm_label": "storekecamatanrequest.php"
+      "community_name": "RegisteredUserController.php",
+      "norm_label": "passwordcontroller.php"
+    },
+    {
+      "label": "RegisteredUserController.php",
+      "file_type": "code",
+      "source_file": "apps/web/app/Http/Controllers/Auth/RegisteredUserController.php",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "apps_web_app_http_controllers_auth_registeredusercontroller",
+      "community": 199,
+      "community_name": "RegisteredUserController.php",
+      "norm_label": "registeredusercontroller.php"
+    },
+    {
+      "label": "Illuminate\\Auth\\Events\\Registered",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "illuminate_auth_events_registered",
+      "community": 199,
+      "community_name": "RegisteredUserController.php",
+      "norm_label": "illuminate\\auth\\events\\registered"
+    },
+    {
+      "label": "Illuminate\\Support\\Facades\\Hash",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "illuminate_support_facades_hash",
+      "community": 199,
+      "community_name": "RegisteredUserController.php",
+      "norm_label": "illuminate\\support\\facades\\hash"
+    },
+    {
+      "label": "Illuminate\\Validation\\Rules",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "illuminate_validation_rules",
+      "community": 199,
+      "community_name": "RegisteredUserController.php",
+      "norm_label": "illuminate\\validation\\rules"
+    },
+    {
+      "label": "Illuminate\\Validation\\Rules\\Password",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "illuminate_validation_rules_password",
+      "community": 199,
+      "community_name": "RegisteredUserController.php",
+      "norm_label": "illuminate\\validation\\rules\\password"
     },
     {
       "label": "Alert.jsx",
@@ -10116,50 +10248,6 @@
       "norm_label": "alert.jsx"
     },
     {
-      "label": "ApplicationLogo.jsx",
-      "file_type": "code",
-      "source_file": "apps/web/resources/js/Components/ApplicationLogo.jsx",
-      "source_location": "L1",
-      "_origin": "ast",
-      "id": "apps_web_resources_js_components_applicationlogo",
-      "community": 2,
-      "community_name": "DataSerangan.jsx",
-      "norm_label": "applicationlogo.jsx"
-    },
-    {
-      "label": "Dropdown.jsx",
-      "file_type": "code",
-      "source_file": "apps/web/resources/js/Components/Dropdown.jsx",
-      "source_location": "L1",
-      "_origin": "ast",
-      "id": "apps_web_resources_js_components_dropdown",
-      "community": 2,
-      "community_name": "DataSerangan.jsx",
-      "norm_label": "dropdown.jsx"
-    },
-    {
-      "label": "DropDownContext",
-      "file_type": "code",
-      "source_file": "apps/web/resources/js/Components/Dropdown.jsx",
-      "source_location": "L5",
-      "_origin": "ast",
-      "id": "apps_web_resources_js_components_dropdown_dropdowncontext",
-      "community": 2,
-      "community_name": "DataSerangan.jsx",
-      "norm_label": "dropdowncontext"
-    },
-    {
-      "label": "NavLink.jsx",
-      "file_type": "code",
-      "source_file": "apps/web/resources/js/Components/NavLink.jsx",
-      "source_location": "L1",
-      "_origin": "ast",
-      "id": "apps_web_resources_js_components_navlink",
-      "community": 2,
-      "community_name": "DataSerangan.jsx",
-      "norm_label": "navlink.jsx"
-    },
-    {
       "label": "Pagination.jsx",
       "file_type": "code",
       "source_file": "apps/web/resources/js/Components/Pagination.jsx",
@@ -10169,17 +10257,6 @@
       "community": 2,
       "community_name": "DataSerangan.jsx",
       "norm_label": "pagination.jsx"
-    },
-    {
-      "label": "ResponsiveNavLink.jsx",
-      "file_type": "code",
-      "source_file": "apps/web/resources/js/Components/ResponsiveNavLink.jsx",
-      "source_location": "L1",
-      "_origin": "ast",
-      "id": "apps_web_resources_js_components_responsivenavlink",
-      "community": 2,
-      "community_name": "DataSerangan.jsx",
-      "norm_label": "responsivenavlink.jsx"
     },
     {
       "label": "Sidebar.jsx",
@@ -10257,17 +10334,6 @@
       "community": 2,
       "community_name": "DataSerangan.jsx",
       "norm_label": "adminlayout.jsx"
-    },
-    {
-      "label": "AuthenticatedLayout.jsx",
-      "file_type": "code",
-      "source_file": "apps/web/resources/js/Layouts/AuthenticatedLayout.jsx",
-      "source_location": "L1",
-      "_origin": "ast",
-      "id": "apps_web_resources_js_layouts_authenticatedlayout",
-      "community": 2,
-      "community_name": "DataSerangan.jsx",
-      "norm_label": "authenticatedlayout.jsx"
     },
     {
       "label": "DataSeranganDeleteModal.jsx",
@@ -10534,59 +10600,26 @@
       "norm_label": "fr-04: feature engineering - time features: bulan (sin/cos encoding), tahun -..."
     },
     {
-      "label": "cache.php",
+      "label": "web.php",
       "file_type": "code",
-      "source_file": "apps/web/config/cache.php",
+      "source_file": "apps/web/routes/web.php",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "apps_web_config_cache",
+      "id": "apps_web_routes_web",
       "community": 200,
-      "community_name": "Illuminate\\Support\\Str",
-      "norm_label": "cache.php"
+      "community_name": "DataSeranganController",
+      "norm_label": "web.php"
     },
     {
-      "label": "database.php",
-      "file_type": "code",
-      "source_file": "apps/web/config/database.php",
-      "source_location": "L1",
-      "_origin": "ast",
-      "id": "apps_web_config_database",
-      "community": 200,
-      "community_name": "Illuminate\\Support\\Str",
-      "norm_label": "database.php"
-    },
-    {
-      "label": "session.php",
-      "file_type": "code",
-      "source_file": "apps/web/config/session.php",
-      "source_location": "L1",
-      "_origin": "ast",
-      "id": "apps_web_config_session",
-      "community": 200,
-      "community_name": "Illuminate\\Support\\Str",
-      "norm_label": "session.php"
-    },
-    {
-      "label": "Illuminate\\Support\\Str",
+      "label": "Illuminate\\Support\\Facades\\Route",
       "file_type": "code",
       "source_file": "",
       "source_location": "",
       "_origin": "ast",
-      "id": "illuminate_support_str",
+      "id": "illuminate_support_facades_route",
       "community": 200,
-      "community_name": "Illuminate\\Support\\Str",
-      "norm_label": "illuminate\\support\\str"
-    },
-    {
-      "label": "Pdo\\Mysql",
-      "file_type": "code",
-      "source_file": "",
-      "source_location": "",
-      "_origin": "ast",
-      "id": "pdo_mysql",
-      "community": 200,
-      "community_name": "Illuminate\\Support\\Str",
-      "norm_label": "pdo\\mysql"
+      "community_name": "DataSeranganController",
+      "norm_label": "illuminate\\support\\facades\\route"
     },
     {
       "label": "DOCUMENTATION_POLICY.md",
@@ -10699,17 +10732,6 @@
       "norm_label": "return prose paragraphs that open with a counter-signal marker. paragraphs..."
     },
     {
-      "label": "DatabaseSeeder.php",
-      "file_type": "code",
-      "source_file": "apps/web/database/seeders/DatabaseSeeder.php",
-      "source_location": "L1",
-      "_origin": "ast",
-      "id": "apps_web_database_seeders_databaseseeder",
-      "community": 22,
-      "community_name": "Database Seeders",
-      "norm_label": "databaseseeder.php"
-    },
-    {
       "label": "KecamatanSeeder.php",
       "file_type": "code",
       "source_file": "apps/web/database/seeders/KecamatanSeeder.php",
@@ -10717,7 +10739,7 @@
       "_origin": "ast",
       "id": "apps_web_database_seeders_kecamatanseeder",
       "community": 22,
-      "community_name": "Database Seeders",
+      "community_name": "Illuminate\\Database\\Seeder",
       "norm_label": "kecamatanseeder.php"
     },
     {
@@ -10728,19 +10750,8 @@
       "_origin": "ast",
       "id": "apps_web_database_seeders_optseeder",
       "community": 22,
-      "community_name": "Database Seeders",
+      "community_name": "Illuminate\\Database\\Seeder",
       "norm_label": "optseeder.php"
-    },
-    {
-      "label": "Illuminate\\Database\\Console\\Seeds\\WithoutModelEvents",
-      "file_type": "code",
-      "source_file": "",
-      "source_location": "",
-      "_origin": "ast",
-      "id": "illuminate_database_console_seeds_withoutmodelevents",
-      "community": 22,
-      "community_name": "Database Seeders",
-      "norm_label": "illuminate\\database\\console\\seeds\\withoutmodelevents"
     },
     {
       "label": "Illuminate\\Database\\Seeder",
@@ -10750,7 +10761,7 @@
       "_origin": "ast",
       "id": "illuminate_database_seeder",
       "community": 22,
-      "community_name": "Database Seeders",
+      "community_name": "Illuminate\\Database\\Seeder",
       "norm_label": "illuminate\\database\\seeder"
     },
     {
@@ -10765,17 +10776,6 @@
       "norm_label": "profilecontroller.php"
     },
     {
-      "label": "LoginRequest.php",
-      "file_type": "code",
-      "source_file": "apps/web/app/Http/Requests/Auth/LoginRequest.php",
-      "source_location": "L1",
-      "_origin": "ast",
-      "id": "apps_web_app_http_requests_auth_loginrequest",
-      "community": 24,
-      "community_name": "ProfileController.php",
-      "norm_label": "loginrequest.php"
-    },
-    {
       "label": "ProfileUpdateRequest.php",
       "file_type": "code",
       "source_file": "apps/web/app/Http/Requests/ProfileUpdateRequest.php",
@@ -10785,17 +10785,6 @@
       "community": 24,
       "community_name": "ProfileController.php",
       "norm_label": "profileupdaterequest.php"
-    },
-    {
-      "label": "Illuminate\\Auth\\Events\\Lockout",
-      "file_type": "code",
-      "source_file": "",
-      "source_location": "",
-      "_origin": "ast",
-      "id": "illuminate_auth_events_lockout",
-      "community": 24,
-      "community_name": "ProfileController.php",
-      "norm_label": "illuminate\\auth\\events\\lockout"
     },
     {
       "label": "Illuminate\\Contracts\\Auth\\MustVerifyEmail",
@@ -10818,28 +10807,6 @@
       "community": 24,
       "community_name": "ProfileController.php",
       "norm_label": "illuminate\\contracts\\validation\\validationrule"
-    },
-    {
-      "label": "Illuminate\\Support\\Facades\\Auth",
-      "file_type": "code",
-      "source_file": "",
-      "source_location": "",
-      "_origin": "ast",
-      "id": "illuminate_support_facades_auth",
-      "community": 24,
-      "community_name": "ProfileController.php",
-      "norm_label": "illuminate\\support\\facades\\auth"
-    },
-    {
-      "label": "Illuminate\\Support\\Facades\\RateLimiter",
-      "file_type": "code",
-      "source_file": "",
-      "source_location": "",
-      "_origin": "ast",
-      "id": "illuminate_support_facades_ratelimiter",
-      "community": 24,
-      "community_name": "ProfileController.php",
-      "norm_label": "illuminate\\support\\facades\\ratelimiter"
     },
     {
       "label": "Illuminate\\Support\\Facades\\Redirect",
@@ -11095,6 +11062,28 @@
       "norm_label": "when to apply"
     },
     {
+      "label": "ModelPrediksiController.php",
+      "file_type": "code",
+      "source_file": "apps/web/app/Http/Controllers/ModelPrediksiController.php",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "apps_web_app_http_controllers_modelprediksicontroller",
+      "community": 27,
+      "community_name": "ModelPrediksiController",
+      "norm_label": "modelprediksicontroller.php"
+    },
+    {
+      "label": "PuncakSeranganController.php",
+      "file_type": "code",
+      "source_file": "apps/web/app/Http/Controllers/PuncakSeranganController.php",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "apps_web_app_http_controllers_puncakserangancontroller",
+      "community": 28,
+      "community_name": "PuncakSeranganController",
+      "norm_label": "puncakserangancontroller.php"
+    },
+    {
       "label": "AppServiceProvider.php",
       "file_type": "code",
       "source_file": "apps/web/app/Providers/AppServiceProvider.php",
@@ -11170,6 +11159,17 @@
       "community": 3,
       "community_name": "Illuminate\\Foundation\\Http\\FormRequest",
       "norm_label": "storedataseranganrequest.php"
+    },
+    {
+      "label": "StoreKecamatanRequest.php",
+      "file_type": "code",
+      "source_file": "apps/web/app/Http/Requests/StoreKecamatanRequest.php",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "apps_web_app_http_requests_storekecamatanrequest",
+      "community": 3,
+      "community_name": "Illuminate\\Foundation\\Http\\FormRequest",
+      "norm_label": "storekecamatanrequest.php"
     },
     {
       "label": "StoreOptRequest.php",
@@ -14923,7 +14923,7 @@
       "label": "[2026-08-28] - Implementasi Auth, Standarisasi UI & Navbar Admin",
       "file_type": "document",
       "source_file": ".agents/rules/CONTEXT.md",
-      "source_location": "L24",
+      "source_location": "L27",
       "_origin": "ast",
       "id": "agents_rules_context_2026_08_28_implementasi_auth_standarisasi_ui_navbar_admin",
       "community": 66,
@@ -14934,7 +14934,7 @@
       "label": "[2026-09-27] - Refaktor Arsitektur Dashboard (UI & Service Pattern)",
       "file_type": "document",
       "source_file": ".agents/rules/CONTEXT.md",
-      "source_location": "L43",
+      "source_location": "L48",
       "_origin": "ast",
       "id": "agents_rules_context_2026_09_27_refaktor_arsitektur_dashboard_ui_service_pattern",
       "community": 66,
@@ -14945,7 +14945,7 @@
       "label": "[2026-09-27] (Sesi 2) - Sinkronisasi Data Historis (Luas) & Prediksi (Endemis) pada Peta",
       "file_type": "document",
       "source_file": ".agents/rules/CONTEXT.md",
-      "source_location": "L52",
+      "source_location": "L60",
       "_origin": "ast",
       "id": "agents_rules_context_2026_09_27_sesi_2_sinkronisasi_data_historis_luas_prediksi_endemis_pada_peta",
       "community": 66,
@@ -14956,7 +14956,7 @@
       "label": "[2026-10-13] - Refaktor & Peningkatan Sidebar (Desktop Full/Compact & Mobile Full Drawer)",
       "file_type": "document",
       "source_file": ".agents/rules/CONTEXT.md",
-      "source_location": "L62",
+      "source_location": "L72",
       "_origin": "ast",
       "id": "agents_rules_context_2026_10_13_refaktor_peningkatan_sidebar_desktop_full_compact_mobile_full_drawer",
       "community": 66,
@@ -14964,10 +14964,21 @@
       "norm_label": "[2026-10-13] - refaktor & peningkatan sidebar (desktop full/compact & mobile full drawer)"
     },
     {
+      "label": "[2026-10-13] (Sesi 2) - Redesign Gaya Adminator (Sidebar & Navbar)",
+      "file_type": "document",
+      "source_file": ".agents/rules/CONTEXT.md",
+      "source_location": "L89",
+      "_origin": "ast",
+      "id": "agents_rules_context_2026_10_13_sesi_2_redesign_gaya_adminator_sidebar_navbar",
+      "community": 66,
+      "community_name": "\ud83d\udcc5 Log Aktivitas & Konteks Saat Ini",
+      "norm_label": "[2026-10-13] (sesi 2) - redesign gaya adminator (sidebar & navbar)"
+    },
+    {
       "label": "\ud83c\udfd7 Arsitektur & Aturan Kode (Code Conventions)",
       "file_type": "document",
       "source_file": ".agents/rules/CONTEXT.md",
-      "source_location": "L15",
+      "source_location": "L16",
       "_origin": "ast",
       "id": "agents_rules_context_arsitektur_aturan_kode_code_conventions",
       "community": 66,
@@ -14978,7 +14989,7 @@
       "label": "\ud83d\udcc5 Log Aktivitas & Konteks Saat Ini",
       "file_type": "document",
       "source_file": ".agents/rules/CONTEXT.md",
-      "source_location": "L22",
+      "source_location": "L25",
       "_origin": "ast",
       "id": "agents_rules_context_log_aktivitas_konteks_saat_ini",
       "community": 66,
@@ -22167,7 +22178,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/resources/js/Components/Sidebar.jsx",
-      "source_location": "L2",
+      "source_location": "L3",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_resources_js_components_sidebar",
@@ -22196,18 +22207,6 @@
       "_origin": "ast",
       "source": "apps_web_resources_js_layouts_adminlayout",
       "target": "apps_web_resources_js_components_sidebar_sidebar",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/web/resources/js/Layouts/AdminLayout.jsx",
-      "source_location": "L3",
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "apps_web_resources_js_layouts_adminlayout",
-      "target": "apps_web_resources_js_components_dropdown_dropdown",
       "confidence_score": 1.0
     },
     {
@@ -24015,7 +24014,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/resources/js/Components/Sidebar.jsx",
-      "source_location": "L2",
+      "source_location": "L3",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_resources_js_components_sidebar",
@@ -24044,18 +24043,6 @@
       "_origin": "ast",
       "source": "apps_web_resources_js_layouts_adminlayout",
       "target": "apps_web_resources_js_components_sidebar",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/web/resources/js/Layouts/AdminLayout.jsx",
-      "source_location": "L3",
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "apps_web_resources_js_layouts_adminlayout",
-      "target": "apps_web_resources_js_components_dropdown",
       "confidence_score": 1.0
     },
     {
@@ -26641,7 +26628,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": ".agents/rules/CONTEXT.md",
-      "source_location": "L24",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast",
       "source": "agents_rules_context_log_aktivitas_konteks_saat_ini",
@@ -26652,7 +26639,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": ".agents/rules/CONTEXT.md",
-      "source_location": "L43",
+      "source_location": "L48",
       "weight": 1.0,
       "_origin": "ast",
       "source": "agents_rules_context_log_aktivitas_konteks_saat_ini",
@@ -26663,7 +26650,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": ".agents/rules/CONTEXT.md",
-      "source_location": "L52",
+      "source_location": "L60",
       "weight": 1.0,
       "_origin": "ast",
       "source": "agents_rules_context_log_aktivitas_konteks_saat_ini",
@@ -26674,7 +26661,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": ".agents/rules/CONTEXT.md",
-      "source_location": "L62",
+      "source_location": "L72",
       "weight": 1.0,
       "_origin": "ast",
       "source": "agents_rules_context_log_aktivitas_konteks_saat_ini",
@@ -26685,7 +26672,18 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": ".agents/rules/CONTEXT.md",
-      "source_location": "L15",
+      "source_location": "L89",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "agents_rules_context_log_aktivitas_konteks_saat_ini",
+      "target": "agents_rules_context_2026_10_13_sesi_2_redesign_gaya_adminator_sidebar_navbar",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".agents/rules/CONTEXT.md",
+      "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast",
       "source": "agents_rules_context_project_context_session_log",
@@ -26696,7 +26694,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": ".agents/rules/CONTEXT.md",
-      "source_location": "L22",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast",
       "source": "agents_rules_context_project_context_session_log",
@@ -35122,7 +35120,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/resources/js/Components/Sidebar.jsx",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_resources_js_components_sidebar",
@@ -39527,5 +39525,5 @@
       "source_file": "docker-compose.yml"
     }
   ],
-  "built_at_commit": "aaf97175d6c7d8c330bfca51be6d0bbbee867ac6"
+  "built_at_commit": "66d5b6bb2dc2d85b893b4f04b34d76d66ab15729"
 }

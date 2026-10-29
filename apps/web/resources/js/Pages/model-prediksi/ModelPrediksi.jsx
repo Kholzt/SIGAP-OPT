@@ -38,7 +38,7 @@ export default function ModelPrediksi() {
                 {/* Top Split Section */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
                     {/* Left Parameter Form Card */}
-                    <div className="lg:col-span-4 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs flex flex-col justify-between">
+                    <div className="lg:col-span-4 bg-white rounded-lg p-6 border border-slate-200 shadow-xs flex flex-col justify-between">
                         <div className="space-y-5">
                             <div className="flex items-center gap-2 pb-2 border-b border-slate-100">
                                 <Sliders className="w-5 h-5 text-primary-800" />
@@ -57,7 +57,7 @@ export default function ModelPrediksi() {
                                         onChange={(e) =>
                                             setPeriode(e.target.value)
                                         }
-                                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                                        className="w-full bg-slate-50 border border-slate-200 rounded-md px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"
                                     >
                                         <option value="2025/2026">
                                             2025/2026
@@ -77,7 +77,7 @@ export default function ModelPrediksi() {
                                         onChange={(e) =>
                                             setDesa(e.target.value)
                                         }
-                                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                                        className="w-full bg-slate-50 border border-slate-200 rounded-md px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"
                                     >
                                         <option value="Desa A">Desa A</option>
                                         <option value="Bataan">Bataan</option>
@@ -96,7 +96,7 @@ export default function ModelPrediksi() {
                                         onChange={(e) =>
                                             setJenisOPT(e.target.value)
                                         }
-                                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                                        className="w-full bg-slate-50 border border-slate-200 rounded-md px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"
                                     >
                                         <option value="Tikus Sawah">
                                             Tikus Sawah
@@ -110,14 +110,14 @@ export default function ModelPrediksi() {
                             </div>
                         </div>
 
-                        <button className="w-full mt-6 bg-slate-950 text-white font-bold py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 hover:bg-slate-800 transition shadow-md text-sm">
+                        <button className="w-full mt-6 bg-slate-950 text-white font-bold py-2.5 px-4 rounded-md flex items-center justify-center gap-2 hover:bg-slate-800 transition shadow-sm text-sm">
                             <Zap className="w-4 h-4 fill-amber-400 text-amber-400" />
                             Jalankan Prediksi
                         </button>
                     </div>
 
                     {/* Right Spatial Map Card */}
-                    <div className="lg:col-span-8 bg-[#0C2329] rounded-2xl relative overflow-hidden border border-slate-800 shadow-md min-h-[380px] flex flex-col">
+                    <div className="lg:col-span-8 bg-[#0C2329] rounded-lg relative overflow-hidden border border-slate-800 shadow-md min-h-[380px] flex flex-col">
                         {/* Map Header / Live Badge */}
                         <div className="absolute top-4 left-4 z-20 flex items-center gap-2 bg-white/90 backdrop-blur-md px-3.5 py-1.5 rounded-full shadow-xs">
                             <span className="w-2.5 h-2.5 bg-primary-500 rounded-full animate-pulse"></span>
@@ -128,13 +128,13 @@ export default function ModelPrediksi() {
 
                         {/* Controls Top Right */}
                         <div className="absolute top-4 right-4 z-20 flex flex-col gap-2">
-                            <button className="w-9 h-9 bg-white/90 backdrop-blur-md rounded-xl text-slate-800 flex items-center justify-center hover:bg-white transition shadow-sm">
+                            <button className="w-8 h-8 bg-white/90 backdrop-blur-md rounded-md text-slate-800 flex items-center justify-center hover:bg-white transition shadow-xs">
                                 <Plus className="w-4 h-4" />
                             </button>
-                            <button className="w-9 h-9 bg-white/90 backdrop-blur-md rounded-xl text-slate-800 flex items-center justify-center hover:bg-white transition shadow-sm">
+                            <button className="w-8 h-8 bg-white/90 backdrop-blur-md rounded-md text-slate-800 flex items-center justify-center hover:bg-white transition shadow-xs">
                                 <Minus className="w-4 h-4" />
                             </button>
-                            <button className="w-9 h-9 bg-white/90 backdrop-blur-md rounded-xl text-slate-800 flex items-center justify-center hover:bg-white transition shadow-sm">
+                            <button className="w-8 h-8 bg-white/90 backdrop-blur-md rounded-md text-slate-800 flex items-center justify-center hover:bg-white transition shadow-xs">
                                 <Layers className="w-4 h-4" />
                             </button>
                         </div>
@@ -240,7 +240,7 @@ export default function ModelPrediksi() {
                             </svg>
 
                             {/* Floating Map Legend Box Bottom Left */}
-                            <div className="absolute bottom-4 left-4 z-20 bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-xl max-w-xs border border-slate-100 text-xs">
+                            <div className="absolute bottom-4 left-4 z-20 bg-white/95 backdrop-blur-md rounded-lg p-4 shadow-xl max-w-xs border border-slate-100 text-xs">
                                 <div className="flex items-center gap-1.5 text-slate-800 font-bold mb-1">
                                     <Info className="w-4 h-4 text-primary-700" />
                                     <span>Keterangan Peta</span>
@@ -273,7 +273,7 @@ export default function ModelPrediksi() {
                 </div>
 
                 {/* Bottom Prediction Results Table */}
-                <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                <div className="bg-white rounded-lg border border-slate-200 shadow-xs overflow-hidden">
                     <div className="p-6 border-b border-slate-100">
                         <h2 className="text-lg font-bold text-slate-900">
                             Prediksi Luas Serangan
@@ -319,20 +319,20 @@ export default function ModelPrediksi() {
                     <div className="p-4 bg-slate-50/60 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-semibold text-slate-600">
                         <span>Menampilkan 1-10 dari 480 data</span>
                         <div className="flex items-center gap-1.5">
-                            <button className="p-2 border border-slate-200 rounded-lg bg-white text-slate-400 hover:text-slate-600 transition">
+                            <button className="p-2 border border-slate-200 rounded-md bg-white text-slate-400 hover:text-slate-600 transition">
                                 <ChevronLeft className="w-4 h-4" />
                             </button>
-                            <button className="w-8 h-8 rounded-lg bg-[#006654] text-white font-bold flex items-center justify-center">
+                            <button className="w-8 h-8 rounded-md bg-[#006654] text-white font-bold flex items-center justify-center">
                                 1
                             </button>
-                            <button className="w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 flex items-center justify-center">
+                            <button className="w-8 h-8 rounded-md bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 flex items-center justify-center">
                                 2
                             </button>
-                            <button className="w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 flex items-center justify-center">
+                            <button className="w-8 h-8 rounded-md bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 flex items-center justify-center">
                                 3
                             </button>
                             <span className="px-1 text-slate-400">...</span>
-                            <button className="p-2 border border-slate-200 rounded-lg bg-white text-slate-700 hover:bg-slate-50 transition">
+                            <button className="p-2 border border-slate-200 rounded-md bg-white text-slate-700 hover:bg-slate-50 transition">
                                 <ChevronRight className="w-4 h-4" />
                             </button>
                         </div>

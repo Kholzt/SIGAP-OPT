@@ -50,11 +50,11 @@ export default function DataSeranganImportModal({ isOpen, onClose }) {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
             <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onClick={handleClose} />
 
-            <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-md p-6">
+            <div className="relative bg-white rounded-lg shadow-xl w-full max-w-md p-6">
                 {/* Close */}
                 <button
                     onClick={handleClose}
-                    className="absolute right-4 top-4 p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 transition"
+                    className="absolute right-4 top-4 p-1.5 rounded-md hover:bg-slate-100 text-slate-500 transition"
                 >
                     <X className="w-5 h-5" />
                 </button>
@@ -76,7 +76,7 @@ export default function DataSeranganImportModal({ isOpen, onClose }) {
                     onDragLeave={() => setDragOver(false)}
                     onDrop={handleDrop}
                     onClick={() => inputRef.current?.click()}
-                    className={`border-2 border-dashed rounded-xl p-8 mb-4 flex flex-col items-center cursor-pointer transition ${
+                    className={`border-2 border-dashed rounded-md p-8 mb-4 flex flex-col items-center cursor-pointer transition ${
                         dragOver ? 'border-primary-400 bg-primary-50' : 'border-slate-200 hover:bg-slate-50'
                     }`}
                 >
@@ -120,7 +120,7 @@ export default function DataSeranganImportModal({ isOpen, onClose }) {
                     <button
                         type="button"
                         onClick={handleClose}
-                        className="flex-1 px-5 py-2.5 text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition"
+                        className="flex-1 px-4 py-2 text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-md transition"
                     >
                         Batal
                     </button>
@@ -128,7 +128,7 @@ export default function DataSeranganImportModal({ isOpen, onClose }) {
                         type="button"
                         onClick={handleImport}
                         disabled={!file || processing}
-                        className="flex-1 px-5 py-2.5 text-sm font-semibold text-white bg-primary-500 hover:bg-primary-600 rounded-xl transition disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="flex-1 px-4 py-2 text-sm font-semibold text-white bg-primary-500 hover:bg-primary-600 rounded-md transition disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         {processing ? 'Mengimpor...' : 'Import Data'}
                     </button>

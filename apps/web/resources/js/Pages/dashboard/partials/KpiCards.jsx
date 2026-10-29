@@ -4,9 +4,9 @@ import { Bug, TrendingUp, MapPin, AlertTriangle, Activity, Calendar } from 'luci
 
 function KpiCard({ title, value, icon: Icon, iconColor, bgColor }) {
     return (
-        <div className="bg-white p-5 rounded-3xl border border-slate-100 shadow-sm flex flex-col justify-between min-h-[140px]">
+        <div className="bg-white p-5 rounded-lg border border-slate-200 shadow-xs flex flex-col justify-between min-h-[140px]">
             <div className="flex items-center gap-3 mb-2">
-                <div className={`p-2 rounded-xl ${bgColor} ${iconColor}`}>
+                <div className={`p-2 rounded-md ${bgColor} ${iconColor}`}>
                     <Icon className="w-4 h-4" />
                 </div>
                 <h3 className="text-xs sm:text-sm font-semibold text-slate-500 leading-tight">{title}</h3>
@@ -36,12 +36,12 @@ export default function KpiCards() {
     return (
         <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4">
             {/* Focal Card */}
-            <div className="col-span-2 md:col-span-1 bg-slate-900 p-5 rounded-3xl shadow-sm flex flex-col justify-between relative overflow-hidden group min-h-[140px]">
+            <div className="col-span-2 md:col-span-1 bg-slate-900 p-5 rounded-lg shadow-xs flex flex-col justify-between relative overflow-hidden group min-h-[140px]">
                 <div className="absolute -top-4 -right-4 p-8 opacity-5 group-hover:scale-110 transition-transform duration-500">
                     <AlertTriangle className="w-24 h-24 text-white" />
                 </div>
                 <div className="relative z-10 flex items-center gap-3 mb-2">
-                    <div className="p-2 bg-slate-800 rounded-xl text-slate-300 border border-slate-700/50">
+                    <div className="p-2 bg-slate-800 rounded-md text-slate-300 border border-slate-700/50">
                         <AlertTriangle className="w-4 h-4" />
                     </div>
                     <h3 className="text-sm font-semibold text-slate-300">Total Serangan{yearLabel}</h3>

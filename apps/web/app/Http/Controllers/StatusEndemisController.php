@@ -29,7 +29,6 @@ class StatusEndemisController extends Controller
         $musimList      = $this->statusEndemisService->getMusimList();
         $statusMatrix = $this->statusEndemisService->getStatusMatrix3D();
         $luasMatrix   = $this->dataSerangan->getLuasMatrix3D();
-
         return Inertia::render('status-endemis/StatusEndemis', [
             'allKecamatan' => $allKecamatan,
             'allOPT'       => $allOPT,

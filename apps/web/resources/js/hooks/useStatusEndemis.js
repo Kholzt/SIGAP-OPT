@@ -2,9 +2,9 @@ import { useState, useEffect, useRef } from "react";
 import { router } from "@inertiajs/react";
 
 export default function UseStatusEndemis(filters) {
-    const [selectedKecamatan, setSelectedKecamatan] = useState(filters?.selectedKecamatan ?? null);
-    const [selectedOpt, setSelectedOpt] = useState(filters?.selectedOpt ?? null);
-    const [selectedMusimTanaman, setSelectedMusimTanaman] = useState(filters?.selectedMusimTanaman ?? null);
+    const [selectedKecamatan, setSelectedKecamatan] = useState(filters?.kecamatan_id ?? filters?.selectedKecamatan ?? null);
+    const [selectedOpt, setSelectedOpt] = useState(filters?.opt_id ?? filters?.selectedOpt ?? null);
+    const [selectedMusimTanaman, setSelectedMusimTanaman] = useState(filters?.musim ?? filters?.selectedMusimTanaman ?? null);
 
     const isFirstRender = useRef(true);
 

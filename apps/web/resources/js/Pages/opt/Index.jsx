@@ -78,7 +78,7 @@ export default function Index({ opts, search: initialSearch, flash }) {
                 </div>
                 <button
                     onClick={openCreate}
-                    className="flex items-center gap-2 bg-primary-500 hover:bg-primary-600 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition shadow-sm"
+                    className="flex items-center gap-2 bg-primary-500 hover:bg-primary-600 text-white text-sm font-semibold px-4 py-2 rounded-md transition shadow-xs"
                 >
                     <Plus className="w-4 h-4" />
                     Tambah OPT

@@ -18,13 +18,10 @@ import "./partials/chartConfig";
 export default function Dashboard() {
     const { all_kecamatan, filters, status_matrix, luas_matrix } = usePage().props;
     const [selectedKecamatanId, setSelectedKecamatanId] = useState("");
-    const [mapFilters, setMapFilters] = useState(filters);
 
     const handleMapFilterChange = (key, val) => {
         if (key === 'kecamatan_id') {
             setSelectedKecamatanId(val);
-        } else {
-            setMapFilters(prev => ({ ...prev, [key]: val }));
         }
     };
 
@@ -46,20 +43,21 @@ export default function Dashboard() {
                 </div>
 
                 {/* 6. PETA KONDISI OPT */}
-                <div className="bg-white p-2 rounded-[2rem] border border-slate-100 shadow-sm h-[600px] z-10 relative">
-                    <div className="w-full h-full rounded-[1.5rem] overflow-hidden">
+                <div className="bg-white p-1.5 rounded-lg border border-slate-200 shadow-xs h-[600px] z-10 relative">
+                    <div className="w-full h-full rounded-md overflow-hidden">
                         <StatusEndemisMap 
                             allKecamatan={all_kecamatan}
                             statusMatrix={status_matrix}
                             luasMatrix={luas_matrix}
-                            selectedOPTId={mapFilters.opt_id}
+                            selectedOPTId={filters?.opt_id}
                             filterPosition="floating"
                             defaultMode="luas"
                             showModeFilter={true}
                             hideModeSelector={false}
-                            filters={mapFilters} 
+                            filters={filters} 
                             selectedKecamatanId={selectedKecamatanId}
                             onFilterChange={handleMapFilterChange}
+                            showKecamatanOnly={true}
                         />
                     </div>
                 </div>

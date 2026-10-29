@@ -22,7 +22,7 @@ export default function OptDistributionChart() {
     };
 
     return (
-        <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col">
+        <div className="bg-white p-6 rounded-lg border border-slate-200 shadow-xs flex flex-col">
             <h2 className="text-base font-bold text-slate-800 mb-6">Serangan Berdasarkan Jenis OPT{yearLabel}</h2>
             <div className="flex-1 min-h-[220px]">
                 <Bar 

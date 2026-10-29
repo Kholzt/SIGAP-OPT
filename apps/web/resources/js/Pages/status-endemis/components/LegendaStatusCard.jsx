@@ -5,7 +5,7 @@ export default function LegendaStatusCard({
     selectedOPTName = "Wereng Batang Coklat",
 }) {
     return (
-        <div className="absolute bottom-5 left-5 z-[1000] w-72 sm:w-80 bg-white/90 backdrop-blur-md p-4.5 rounded-2xl shadow-xl border border-white/50 text-xs">
+        <div className="absolute bottom-5 left-5 z-[1000] w-72 sm:w-80 bg-white/95 backdrop-blur-md p-4.5 rounded-lg shadow-xl border border-slate-100 text-xs">
             <h4 className="text-sm font-bold text-slate-900 mb-2.5">
                 Legenda Status
             </h4>
@@ -20,7 +20,7 @@ export default function LegendaStatusCard({
                     <span>1 = Potensial</span>
                 </div>
                 <div className="flex items-center gap-2.5">
-                    <span className="w-3 h-3 rounded-full bg-[#F87171] shadow-2xs"></span>
+                    <span className="w-3 h-3 rounded-full bg-[#F97316] shadow-2xs"></span>
                     <span>2 = Sporadis</span>
                 </div>
                 <div className="flex items-center gap-2.5">

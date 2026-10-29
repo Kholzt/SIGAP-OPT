@@ -74,7 +74,7 @@ const Content = ({
                 >
                     <div
                         className={
-                            `rounded-xl ring-1 ring-slate-200 shadow-xl ` +
+                            `rounded-md ring-1 ring-slate-200 shadow-lg ` +
                             contentClasses
                         }
                     >

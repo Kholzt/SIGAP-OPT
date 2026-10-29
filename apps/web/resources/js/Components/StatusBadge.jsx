@@ -1,18 +1,14 @@
 import React from "react";
 
+export const STATUS_COLORS = {
+    Endemis: { hex: "#EF4444", bgClass: "bg-red-500", textClass: "text-red-500" },
+    Sporadis: { hex: "#F97316", bgClass: "bg-orange-500", textClass: "text-orange-500" },
+    Potensial: { hex: "#F59E0B", bgClass: "bg-amber-500", textClass: "text-amber-500" },
+    Aman: { hex: "#10B981", bgClass: "bg-emerald-500", textClass: "text-emerald-500" },
+};
+
 export const getStatusColor = (status) => {
-    switch (status) {
-        case "Aman":
-            return "#10B981";
-        case "Potensial":
-            return "#F59E0B";
-        case "Sporadis":
-            return "#F87171";
-        case "Endemis":
-            return "#EF4444";
-        default:
-            return "#10B981";
-    }
+    return STATUS_COLORS[status]?.hex || STATUS_COLORS.Aman.hex;
 };
 
 export default function StatusBadge({ status = "Aman" }) {

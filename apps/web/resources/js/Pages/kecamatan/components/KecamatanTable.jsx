@@ -4,7 +4,7 @@ import Pagination from '@/Components/Pagination';
 
 export default function KecamatanTable({ rows, paginator, searchValue, onSearch, onEdit, onDelete }) {
     return (
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <div className="bg-white rounded-lg border border-slate-200 shadow-xs overflow-hidden">
             {/* Search */}
             <div className="px-5 py-4 border-b border-slate-100">
                 <div className="relative max-w-xs">
@@ -15,7 +15,7 @@ export default function KecamatanTable({ rows, paginator, searchValue, onSearch,
                         placeholder="Cari nama kecamatan..."
                         value={searchValue}
                         onChange={(e) => onSearch(e.target.value)}
-                        className="w-full pl-9 pr-4 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent"
+                        className="w-full pl-9 pr-4 py-2 text-sm border border-slate-200 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent"
                     />
                 </div>
             </div>
@@ -50,10 +50,10 @@ export default function KecamatanTable({ rows, paginator, searchValue, onSearch,
                                     </td>
                                     <td className="px-5 py-3.5 text-right">
                                         <div className="flex justify-end gap-2">
-                                            <button data-testid={`btn-edit-${kec.nama_kecamatan}`} onClick={() => onEdit(kec)} className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-primary-600 bg-primary-50 hover:bg-primary-100 rounded-lg transition">
+                                            <button data-testid={`btn-edit-${kec.nama_kecamatan}`} onClick={() => onEdit(kec)} className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-primary-600 bg-primary-50 hover:bg-primary-100 rounded-md transition">
                                                 <Pencil className="w-3.5 h-3.5" /> Edit
                                             </button>
-                                            <button data-testid={`btn-delete-${kec.nama_kecamatan}`} onClick={() => onDelete(kec)} className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-lg transition">
+                                            <button data-testid={`btn-delete-${kec.nama_kecamatan}`} onClick={() => onDelete(kec)} className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-md transition">
                                                 <Trash2 className="w-3.5 h-3.5" /> Hapus
                                             </button>
                                         </div>

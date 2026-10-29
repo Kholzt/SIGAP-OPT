@@ -54,17 +54,17 @@ export default function DataSerangan({
                     <div className="flex flex-wrap items-center gap-2.5">
                         <button
                             onClick={ds.openCreate}
-                            className="flex items-center gap-2 bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition shadow-sm"
+                            className="flex items-center gap-2 bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold px-4 py-2 rounded-md transition shadow-xs"
                         >
                             <Plus className="w-4 h-4" /> Tambah Data
                         </button>
                         <button
                             onClick={ds.openImport}
-                            className="flex items-center gap-2 bg-white text-primary-700 border border-primary-600 px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-primary-50 transition shadow-sm"
+                            className="flex items-center gap-2 bg-white text-primary-700 border border-primary-600 px-4 py-2 rounded-md text-sm font-semibold hover:bg-primary-50 transition shadow-xs"
                         >
                             <FileSpreadsheet className="w-4 h-4" /> Import Excel
                         </button>
-                        <button className="flex items-center gap-2 bg-white text-slate-700 border border-slate-200 px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-50 transition shadow-sm">
+                        <button className="flex items-center gap-2 bg-white text-slate-700 border border-slate-200 px-4 py-2 rounded-md text-sm font-semibold hover:bg-slate-50 transition shadow-xs">
                             <FileText className="w-4 h-4" /> Export PDF
                         </button>
                     </div>

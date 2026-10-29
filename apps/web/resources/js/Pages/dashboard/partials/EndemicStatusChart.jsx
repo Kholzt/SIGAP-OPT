@@ -1,6 +1,7 @@
 import React from 'react';
 import { usePage } from '@inertiajs/react';
 import { Doughnut } from 'react-chartjs-2';
+import { STATUS_COLORS } from '@/Components/StatusBadge';
 import { cleanOptions } from './chartConfig';
 
 function LegendItem({ color, label }) {
@@ -23,14 +24,19 @@ export default function EndemicStatusChart() {
         datasets: [
             {
                 data: [dist.Endemis, dist.Sporadis, dist.Potensial, dist.Aman],
-                backgroundColor: ['#f43f5e', '#f59e0b', '#3b82f6', '#94a3b8'],
+                backgroundColor: [
+                    STATUS_COLORS.Endemis.hex,
+                    STATUS_COLORS.Sporadis.hex,
+                    STATUS_COLORS.Potensial.hex,
+                    STATUS_COLORS.Aman.hex,
+                ],
                 borderWidth: 0,
             },
         ],
     };
 
     return (
-        <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col">
+        <div className="bg-white p-6 rounded-lg border border-slate-200 shadow-xs flex flex-col">
             <h2 className="text-base font-bold text-slate-800 mb-2">Status Endemis{yearLabel}</h2>
             <p className="text-sm text-slate-500 mb-6">Berdasarkan wilayah kecamatan</p>
             <div className="flex-1 flex items-center justify-center min-h-[200px]">
@@ -45,10 +51,10 @@ export default function EndemicStatusChart() {
                 </div>
             </div>
             <div className="mt-6 grid grid-cols-2 gap-2 text-sm">
-                <LegendItem color="bg-rose-500" label={`Endemis (${dist.Endemis})`} />
-                <LegendItem color="bg-amber-500" label={`Sporadis (${dist.Sporadis})`} />
-                <LegendItem color="bg-blue-500" label={`Potensial (${dist.Potensial})`} />
-                <LegendItem color="bg-slate-400" label={`Aman (${dist.Aman})`} />
+                <LegendItem color={STATUS_COLORS.Endemis.bgClass} label={`Endemis (${dist.Endemis})`} />
+                <LegendItem color={STATUS_COLORS.Sporadis.bgClass} label={`Sporadis (${dist.Sporadis})`} />
+                <LegendItem color={STATUS_COLORS.Potensial.bgClass} label={`Potensial (${dist.Potensial})`} />
+                <LegendItem color={STATUS_COLORS.Aman.bgClass} label={`Aman (${dist.Aman})`} />
             </div>
         </div>
     );

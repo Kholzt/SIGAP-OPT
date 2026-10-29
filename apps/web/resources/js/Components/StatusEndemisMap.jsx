@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { Plus, Minus, Layers, Crosshair, ChevronDown, ChevronUp, Map as MapIcon, BarChart3, AlertTriangle, PanelLeftClose, PanelLeftOpen } from "lucide-react";
-import { getStatusColor } from "./StatusBadge";
+import { getStatusColor, STATUS_COLORS } from "./StatusBadge";
 
 let cachedKecamatanGeoJson = null;
 
@@ -14,6 +14,41 @@ function normalizeName(str) {
 }
 
 const centerCoords = [-7.9135, 113.8214];
+
+export function resolveMusimKey(matrix, filterMusim, filterYear) {
+    if (!matrix || typeof matrix !== "object") return null;
+    const keys = Object.keys(matrix);
+    if (keys.length === 0) return null;
+
+    const yr2 = filterYear ? String(filterYear).slice(-2) : null;
+
+    if (yr2) {
+        if (filterMusim === "MK") {
+            const mkYearKey = keys.find((k) => !k.includes("/") && (k === yr2 || k === String(filterYear)));
+            if (mkYearKey) return mkYearKey;
+        } else if (filterMusim === "MP") {
+            const mpYearKey = keys.find((k) => k.includes("/") && (k.endsWith("/" + yr2) || k.startsWith(yr2 + "/")));
+            if (mpYearKey) return mpYearKey;
+        } else {
+            const yearKey = keys.find((k) => k === yr2 || k.includes(yr2));
+            if (yearKey) return yearKey;
+        }
+    }
+
+    if (filterMusim && matrix[filterMusim]) {
+        return filterMusim;
+    }
+
+    if (filterMusim === "MK") {
+        const mkKey = keys.filter((k) => !k.includes("/")).pop();
+        if (mkKey) return mkKey;
+    } else if (filterMusim === "MP") {
+        const mpKey = keys.filter((k) => k.includes("/")).pop();
+        if (mpKey) return mpKey;
+    }
+
+    return keys[keys.length - 1] || keys[0];
+}
 
 export default function StatusEndemisMap({
     allKecamatan = [],
@@ -29,6 +64,7 @@ export default function StatusEndemisMap({
     hideModeSelector = false,
     filters = {},
     onFilterChange = null,
+    showKecamatanOnly = false,
 }) {
     const [isClient, setIsClient] = useState(false);
     const [mapComponents, setMapComponents] = useState(null);
@@ -72,34 +108,68 @@ export default function StatusEndemisMap({
         if (mapData) return mapData;
         const data = {};
         
-        let effectiveMusim = selectedMusim;
-        if (!effectiveMusim && Object.keys(statusMatrix).length > 0) {
-            const firstKey = Object.keys(statusMatrix)[0];
-            if (isNaN(firstKey)) {
-                effectiveMusim = firstKey;
-            }
+        const effectiveStatusMusim = resolveMusimKey(statusMatrix, selectedMusim, filters?.year);
+        
+        const yr2 = filters?.year ? String(filters.year).slice(-2) : null;
+        const luasKeys = Object.keys(luasMatrix || {});
+        let targetLuasMusims = [];
+
+        if (yr2 && !selectedMusim) {
+            targetLuasMusims = luasKeys.filter((k) => k === yr2 || k.includes(yr2));
+        }
+        if (targetLuasMusims.length === 0) {
+            const single = resolveMusimKey(luasMatrix, selectedMusim, filters?.year);
+            if (single) targetLuasMusims = [single];
         }
 
-        allKecamatan.forEach(k => {
+        const getMetricValue = (matrix, targetMusims, kecId) => {
+            if (!matrix) return 0;
+            let total = 0;
+            const musimsToScan = targetMusims.length ? targetMusims : Object.keys(matrix);
+
+            musimsToScan.forEach((mKey) => {
+                const kecObj = matrix[mKey]?.[kecId] || (matrix[kecId] ? matrix[kecId] : null);
+                if (kecObj) {
+                    if (selectedOPTId) {
+                        total += Number(kecObj[selectedOPTId] || 0);
+                    } else {
+                        total += Object.values(kecObj).reduce((acc, val) => acc + Number(val || 0), 0);
+                    }
+                }
+            });
+            return total;
+        };
+
+        allKecamatan.forEach((k) => {
             let status = "Aman";
-            let luas = 0;
-            let prediksi = 0;
-            if (effectiveMusim && statusMatrix[effectiveMusim]) {
-                status = statusMatrix[effectiveMusim][k.id]?.[selectedOPTId] || "Aman";
-            } else {
-                status = statusMatrix[k.id]?.[selectedOPTId] || "Aman";
+
+            const statusObj = effectiveStatusMusim && statusMatrix[effectiveStatusMusim]
+                ? statusMatrix[effectiveStatusMusim][k.id]
+                : statusMatrix[k.id];
+
+            if (statusObj) {
+                if (selectedOPTId) {
+                    status = statusObj[selectedOPTId] || "Aman";
+                } else {
+                    const priority = { Endemis: 4, Sporadis: 3, Potensial: 2, Aman: 1 };
+                    let maxPrio = 0;
+                    Object.values(statusObj).forEach((st) => {
+                        const p = priority[st] || 1;
+                        if (p > maxPrio) {
+                            maxPrio = p;
+                            status = st;
+                        }
+                    });
+                }
             }
 
-            if (effectiveMusim && luasMatrix[effectiveMusim]) {
-                luas = luasMatrix[effectiveMusim][k.id]?.[selectedOPTId] || 0;
-            } else {
-                luas = luasMatrix[k.id]?.[selectedOPTId] || 0;
-            }
-            
+            const luas = getMetricValue(luasMatrix, targetLuasMusims, k.id);
+            const prediksi = getMetricValue(prediksiMatrix, targetLuasMusims, k.id);
+
             data[k.id] = { luas, prediksi, status };
         });
         return data;
-    }, [mapData, statusMatrix, luasMatrix, selectedOPTId, selectedMusim, allKecamatan]);
+    }, [mapData, statusMatrix, luasMatrix, prediksiMatrix, selectedOPTId, selectedMusim, filters?.year, allKecamatan]);
 
     const filteredGeoJson = useMemo(() => {
         if (!kecamatanGeoJson?.features) return null;
@@ -199,7 +269,7 @@ export default function StatusEndemisMap({
             <MapContainer center={centerCoords} zoom={11} zoomControl={false} className="h-full w-full z-0 absolute inset-0">
                 <TileLayer url={mapLayer === "satellite" ? "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}" : mapLayer === "terrain" ? "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png" : "https://{s}.tile.openstreetmap.org/{z}/{y}/{x}.png"} attribution="&copy; SIGAP-TANI" />
                 {mapLayer === "satellite" && <TileLayer url="https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}" />}
-                {filteredGeoJson && <GeoJSON key={`${mapMode}_${mapLayer}_${selectedKecamatanId}_${selectedOPTId}`} ref={geoJsonRef} data={filteredGeoJson} style={styleFeature} onEachFeature={onEachFeature} />}
+                {filteredGeoJson && <GeoJSON key={`${mapMode}_${mapLayer}_${selectedKecamatanId}_${selectedOPTId}_${selectedMusim}_${filters?.year || ""}`} ref={geoJsonRef} data={filteredGeoJson} style={styleFeature} onEachFeature={onEachFeature} />}
                 <MapActionHandler useMap={useMap} mapLayer={mapLayer} setMapLayer={setMapLayer} selectedKecamatanObj={selectedKecamatanObj} />
             </MapContainer>
 
@@ -209,6 +279,7 @@ export default function StatusEndemisMap({
                     mapMode={mapMode} setMapMode={setMapMode} hideModeSelector={hideModeSelector}
                     filters={filters} selectedOPTId={selectedOPTId} selectedKecamatanId={selectedKecamatanId}
                     allKecamatan={allKecamatan} onFilterChange={onFilterChange}
+                    showKecamatanOnly={showKecamatanOnly}
                 />
             )}
             <LegendOverlay isLegendOpen={isLegendOpen} setIsLegendOpen={setIsLegendOpen} mapMode={mapMode} dataRanges={dataRanges} />
@@ -275,7 +346,7 @@ function FilterOverlay({ filterPosition, isPanelOpen, setIsPanelOpen, ...content
     );
 }
 
-function FilterContent({ mapMode, setMapMode, hideModeSelector, filters, selectedOPTId, selectedKecamatanId, allKecamatan, onFilterChange }) {
+function FilterContent({ mapMode, setMapMode, hideModeSelector, filters, selectedOPTId, selectedKecamatanId, allKecamatan, onFilterChange, showKecamatanOnly = false }) {
     const handleFilterChange = (key, val) => onFilterChange && onFilterChange(key, val);
 
     const hasKecamatan = allKecamatan && allKecamatan.length > 0;
@@ -283,7 +354,7 @@ function FilterContent({ mapMode, setMapMode, hideModeSelector, filters, selecte
     const hasOptList = filters?.opt_list && filters.opt_list.length > 0;
     const hasMusim = filters && filters.hasOwnProperty('musim');
     const hasYears = filters?.available_years && filters.available_years.length > 0;
-    const hasAnyFilterData = hasKecamatan || hasOptList || hasMusim || hasYears;
+    const hasAnyFilterData = hasKecamatan || (!showKecamatanOnly && (hasOptList || hasMusim || hasYears));
 
     return (
         <div className="flex flex-col h-full overflow-y-auto">
@@ -291,9 +362,9 @@ function FilterContent({ mapMode, setMapMode, hideModeSelector, filters, selecte
                 {!hideModeSelector && (
                     <div className="space-y-2">
                         <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Mode Visualisasi</p>
-                        <div className="flex bg-slate-100 p-1 rounded-xl">
+                        <div className="flex bg-slate-100 p-1 rounded-md">
                             {['luas', 'endemis', 'prediksi'].map(mode => (
-                                <button key={mode} onClick={() => setMapMode(mode)} className={`flex-1 py-1.5 px-2 text-[11px] font-semibold rounded-lg transition-all capitalize ${mapMode === mode ? 'bg-white shadow-sm text-primary-700' : 'text-slate-500 hover:text-slate-700'}`}>
+                                <button key={mode} onClick={() => setMapMode(mode)} className={`flex-1 py-1.5 px-2 text-[11px] font-semibold rounded transition-all capitalize ${mapMode === mode ? 'bg-white shadow-xs text-primary-700' : 'text-slate-500 hover:text-slate-700'}`}>
                                     {mode}
                                 </button>
                             ))}
@@ -302,32 +373,34 @@ function FilterContent({ mapMode, setMapMode, hideModeSelector, filters, selecte
                 )}
                 {onFilterChange && hasAnyFilterData && (
                     <div className={`${!hideModeSelector ? 'border-t border-slate-200 pt-4' : ''} space-y-3`}>
-                        <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Filter Data</p>
+                        <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                            {showKecamatanOnly ? "Fokus Wilayah" : "Filter Data"}
+                        </p>
                         
                         {hasKecamatan && (
-                            <select value={selectedKecamatanId} onChange={(e) => handleFilterChange('kecamatan_id', e.target.value)} className="w-full text-sm font-semibold text-slate-700 bg-slate-50 border border-slate-200 rounded-xl py-2 px-3 focus:ring-2 focus:ring-primary-100 outline-none cursor-pointer">
+                            <select value={selectedKecamatanId || ""} onChange={(e) => handleFilterChange('kecamatan_id', e.target.value)} className="w-full text-sm font-semibold text-slate-700 bg-slate-50 border border-slate-200 rounded-md py-2 px-3 focus:ring-2 focus:ring-primary-100 outline-none cursor-pointer">
                                 <option value="">Semua Kecamatan</option>
                                 {allKecamatan.map(k => <option key={k.id} value={k.id}>{k.nama_kecamatan}</option>)}
                             </select>
                         )}
                         
-                        {hasOptList && (
-                            <select value={filters?.opt_id || selectedOPTId || ""} onChange={(e) => handleFilterChange('opt_id', e.target.value)} className="w-full text-sm font-semibold text-slate-700 bg-slate-50 border border-slate-200 rounded-xl py-2 px-3 focus:ring-2 focus:ring-primary-100 outline-none cursor-pointer">
+                        {!showKecamatanOnly && hasOptList && (
+                            <select value={filters?.opt_id || selectedOPTId || ""} onChange={(e) => handleFilterChange('opt_id', e.target.value)} className="w-full text-sm font-semibold text-slate-700 bg-slate-50 border border-slate-200 rounded-md py-2 px-3 focus:ring-2 focus:ring-primary-100 outline-none cursor-pointer">
                                 <option value="">Semua Jenis OPT</option>
                                 {(filters.opt_list).map(opt => <option key={opt.id} value={opt.id}>{opt.nama_opt}</option>)}
                             </select>
                         )}
                         
-                        {hasMusim && (
-                            <select value={filters?.musim || ""} onChange={(e) => handleFilterChange('musim', e.target.value)} className="w-full text-sm font-semibold text-slate-700 bg-slate-50 border border-slate-200 rounded-xl py-2 px-3 focus:ring-2 focus:ring-primary-100 outline-none cursor-pointer">
+                        {!showKecamatanOnly && hasMusim && (
+                            <select value={filters?.musim || ""} onChange={(e) => handleFilterChange('musim', e.target.value)} className="w-full text-sm font-semibold text-slate-700 bg-slate-50 border border-slate-200 rounded-md py-2 px-3 focus:ring-2 focus:ring-primary-100 outline-none cursor-pointer">
                                 <option value="">Semua Musim</option>
                                 <option value="MK">Kemarau (MK)</option>
                                 <option value="MP">Penghujan (MP)</option>
                             </select>
                         )}
 
-                        {hasYears && (
-                            <select value={filters?.year || ""} onChange={(e) => handleFilterChange('year', e.target.value)} className="w-full text-sm font-semibold text-slate-700 bg-slate-50 border border-slate-200 rounded-xl py-2 px-3 focus:ring-2 focus:ring-primary-100 outline-none cursor-pointer">
+                        {!showKecamatanOnly && hasYears && (
+                            <select value={filters?.year || ""} onChange={(e) => handleFilterChange('year', e.target.value)} className="w-full text-sm font-semibold text-slate-700 bg-slate-50 border border-slate-200 rounded-md py-2 px-3 focus:ring-2 focus:ring-primary-100 outline-none cursor-pointer">
                                 {(filters.available_years).map(y => <option key={y} value={y}>Tahun {y}</option>)}
                             </select>
                         )}
@@ -342,10 +415,10 @@ function LegendOverlay({ isLegendOpen, setIsLegendOpen, mapMode, dataRanges }) {
     const formatNumber = (num) => Number.isInteger(num) ? num : num.toFixed(1);
 
     const items = mapMode === 'endemis' ? [
-        { color: '#EF4444', label: 'Endemis' },
-        { color: '#F87171', label: 'Sporadis' },
-        { color: '#F59E0B', label: 'Potensial' },
-        { color: '#10B981', label: 'Aman' }
+        { color: STATUS_COLORS.Endemis.hex, label: 'Endemis' },
+        { color: STATUS_COLORS.Sporadis.hex, label: 'Sporadis' },
+        { color: STATUS_COLORS.Potensial.hex, label: 'Potensial' },
+        { color: STATUS_COLORS.Aman.hex, label: 'Aman' }
     ] : [
         { color: '#EF4444', label: `> ${formatNumber(dataRanges?.t2 || 0)} Ha` },
         { color: '#F59E0B', label: `${formatNumber(dataRanges?.t1 || 0)} - ${formatNumber(dataRanges?.t2 || 0)} Ha` },
