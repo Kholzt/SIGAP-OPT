@@ -1,4 +1,5 @@
 from app.src.models.opt_models import (
+    CurahHujan,
     HistoriSerangan,
     Kecamatan,
     ModelMetadata,
@@ -12,4 +13,5 @@ __all__ = [
     "HistoriSerangan",
     "StatusEndemis",
     "ModelMetadata",
+    "CurahHujan",
 ]

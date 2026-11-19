@@ -4,270 +4,258 @@ trigger: always_on
 
 # Project Context & Session Log
 
-Dokumen ini melacak riwayat konteks pekerjaan, fitur yang telah diimplementasikan, serta keputusan teknis (Architecture/Design) yang telah diambil sepanjang proses _development_. Tujuannya agar setiap agen AI atau _developer_ baru yang masuk ke sesi dapat langsung memahami keadaan (_state_) terkini dari proyek.
+Dokumen ini adalah **Single Source of Truth (SSOT)** mengenai arsitektur sistem, aturan kode, konvensi teknis, serta riwayat pekerjaan proyek SIGAP-TANI. Dokumen ini wajib dibaca dan dipatuhi oleh setiap agen AI maupun developer pada setiap sesi pengembangan.
 
-## 🛠 Tech Stack & Environment
-
-- **Backend:** Laravel 10/11
-- **Frontend:** React + Inertia.js (Tailwind CSS v4)
-- **E2E Testing:** Playwright (berada di folder terpisah: `apps/auto-testing`)
-- **Desain & UI:** Tersimpan di `docs/DESIGN.md` (Menggunakan desain _Soft UI_, font Poppins, dan palet warna kustom Indigo/Slate).
-
-## 🏗 Arsitektur & Aturan Kode (Code Conventions)
-
-1. **Service Pattern:** Seluruh logika pengambilan data, kalkulasi, atau query ke database tidak boleh dilakukan langsung di dalam _Controller_. Semuanya harus di-_handle_ dan dipecah ke dalam **Service Class** berdasarkan model spesifiknya (contoh: `DataSeranganService`, `OPTService`). _Controller_ murni hanya bertugas sebagai pengatur _request_ dan pengirim _response_/_props_.
-2. **Pemisahan Komponen UI:** Halaman yang panjang (seperti Dashboard) wajib dipecah menjadi potongan komponen-komponen kecil (per bagian) agar terisolasi dan _maintainable_.
-3. **Konsistensi Folder Komponen (Partials):** Komponen-komponen spesifik yang hanya digunakan pada satu halaman wajib ditempatkan di dalam folder bernama `partials/` di dalam folder _Page_ tersebut (contoh: `Pages/dashboard/partials/KpiCards.jsx`). Penamaan `partials/` ini harus sama dan konsisten di setiap halaman lain.
-4. **Fase Penelusuran Berbasis Graphify (Wajib):** Sebelum melakukan perubahan atau modifikasi kode, agen WAJIB menggunakan perintah `graphify` (`graphify query`, `graphify path`, `graphify explain`) untuk memetakan titik/komponen yang saling terhubung secara presisi daripada melakukan pencarian teks mentah manual.
+> [!IMPORTANT]
+> **FOKUS PENGEMBANGAN AKTIF (LOCKED FOCUS):**
+> Saat ini seluruh sesi dan setiap prompt **DIKUNCI DAN DIFOKUSKAN PENUH PADA DIREKTORI `apps/skripsi`** (Modul Naskah Skripsi Polije - LaTeX XeLaTeX, Pandoc Word DOCX, Sitasi BibTeX APA 7th, dan Kepatuhan Buku Pedoman KTI Polije). Seluruh penulisan, revisi bab, perbaikan tata bahasa/pedoman, penataan tabel/gambar, serta kompilasi naskah wajib berpusat secara eksklusif di direktori ini.
+>
+> **ATURAN WAJIB SETIAP SESI:**
+> 1. Setiap kali menyelesaikan suatu fitur, refaktor, optimasi, atau perbaikan bug (*bugfix*) yang signifikan, agen **WAJIB** memperbarui bagian **"Log Aktivitas & Keputusan Teknis"** di file ini sebelum mengakhiri sesi.
+> 2. Jika pekerjaan memiliki file rencana implementasi (*implementation plan*) atau panduan rinci (*walkthrough/docs*), di dalam log dokumen ini **cukup membuat rujukan/link** ke file terkait (misal: `docs/...` atau `.agents/plans/...`).
 
 ---
 
-## 📅 Log Aktivitas & Konteks Saat Ini
+## 🛠 Tech Stack & Environment
 
-### [2026-08-28] - Implementasi Auth, Standarisasi UI & Navbar Admin
+- **Web Backend:** Laravel 10/11 (PHP 8.2+), Laravel Breeze, Inertia.js adapter, `maatwebsite/excel`
+- **Web Frontend:** React 18 + Inertia.js, Vite, Tailwind CSS v4, Lucide React Icons, Leaflet GIS (`react-leaflet`)
+- **Machine Learning Service (`apps/ml`):** Python 3.10/3.12, FastAPI, Uvicorn, Scikit-learn (Random Forest Regressor), Pandas, NumPy, SQLAlchemy ORM, PyMySQL, Joblib
+- **Database:** MySQL 8.x (Port 3306, database `sigap_tani` / `sigap_opt`)
+- **E2E Testing:** Playwright (Berada di `apps/auto-testing`, target default `http://localhost:8000`)
+- **Naskah Akademik Skripsi (`apps/skripsi`):** LaTeX (Compiler: XeLaTeX via `fontspec`, Times New Roman 12pt, spasi 1.5, margin 4-4-3-3 Polije), Pandoc + Pandoc-Citeproc (`arsip_word/TEMPLATE.docx`, format APA 7th Edition), Python build runner (`scripts/build_docs.py`), Mendeley BibTeX (`a7-pustaka.bib`).
+- **Desain & UI Tokens:** Mengacu pada `docs/DESIGN.md` (Adminator style, Soft UI, palet Indigo/Slate, rounded-md untuk input/tombol, rounded-lg untuk card/modal/container).
 
-**Konteks Pekerjaan:**
-Fokus pada integrasi _Authentication_ yang lengkap dan konsisten dengan panduan desain (`DESIGN.md`), serta peningkatan _User Experience_ di halaman _Admin_.
+---
 
-**Pekerjaan yang Telah Diselesaikan:**
+## 🏗 Arsitektur & Aturan Kode (Code Conventions)
 
-1. **Penerapan _Auth Middleware_:**
-   - Memastikan semua rute yang berkaitan dengan Dashboard dan CRUD Master Data telah diproteksi dengan _middleware_ `auth` di `routes/web.php`.
-2. **Kesesuaian _Design System_ (UI):**
-   - Melakukan refaktor komponen dasar (`PrimaryButton`, `SecondaryButton`, `DangerButton`, `TextInput`, dan `GuestLayout`) agar membulat (`rounded-xl` / `rounded-2xl`) dan menggunakan warna yang didefinisikan (Slate & Primary).
-3. **Pengaturan Halaman Profil (`Profile/Edit.jsx`):**
-   - Bermigrasi dari `AuthenticatedLayout` bawaan Breeze ke `AdminLayout` agar konsisten dengan halaman admin lainnya.
-   - Mengubah _styling_ formulir pembaruan data, _password_, dan hapus akun agar menyesuaikan dengan standar warna aplikasi.
-4. **Pembaruan Navigasi Admin (`AdminLayout.jsx`):**
-   - Menambahkan komponen _Dropdown_ pada sudut kanan atas (Header Navbar) agar nama profil (`user.name`) dapat diklik untuk memunculkan menu **Profil** dan **Keluar**.
-5. **Pembuatan `DESIGN.md`:**
-   - Mengekstraksi _design tokens_ (ukuran font, radius, palet warna, dan properti bayangan) sebagai panduan _styling_ frontend ke depannya.
-6. **E2E Testing Setup (Playwright):**
-   - Inisiasi awal berada di folder `apps/auto-testing` dengan `playwright.config.ts` menargetkan `localhost:8000` (saat ini menggunakan `npm run dev` & `php artisan serve`).
+1. **Service Pattern (Fat Service, Thin Controller):**
+   - Seluruh query database, manipulasi data, kalkulasi statistik, maupun pemanggilan API eksternal **tidak boleh** ditulis langsung di Controller.
+   - Controller murni hanya mengurus penerimaan HTTP Request, validasi awal/FormRequest, delegasi ke Service Class, dan pengembalian Response/Inertia props.
+   - Aturan ini berlaku untuk backend Laravel (`apps/web/app/Services/`) maupun backend FastAPI (`apps/ml/app/src/services/`).
 
-### [2026-09-27] - Refaktor Arsitektur Dashboard (UI & Service Pattern)
+2. **Pemisahan Komponen UI & Folder `partials/`:**
+   - Halaman dengan konten panjang atau multi-bagian (seperti Dashboard, Master Data, Curah Hujan) wajib dipecah menjadi komponen modular kecil.
+   - Sub-komponen spesifik halaman tersebut wajib ditempatkan di folder `partials/` di dalam direktori halaman terkait (contoh: `resources/js/Pages/curah-hujan/partials/SummaryCard.jsx`).
+   - Komponen global yang digunakan lintas halaman ditempatkan di `resources/js/Components/`.
 
-**Pekerjaan yang Telah Diselesaikan:**
+3. **Machine Learning Pipeline Rules (`apps/ml`):**
+   - **Metode Prediksi:** Random Forest Regressor dengan recursive forecasting 1–6 bulan ke depan.
+   - **Feature Engineering:** Fitur siklus bulanan (Sin/Cos), Lag features (1, 2, 3, 6), dan Rolling Mean (3, 6) dengan pergeseran waktu (*shift*) untuk mencegah kebocoran data (*data leakage*).
+   - **Splitting:** Menggunakan *Time Series Split* berdasarkan tahun (tanpa shuffle).
+   - **Evaluasi:** Mengukur metrik MAE, RMSE, dan R² yang disimpan ke dalam tabel `model_metadata`.
+   - **Model Storage:** Model serialisasi menggunakan Joblib (`.joblib`).
 
-1. **Perombakan Layout Dashboard:** Menerapkan struktur UI menggunakan prinsip _anti-slop_ dan memecah 1 file utuh `Dashboard.jsx` menjadi sub-komponen terpisah ke dalam folder `partials/` (KPI, Grafik Tren, Grafik Distribusi, dsb).
-2. **Penerapan _Service Layer_:** Mengubah logika pengambilan data di `DashboardController` dengan mengalokasikannya ke _service class_ terkait (`DataSeranganService`, `OPTService`, `StatusEndemisService`).
-
-**Aturan Keputusan Teknis (Rules Applied):**
-
-- Menggunakan mode `/ponytail` (YAGNI / _Laziest Path_): Sebisa mungkin memodifikasi _scaffolding_ bawaan Laravel Breeze tanpa menambahkan logika atau pustaka _React/PHP_ eksternal secara berlebihan.
-- Tidak menulis komponen _dropdown_ dari nol, melainkan menggunakan kembali (`reuse`) `Dropdown.jsx` milik Breeze.
-
-### [2026-09-27] (Sesi 2) - Sinkronisasi Data Historis (Luas) & Prediksi (Endemis) pada Peta
-
-**Pekerjaan yang Telah Diselesaikan:**
-
-1. **Pemisahan Logika Kunci Pencarian Peta (`StatusEndemisMap.jsx`):**
-   - Ditemukan adanya perbedaan tipe data dan format musim antara `status_endemis` (Data Prediksi Masa Depan, e.g., `"26"`, `"26/27"`) dengan `histori_serangan` (Data Historis, e.g., `"2025"`, `"19/20"`).
-   - Melakukan refaktor komponen Peta dengan membuat dua variabel kunci independen (`effectiveStatusMusim` dan `effectiveLuasMusim`) sehingga Peta bisa secara bersamaan membaca status prediksi masa depan dan membaca luas dari kejadian historis nyata tanpa menyebabkan nilai `0`.
-2. **Perbaikan _State_ Rendering React:**
-   - Menambahkan `filters?.year` ke dalam array _dependencies_ `useMemo` agar peta (_dashboard_) dapat merespon interaksi pergantian tahun secara langsung (re-render) tanpa perlu _refresh_ halaman.
-3. **Format Data Konsisten (Backend):**
-   - Memodifikasi `getLuasMatrix3D()` di `DataSeranganService.php` agar secara otomatis memangkas tahun Kemarau (MK) dari format 4 digit (`2020`) menjadi 2 digit (`20`) sehingga cocok dan konsisten jika dicocokkan dengan algoritma pencarian peta di sisi _frontend_.
-
-### [2026-10-13] - Refaktor & Peningkatan Sidebar (Desktop Full/Compact & Mobile Full Drawer)
-
-**Konteks Pekerjaan:**
-Peningkatan UI/UX Sidebar pada mode Desktop dan Mobile. Sidebar desktop kini mendukung tampilan penuh (_full view_) dengan teks dan pengelompokan menu, serta dapat diciutkan (_collapsible_). Pada tampilan mobile, sidebar selalu menggunakan tampilan penuh (_full width drawer_) dengan teks, logo/branding, dan tombol tutup (_close button_).
-
-**Pekerjaan yang Telah Diselesaikan:**
-
-1. **Peningkatan `SidebarMenu.jsx`:**
-   - Mendukung mode `isDesktopExpanded`: menampilkan teks menu di samping ikon saat mode penuh, dan otomatis beralih menjadi ikon tunggal (`w-12 h-12`) dengan tooltip saat desktop diciutkan.
-   - Pada mode mobile, teks menu selalu ditampilkan secara penuh (`w-full` dengan teks dan ikon).
-2. **Peningkatan `Sidebar.jsx`:**
-   - **Mode Desktop:** Mendukung transisi lebar `lg:w-64` (penuh) dan `lg:w-20` (ciut), lengkap dengan pengelompokan kategori (_Overview_, _Analitik_, _Master Data_) dan tombol toggle ciut/perluas di bagian bawah.
-   - **Mode Mobile:** Dibuat _full drawer_ (`w-[calc(100vw-2rem)] sm:w-80`) yang melayang dengan margin seragam, dilengkapi header khusus mobile (branding "SIGAP-TANI" dan tombol silang `X`), serta otomatis tertutup saat link diklik atau backdrop di-tap.
-3. **Peningkatan `AdminLayout.jsx`:**
-   - Menambahkan state `isDesktopExpanded` yang tersimpan di `localStorage` (`admin_sidebar_expanded`) agar preferensi tampilan user tetap terjaga saat berpindah halaman.
-   - Mengaktifkan tombol hamburger menu di header untuk semua ukuran layar (berfungsi sebagai pembuka _mobile drawer_ di mobile, dan tombol _toggle_ penuh/ciut di desktop).
-
-### [2026-10-13] (Sesi 2) - Redesign Gaya Adminator (Sidebar & Navbar)
-
-**Konteks Pekerjaan:**
-Mengganti seluruh gaya visual sidebar dan navbar agar menyerupai template _Adminator dashboard_. Perubahan besar pada arsitektur layout dari _floating glassmorphism_ menjadi _flush full-height sidebar_ dengan _flat navbar_.
-
-**Pekerjaan yang Telah Diselesaikan:**
-
-1. **Perombakan `AdminLayout.jsx` (Layout Utama):**
-   - Layout berubah dari `p-4 gap-4` (semua floating) menjadi `flex` flush (sidebar kiri + konten kanan).
-   - Navbar berubah dari `rounded-3xl bg-white/90 backdrop-blur` menjadi flat `border-b` biasa.
-   - Navbar kini menampilkan: breadcrumb ("Workspace > Dashboard"), search input dekoratif (`⌘K`), tombol notifikasi, dan avatar inisial.
-   - User dropdown di header dihapus, profil user dipindahkan ke footer sidebar.
-2. **Perombakan `Sidebar.jsx` (Adminator-Style):**
-   - Posisi: dari floating `rounded-3xl` menjadi flush kiri full-height `h-screen border-r`.
-   - Header sidebar: logo warna primary (`bg-primary-600`) + "SIGAP-TANI" + versi.
-   - Footer sidebar: user profile card (avatar inisial + nama + role) yang dapat diklik ke halaman profil.
-   - Compact mode (`w-[72px]`): hanya ikon, avatar & label disembunyikan.
-3. **Perombakan `SidebarMenu.jsx` (Active State Baru):**
-   - Dari `bg-slate-900 text-white` (kotak gelap penuh) menjadi `border-l-[3px] border-primary-500 text-primary-600 bg-primary-50/60` (garis kiri biru + teks biru).
-   - Mendukung prop `badge` untuk menampilkan label kecil ("NEW", "PRO") di samping item menu.
-
-**Keputusan Teknis:**
-- Gaya body berubah dari `bg-slate-100` menjadi `bg-slate-50` (lebih terang sesuai Adminator).
-- `DESIGN.md` telah diperbarui dengan token border-radius baru (`rounded-md` untuk button/input, `rounded-lg` untuk card/tabel/modal).
-
-### [2026-10-13] (Sesi 3) - Standarisasi Radius Tombol, Form, & Kartu (Adminator Style)
-
-**Konteks Pekerjaan:**
-Menghilangkan gaya tombol & kartu yang terlalu membulat (`rounded-xl`, `rounded-2xl`, `rounded-3xl`, `rounded-[2rem]`) dan menggantinya dengan radius halus & tegas ala Adminator dashboard (`rounded-md` untuk tombol/input/select, `rounded-lg` untuk card/table/modal container).
-
-**Pekerjaan yang Telah Diselesaikan:**
-1. **Base Components:**
-   - `PrimaryButton.jsx`, `SecondaryButton.jsx`, `DangerButton.jsx`: `rounded-xl` → `rounded-md`.
-   - `TextInput.jsx`: `rounded-xl` → `rounded-md`.
-   - `Alert.jsx`: `rounded-xl` → `rounded-md`.
-   - `Dropdown.jsx`: `rounded-xl` → `rounded-md`.
-   - `Pagination.jsx`: `rounded-lg` → `rounded-md`.
-2. **Layout & Sidebar:**
-   - `Sidebar.jsx`: Logo & user item `rounded-xl` → `rounded-md`.
-   - `AdminLayout.jsx`: Search input & action buttons `rounded-xl`/`rounded-lg` → `rounded-md`.
-   - `GuestLayout.jsx`: Container card `rounded-2xl` → `rounded-lg`.
-3. **Master Data & Modals:**
-   - `kecamatan`: Form input, table container, buttons, delete modal disesuaikan ke `rounded-md` dan `rounded-lg`.
-   - `opt`: Form input, table container, buttons, delete modal disesuaikan ke `rounded-md` dan `rounded-lg`.
-   - `data-serangan`: Action buttons, summary cards, filter card/inputs, table, form modal, delete modal, import modal disesuaikan ke `rounded-md` dan `rounded-lg`.
-4. **Dashboard & Analitik:**
-   - `Dashboard.jsx`: Map wrapper `rounded-[2rem]` / `rounded-[1.5rem]` → `rounded-lg` / `rounded-md`.
-   - `KpiCards.jsx`: KPI cards `rounded-3xl` → `rounded-lg`, icons `rounded-xl` → `rounded-md`.
-   - `DashboardFilter.jsx`: Container `rounded-3xl` → `rounded-lg`, select dropdowns `rounded-xl` → `rounded-md`.
-   - `AttackTrendChart.jsx`, `EndemicStatusChart.jsx`, `OptDistributionChart.jsx`, `WeatherChart.jsx`: Cards `rounded-3xl` → `rounded-lg`.
-   - `StatusEndemis.jsx` & `ModelPrediksi.jsx`: Map containers, controls, parameter cards, tables disesuaikan ke `rounded-lg` dan `rounded-md`.
-5. **Design System:**
-   - Memperbarui `docs/DESIGN.md` dengan pedoman border radius Adminator.
-
-### [2026-10-13] (Sesi 4) - Perbaikan Rendering Status Endemis pada Peta & Tabel
-
-**Konteks Pekerjaan:**
-Peta dan Tabel Status Endemis sebelumnya selalu menampilkan status "Aman" di seluruh sel/wilayah meskipun database menyimpan variasi status (Endemis, Sporadis, Potensial, Aman).
-
-**Pekerjaan yang Telah Diselesaikan:**
-1. **`StatusEndemisTable.jsx`:**
-   - Menambahkan resolusi musim 3D (`resolveMusimKey`) untuk membaca `statusMatrix[effectiveMusim][kec.id][opt.id]`.
-   - Mengubah pembacaan status sel dari `statusMatrix[kec.id]?.[o.id]` menjadi pembacaan bertingkat (3D musim lalu fallback ke 2D).
-   - Sinkronisasi label musim periode dan nama file saat ekspor CSV.
-2. **`StatusEndemisMap.jsx`:**
-   - Mengekstrak `resolveMusimKey` ke fungsi modul untuk menangani format kode musim (`"MK"` / `"MP"` / `"26"` / `"26/27"`).
-   - Memperbaiki pembacaan `statusMatrix` dan `luasMatrix` pada `finalMapData`.
-   - Menambahkan `selectedMusim` dan `filters.year` ke `key` komponen `<GeoJSON>` agar Leaflet otomatis merender ulang warna poligon ketika filter berubah.
-3. **`useStatusEndemis.js` & `StatusEndemis.jsx`:**
-   - Menyelaraskan penerimaan properti filter dari backend (`opt_id`, `musim`, `kecamatan_id`) agar nilai default dari controller tidak terabaikan (`null`).
-
-### [2026-10-22] - Konsistensi Warna Status Endemis & Perapian Filter Dashboard
-
-**Konteks Pekerjaan:**
-Menstandarkan warna status endemis di seluruh aplikasi (peta, kartu, badge, dan chart donut) serta menghilangkan ambiguitas filter ganda (filter global vs filter lokal peta) pada halaman Dashboard.
-
-**Pekerjaan yang Telah Diselesaikan:**
-1. **Standarisasi Warna Status Endemis (`StatusBadge.jsx`, `EndemicStatusChart.jsx`, `StatusEndemisMap.jsx`, `LegendaStatusCard.jsx`):**
-   - Mendefinisikan konstanta bersama `STATUS_COLORS` di `StatusBadge.jsx` dengan hirarki semantik risiko:
+4. **Desain & Standarisasi UI (Adminator Style):**
+   - Mengikuti panduan `docs/DESIGN.md`.
+   - Tombol, input text, select dropdown, dan badge menggunakan `rounded-md`.
+   - Container card, tabel, modal dialog, dan peta GIS menggunakan `rounded-lg`.
+   - Hindari radius berlebihan (`rounded-2xl`, `rounded-3xl`, `rounded-[2rem]`).
+   - Hirarki semantik warna status risiko OPT:
      - **Endemis:** Merah (`#EF4444` / `bg-red-500`)
      - **Sporadis:** Oranye (`#F97316` / `bg-orange-500`)
      - **Potensial:** Amber/Kuning (`#F59E0B` / `bg-amber-500`)
      - **Aman:** Emerald/Hijau (`#10B981` / `bg-emerald-500`)
-   - `EndemicStatusChart.jsx`: Sinkronisasi warna donut chart & label legend dengan `STATUS_COLORS`.
-   - `StatusEndemisMap.jsx`: Sinkronisasi item Legenda dan style layer poligon.
-   - `LegendaStatusCard.jsx`: Menyesuaikan titik warna status Sporadis menjadi `#F97316`.
-2. **Perapian Filter Dashboard (Opsi A - Filter Terpusat):**
-   - Menghilangkan ambiguitas duplikasi kontrol Tahun, Musim, dan OPT.
-   - Filter data utama (Tahun, Musim, OPT) dikendalikan terpusat oleh `DashboardFilter.jsx` (Global Filter).
-   - Menambahkan prop `showKecamatanOnly` pada `StatusEndemisMap.jsx`. Pada Dashboard, overlay peta hanya berfokus pada mode spasial (`luas`, `endemis`, `prediksi`) dan fokus wilayah per kecamatan.
-   - Mengalirkan prop `filters` dari Inertia langsung ke peta tanpa memutus reaktifitas state lokal.
 
-### [2026-10-22] (Sesi 2) - Modul CRUD Data Curah Hujan (Import & Export Excel)
+5. **Fase Penelusuran Berbasis Graphify (Wajib):**
+   - Sebelum melakukan modifikasi kode signifikan, agen wajib menggunakan perintah penelusuran graph (`graphify query`, `graphify path`, `graphify explain`) untuk memahami dependensi antar file.
+   - Jalankan `graphify update .` jika ada perubahan struktural penting.
 
+6. **Kebijakan Dokumentasi (`DOCUMENTATION_POLICY.md`):**
+   - Setiap fitur baru atau perbaikan bug wajib didokumentasikan di folder `docs/` dengan link bergaya Obsidian/Markdown jika saling berelasi.
+
+---
+
+## 📦 Inventarisasi Kondisi Codebase Terkini
+
+### 1. Web Application (`apps/web`)
+- **Autentikasi & Profil:** Laravel Breeze dengan AdminLayout, proteksi rute dashboard & master data, manajemen profil di footer sidebar.
+- **Dashboard GIS (`/dashboard`):**
+  - KPI Cards metrik total serangan, risiko tinggi, dan luas terdampak.
+  - Grafik Tren Serangan, Donut Chart Status Endemis, dan Grafik Curah Hujan/Hari Hujan.
+  - Peta Spasial GIS (Leaflet) dengan layer GeoJSON batas wilayah kecamatan, visualisasi dinamis (Luas, Endemis, Prediksi), dan kontrol filter terpusat.
+- **Master Data:**
+  - Kecamatan (`/kecamatan`): CRUD master wilayah kecamatan.
+  - Jenis OPT (`/opt`): CRUD master hama & penyakit tanaman.
+  - Data Serangan (`/data-serangan`): CRUD, ringkasan data, filter, dan import/export Excel.
+  - Data Curah Hujan (`/curah-hujan`): CRUD data iklim bulanan, 4 kartu ringkasan (Total, Rata-rata aktif, Rata-rata MK, Rata-rata MP), filter musim, import Excel multi-sheet otomatis dengan *auto-clamping* hari hujan, dan export Excel.
+- **Analitik & Prediksi:**
+  - Status Endemis (`/status-endemis`): Peta GIS dan matriks status endemis 3D/2D dengan export CSV.
+  - Model Prediksi (`/model-prediksi`): Halaman UI analisis prediksi (saat ini masih mock-up/placeholder).
+
+### 2. Machine Learning Service (`apps/ml`)
+- **Spesifikasi & Konsep:** Terdokumentasi lengkap di [`apps/ml/PRD.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/ml/PRD.md).
+- **Infrastruktur API:** FastAPI (`main.py`) dengan endpoint `/health`, `/api/histori`, `/api/master/kecamatan`, `/api/master/opt`, dan `/api/master/summary`.
+- **Database & ORM:** SQLAlchemy (`opt_models.py` & `db.py`) terhubung ke tabel MySQL (`kecamatan`, `opt`, `histori_serangan`, `status_endemis`, `model_metadata`).
+- **Data Preprocessing:** Modul `OptDataPreprocessor` di [`preprocessing.py`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/ml/app/src/preprocessing.py) siap untuk data cleaning, cyclical features, lag features, rolling features, dan time series split.
+- **Next Step ML:** Integrasi pipeline pelatihan model Random Forest (`POST /api/ml/train`), evaluasi metrik (`GET /api/ml/evaluation`), dan mesin *recursive forecasting* 6 bulan (`POST /api/ml/forecast`) ke dalam REST API.
+
+### 3. Automated Testing (`apps/auto-testing`)
+- E2E Testing suite menggunakan Playwright menargetkan `http://localhost:8000`.
+- Skenario pengujian stabil: Autentikasi (`auth.spec.ts`) dan Master Data Kecamatan (`kecamatan.spec.ts`).
+
+### 4. Modul Naskah Skripsi LaTeX Polije (`apps/skripsi`)
+- **Fokus & Konteks Khusus:** Dokumentasi, aturan baku, dan log aktivitas lengkap diisolasi pada [`apps/skripsi/.agents/rules/CONTEXT.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/skripsi/.agents/rules/CONTEXT.md) dan panduan operasional di [`apps/skripsi/WALKTHROUGH.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/skripsi/WALKTHROUGH.md).
+- **Format & Tipografi:** Berbasis XeLaTeX (Times New Roman 12pt, margin 4-4-3-3 cm, spasi 1.5, penomoran berjenjang tanpa tanda titik/bullet/dash sesuai standar Buku Pedoman KTI Polije).
+- **Otomatisasi Kompilasi:** Script `scripts/build_docs.py` / `build_docs.ps1` menghasilkan `laporan.pdf` (XeLaTeX) dan dokumen Word `arsip_word/[1] Revisi Aktif.docx` (Pandoc + template resmi Polije + sitasi APA 7th ed. dengan internal hyperlink).
+- **Struktur Modular:** Bab 1 s.d. Bab 5 dipisah menjadi `b1-bab1.tex` s.d. `b5-bab5.tex` dengan master file `laporan.tex` dan parameter terpusat di `a0-identitas.tex`.
+- **Rencana & Walkthrough Aktif:** Rencana revisi KTI dan pemetaan 27 referensi jurnal tersimpan di `apps/skripsi/docs/superpowers/plans/`.
+
+---
+
+## 📅 Log Aktivitas & Keputusan Teknis
+
+### [2026-11-19] (Sesi 5) - Pengalihan dan Penguncian Fokus Aktif ke Modul Skripsi (apps/skripsi)
 **Konteks Pekerjaan:**
-Membuat modul master data baru "Data Curah Hujan" dengan validasi lengkap, relasi kecamatan, serta fitur import dan export Excel sesuai format yang diberikan.
+Mendokumentasikan instruksi pengguna untuk memusatkan dan mengunci fokus pengembangan secara eksklusif pada direktori `apps/skripsi` (naskah akademik skripsi Polije), serta perapian tata letak tabel naskah.
 
 **Pekerjaan yang Telah Diselesaikan:**
-1. **Database & Schema:**
-   - Membuat migrasi `2026_10_22_143000_create_curah_hujan_table.php` dengan kolom: `tahun`, `bulan`, `kecamatan_id` (foreign key `kecamatan.id`), `curah_hujan` (decimal 8,2), `hari_hujan` (integer).
-   - Index unik gabungan: `[tahun, bulan, kecamatan_id]` untuk mencegah redundansi data.
-2. **Model & Eloquent:**
-   - Membuat model `CurahHujan` dengan relasi `kecamatan()`.
-   - Menambahkan relasi `curahHujan()` pada model `Kecamatan`.
-3. **Form Requests & Validasi:**
-   - `StoreCurahHujanRequest` & `UpdateCurahHujanRequest`: Validasi tahun (1990–2100), bulan (1–12), kecamatan_id (exists), curah_hujan (numeric >= 0), hari_hujan (0–31), serta aturan keunikan (unique compound rule).
-   - `ImportCurahHujanRequest`: Validasi file Excel/CSV (mimes: xlsx, xls, csv, max 5MB).
-4. **Excel Import & Export (`maatwebsite/excel`):**
-   - `CurahHujanImport`: Pemetaan otomatis kolom `Tahun`, `Bulan`, `Kecamatan`, `Curah Hujan`, `Hari Hujan`. Pencarian nama kecamatan case-insensitive & pembersihan prefix "Kecamatan ". Menggunakan `updateOrCreate`.
-   - `CurahHujanExport`: Ekspor data curah hujan dengan filter aktif.
-   - `CurahHujanTemplateExport`: Unduh template Excel dengan contoh baris data format baku.
-5. **Service Layer & Controller:**
-   - `CurahHujanService`: Isolasi logika pagination, filter pencarian, CRUD, summary stats, serta trigger export/import.
-   - `CurahHujanController`: Menghubungkan request HTTP dengan service dan Inertia rendering.
-6. **Frontend (Inertia + React):**
-   - Halaman utama `CurahHujan.jsx` di `resources/js/Pages/curah-hujan/`.
-   - Sub-komponen modular di folder `partials/`: `SummaryCard.jsx`, `CurahHujanTable.jsx`, `CurahHujanFilter.jsx`, `CurahHujanFormModal.jsx`, `CurahHujanDeleteModal.jsx`, `CurahHujanImportModal.jsx`.
-   - Menambahkan menu `Data Curah Hujan` pada grup Master Data di `AdminLayout.jsx`.
+1. **Penguncian Fokus Aktif:** Memperbarui banner `LOCKED FOCUS` pada `.agents/rules/CONTEXT.md` root dan `apps/skripsi/.agents/rules/CONTEXT.md` agar memprioritaskan penulisan naskah LaTeX, format KTI Polije, sitasi BibTeX APA 7th, dan kompilasi build dokumen.
+2. **Standardisasi Spacing Tabel & Gambar:**
+   - Mengonfigurasi `\floatsep`, `\textfloatsep`, `\intextsep`, `\arraystretch{1.15}`, dan `\captionsetup[table]{position=above, skip=6pt}` di `untouch/xx-preambles.tex`.
+   - Menambahkan kalimat naratif transisi baku KTI di antara tabel beruntun di Bab 3 (Tabel 3.2, 3.3, 3.4 dan Tabel 3.5, 3.6).
+   - Memperbaiki path relatif gambar lampiran di `a8-lampiran.tex`.
+3. **Verifikasi Build:** Memastikan `build_docs.py` menghasilkan `laporan.pdf` (XeLaTeX) dan `[1] Revisi Aktif.docx` (Pandoc) secara sukses 100%.
 
-### [2026-10-22] (Sesi 3) - Standarisasi Aksi, Reset Data & Metrik Musim/Tahunan Curah Hujan
+---
 
+### [2026-11-19] (Sesi 4) - Penguncian Fokus ke Modul Machine Learning (apps/ml) & Penyusunan Implementation Plan Pipeline Prediksi
 **Konteks Pekerjaan:**
-Menstandarkan tombol aksi pada tabel Curah Hujan agar selaras dengan tabel master data lain (`Pencil` "Edit" dan `Trash2` "Hapus"), mengosongkan data lama di tabel `curah_hujan`, serta menambahkan metrik rata-rata musiman (MK/MP) dan tahunan di kartu ringkasan beserta filter musim.
+Mengarahkan dan mengunci fokus pengembangan sepenuhnya ke direktori `apps/ml` (Python/FastAPI) untuk membangun pipeline *machine learning* peramalan luas serangan OPT sesuai spesifikasi Bab 3 naskah skripsi (`laporan.tex`).
 
 **Pekerjaan yang Telah Diselesaikan:**
-1. **Standarisasi Tombol Aksi Tabel (`CurahHujanTable.jsx`):**
-   - Menyelaraskan tombol aksi dari ikon melingkar tunggal menjadi tombol tegas berlabel teks (`Edit` dengan background primary dan `Hapus` dengan background rose). Lebar kolom diset `w-44` rata kanan.
-2. **Pembersihan Data (`CurahHujan::truncate()`):**
-   - Mengosongkan data pada tabel `curah_hujan` (0 rows) agar siap menerima re-import data yang bersih dan tervalidasi.
-3. **Statistik & Filter Musim/Tahunan (`CurahHujanService.php`, `SummaryCard.jsx`, `CurahHujanFilter.jsx`):**
-   - Menambahkan kalkulasi rata-rata musiman: Musim Kemarau (MK: Bulan 4-9) dan Musim Penghujan (MP: Bulan 1-3 & 10-12).
-   - Menambahkan dropdown filter `musim` pada form filter dan integrasi query ke pagination serta ekspor Excel.
-   - Memperbarui `SummaryCard.jsx` menjadi 4 kartu metrik: Total Data, Rata-rata Curah Hujan (aktif filter), Rata-rata Musim Kemarau (MK), dan Rata-rata Musim Penghujan (MP).
+1. **Penguncian Fokus Aktif:** Memperbarui aturan `CONTEXT.md` agar seluruh aktivitas, analisis, dan eksekusi kode terisolasi secara eksklusif di dalam `apps/ml`.
+2. **Penyusunan Implementation Plan End-to-End:**
+   - Menyusun dokumen rencana implementasi terperinci di [`docs/superpowers/plans/2026-11-19-ml-forecasting-pipeline.md`](file:///d:/Projek/2026-07/SIGAP-TANI/docs/superpowers/plans/2026-11-19-ml-forecasting-pipeline.md).
+   - Rencana mencakup 6 tugas modular:
+     - Task 1: Setup testing (Pytest) & model ORM SQLAlchemy `CurahHujan` + query service.
+     - Task 2: Modul preprocessing gabungan OPT + Cuaca dengan 7 prediktor input: `[tahun, bulan, kecamatan_id, opt_id, lag_serangan, lag_curah_hujan, lag_hari_hujan]`.
+     - Task 3: Modul baseline cuaca klimatologis bulanan per kecamatan (WMO standard).
+     - Task 4: Modul pelatihan model Random Forest Regressor, TimeSeriesSplit (80:20), evaluasi MAE/RMSE/$R^2$, dan serialisasi Joblib.
+     - Task 5: Modul *Recursive Multi-step Forecasting* (1–6 bulan) + *Equal Interval Classification* (Aman, Ringan, Sedang, Berat).
+     - Task 6: Implementasi endpoint REST API FastAPI (`POST /api/ml/train`, `POST /api/ml/forecast`, `GET /api/ml/evaluation`, `GET /api/ml/climatology`).
+
+---
+
+### [2026-11-19] (Sesi 3) - Audit Kesesuaian Modul apps/web dengan Naskah Skripsi (laporan.tex) & Penguncian Fokus
+**Konteks Pekerjaan:**
+Melakukan komparasi fungsional menyeluruh antara aplikasi web (`apps/web`) dengan spesifikasi kebutuhan pada naskah skripsi Bab 3 (`apps/Skripsi/naskah_latex/laporan.tex` & `b3-bab3.tex`), serta mengunci direktori fokus pengembangan ke `apps/web`.
+
+**Hasil Audit & Kesenjangan:**
+1. **Target OPT & LPHP:** Sesuai 100%. 6 target OPT (Blas, HDB, PBP, Tungro, Tikus Sawah, WBC) dan formula status endemis KtpRpF (0–12) dengan 4 zonasi risiko sudah aktif.
+2. **Kesenjangan Modul Prediksi (`/model-prediksi`):**
+   - Halaman `ModelPrediksi.jsx` masih mock-up placeholder statis.
+   - UI masih menggunakan label "Desa" padahal skripsi Bab 3 telah mengeliminasi variabel desa dan berfokus murni pada tingkat **Kecamatan**.
+   - Belum terhubung dengan service API ML (FastAPI) untuk *recursive forecasting* 6 bulan.
+3. **Kesenjangan Metrik Evaluasi:** Skripsi mewajibkan penampilan metrik MAE, RMSE, dan $R^2$ dari model, yang saat ini belum ditarik ke antarmuka web.
+4. **Kesenjangan Master Wilayah:** Skripsi menetapkan 23 kecamatan di Bondowoso, sedangkan database saat ini berisi 22 kecamatan (Kecamatan Ijen/Sempol belum masuk seeder).
+5. **Ketetapan:** Fokus pengembangan dikunci ke `apps/web` untuk menyelesaikan integrasi prediksi kecamatan, metrik evaluasi, dan penyelarasan layer GIS.
+
+---
+
+### [2026-11-19] (Sesi 2) - Setup Sistem Konteks Khusus Naskah Skripsi (apps/skripsi)
+**Konteks Pekerjaan:**
+Melakukan setup sistem pencatatan konteks proyek *Single Source of Truth* untuk modul naskah skripsi Polije (`apps/skripsi`) dan menghubungkannya dengan konteks monorepo utama.
+
+**Pekerjaan yang Telah Diselesaikan:**
+1. **Pembuatan Konteks Submodul Skripsi:**
+   - Membuat file rule permanen [`apps/skripsi/.agents/rules/CONTEXT.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/skripsi/.agents/rules/CONTEXT.md) yang mengunci identitas penelitian (Bondowoso, 23 kecamatan, Random Forest, GIS), toolchain (XeLaTeX, Pandoc, Python build scripts), aturan penomoran KTI Polije (tanpa bullet/dash), serta direktori rujukan rencana revisi dan matriks sitasi 27 jurnal.
+2. **Sinkronisasi Konteks Monorepo:**
+   - Memperbarui inventarisasi codebase pada `CONTEXT.md` root workspace untuk mencakup modul `apps/skripsi` secara terintegrasi.
+   - Merujuk langsung ke dokumen operasional yang sudah ada ([WALKTHROUGH.md](file:///d:/Projek/2026-07/SIGAP-TANI/apps/skripsi/WALKTHROUGH.md) dan rencana di `apps/skripsi/docs/superpowers/plans/`).
+3. **Pemberlakuan Aturan Wajib:**
+   - Menetapkan aturan wajib bagi setiap agen AI untuk selalu memperbarui log aktivitas di `CONTEXT.md` setiap kali menyelesaikan penulisan bab, refaktor naskah, atau build dokumen skripsi.
+
+---
+
+### [2026-11-19] - Inventarisasi Modul Machine Learning (apps/ml) & Setup Konteks Single Source of Truth
+**Konteks Pekerjaan:**
+Melakukan eksplorasi mendalam terhadap modul `apps/ml` untuk memahami arsitektur forecasting Random Forest, pipeline preprocessing, serta meresmikan sistem pencatatan konteks proyek sebagai pedoman permanen setiap sesi.
+
+**Pekerjaan yang Telah Diselesaikan:**
+1. **Analisis Modul `apps/ml`:**
+   - Memeriksa `PRD.md` (metode Random Forest Regressor, horizon 1–6 bulan recursive, evaluasi MAE/RMSE/R²).
+   - Meninjau implementasi `preprocessing.py` (data cleaning, lag 1/2/3/6, rolling mean 3/6, cyclical sin/cos month, time series split).
+   - Meninjau ORM SQLAlchemy di `opt_models.py` dan layer query `opt_service.py`.
+   - Mengidentifikasi status kesiapan: pipeline preprocessing & query DB siap, endpoint training & forecast siap untuk dihubungkan.
+2. **Standardisasi Sistem Konteks (`CONTEXT.md`):**
+   - Menjadikan `.agents/rules/CONTEXT.md` sebagai *Single Source of Truth* yang selalu aktif di setiap sesi.
+   - Memformalkan aturan wajib pembaruan log aktivitas dan rujukan implement plan/walkthrough pada setiap akhir sesi.
+
+---
+
+### [2026-10-22] (Sesi 5) - Pengujian Browser Interaktif (Playwright MCP)
+**Konteks Pekerjaan:**
+Melakukan pengujian langsung melalui automasi peramban web (browser testing via Playwright MCP) untuk memverifikasi fungsionalitas seluruh modul aplikasi, otentikasi, rendering peta Leaflet GIS, data visualisasi chart, serta interaksi CRUD & filter pada modul Data Curah Hujan.
+
+**Pekerjaan & Skenario Pengujian yang Telah Dilakukan:**
+1. **Verifikasi Server & Lingkungan:** Server Laravel (port 8000), Vite dev server (port 5173), dan database MySQL (`sigap_opt`, 2.640 data curah hujan & 22 kecamatan).
+2. **Pengujian Alur Autentikasi (`/login`):** Validasi form login dan redirect ke `/dashboard`.
+3. **Pengujian Halaman Dashboard (`/dashboard`):** KPI cards, grafik tren, donut chart, dan GIS Leaflet ter-render sempurna.
+4. **Pengujian Halaman Data Curah Hujan (`/curah-hujan`):** Kartu statistik metrik, filter musim Kemarau (MK), modal tambah/edit/hapus data, dan modal import Excel tervalidasi berfungsi.
+5. **Perbaikan Kecil:** Menghilangkan warning React controlled input pada select kecamatan di `StatusEndemisMap.jsx`.
+
+---
 
 ### [2026-10-22] (Sesi 4) - Perbaikan Import Excel Curah Hujan (Multi-Sheet & Auto-Clamp Hari Hujan)
-
 **Konteks Pekerjaan:**
 Mengatasi kegagalan import pada file Excel `curah hujan.xlsx` yang memiliki multi-sheet (`Kecamatan` dan `Curah Hujan`) serta anomali nilai `hari_hujan` di atas 31 pada beberapa baris data mentah dinas.
 
 **Pekerjaan yang Telah Diselesaikan:**
 1. **Penanganan Multi-Sheet (`CurahHujanImport.php` & `CurahHujanSheetImport.php`):**
-   - Memecah importir menjadi `CurahHujanImport` (implementing `WithMultipleSheets`) dan `CurahHujanSheetImport` (pemroses baris data).
-   - Menghindari pembacaan sheet referensi `Kecamatan` sebagai data curah hujan sehingga 44 validation errors tereliminasi.
+   - Memecah importir menjadi `CurahHujanImport` (WithMultipleSheets) dan `CurahHujanSheetImport` (pemroses baris data).
 2. **Deteksi Sheet Otomatis (`CurahHujanService.php`):**
-   - Membaca daftar sheet file menggunakan `PhpOffice\PhpSpreadsheet\IOFactory::createReaderForFile()->listWorksheetNames()` secara cepat tanpa me-load isi file.
-   - Mengarahkan target sheet ke sheet bernama `Curah Hujan` (case-insensitive) atau fallback ke sheet index `0` jika file hanya 1 sheet (seperti template).
-3. **Auto-Clamp Hari Hujan / Opsi A (`CurahHujanSheetImport.php`):**
-   - Menambahkan kalkulasi batas hari kalender per bulan (`date('t', ...)`).
-   - Nilai `hari_hujan > maxDays` (seperti 36, 42, 80, 135, 333) otomatis di-clamp ke batas maksimum hari bulan tersebut, dan nilai `< 0` di-clamp ke `0`.
-4. **Verifikasi:**
-   - Berhasil mengimpor seluruh 2.640 baris data dari `curah hujan.xlsx` dengan 0 error dan tersimpan di database.
-
-### [2026-10-22] (Sesi 5) - Pengujian Browser Interaktif (Playwright MCP)
-
-**Konteks Pekerjaan:**
-Melakukan pengujian langsung melalui automasi peramban web (browser testing via Playwright MCP) untuk memverifikasi fungsionalitas seluruh modul aplikasi, otentikasi, rendering peta Leaflet GIS, data visualisasi chart, serta interaksi CRUD & filter pada modul Data Curah Hujan.
-
-**Pekerjaan & Skenario Pengujian yang Telah Dilakukan:**
-1. **Verifikasi Server & Lingkungan:**
-   - Menjalankan backend server Laravel (`artisan serve`) pada port 8000 dan Vite frontend dev server pada port 5173.
-   - Memastikan koneksi database MySQL (`sigap_opt`) pada port 3306 aktif dan terisi (2.640 data curah hujan & 22 kecamatan).
-2. **Pengujian Alur Autentikasi (`/login`):**
-   - Menavigasi ke halaman publik `/` dan membuka form login di `/login`.
-   - Mengisi kredensial (`test@example.com` / `password`), menekan tombol `Log in`, dan memvalidasi pengalihan sukses ke `/dashboard`.
-3. **Pengujian Halaman Dashboard (`/dashboard`):**
-   - Kartu KPI, Grafik Tren Serangan, Donut Chart Status Endemis, dan Grafik Curah Hujan & Hari Hujan Bulanan ter-render dengan sempurna.
-   - Peta Leaflet GIS menampilkan batas poligon kecamatan dengan pewarnaan dinamis, kontrol mode visualisasi (Luas, Endemis, Prediksi), serta legenda.
-4. **Pengujian Halaman Data Curah Hujan (`/curah-hujan`):**
-   - Kartu statistik metrik: Total Catatan Data (2.640), Rata-rata Curah Hujan (151.5 mm), Rata-rata MK (60.1 mm), dan Rata-rata MP (242.8 mm) terhitung akurat.
-   - Filter Musim: Menguji pemilihan opsi `Kemarau (MK)` dan tombol `Filter` -> tabel data dan metrik otomatis ter-filter menjadi 1.320 data (hanya bulan MK).
-   - Modal Tambah Data: Tombol `Tambah Data` membuka modal form dengan input tahun, select bulan, select kecamatan, dan input curah/hari hujan.
-   - Modal Edit Data: Tombol `Edit` pada baris tabel membuka modal dengan data terisi (*pre-populated*) sesuai data baris yang dipilih.
-   - Modal Hapus Data: Tombol `Hapus` memunculkan dialog konfirmasi bahaya dengan nama wilayah dan periode spesifik.
-   - Modal Import Excel: Tombol `Import Excel` menampilkan area drag-and-drop, panduan header kolom, serta tautan unduh template Excel.
-5. **Pengujian Modul Spasial & Master Data Lain:**
-   - `/status-endemis`: Peta GIS satelit dan matriks klasifikasi status per kecamatan & jenis OPT ter-render lengkap dengan lencana semantik warna.
-   - `/model-prediksi`, `/data-serangan`, `/opt`, dan `/kecamatan`: Seluruh halaman termuat responsif tanpa kesalahan fatal.
-   - Perbaikan kecil: Menghilangkan peringatan React controlled input pada `select` kecamatan di [StatusEndemisMap.jsx](file:///d:/Projek/2026-07/SIGAP-TANI/apps/web/resources/js/Components/StatusEndemisMap.jsx) (`value={selectedKecamatanId || ""}`).
+   - Membaca daftar sheet secara cepat dan mengarahkan target ke sheet `Curah Hujan` atau sheet index `0`.
+3. **Auto-Clamp Hari Hujan (`CurahHujanSheetImport.php`):**
+   - Menghitung batas hari kalender per bulan (`date('t', ...)`). Nilai yang melebihi hari kalender di-clamp ke batas maksimum hari bulan tersebut, dan nilai `< 0` di-clamp ke `0`.
+4. **Verifikasi:** Berhasil mengimpor 2.640 baris data dari `curah hujan.xlsx` dengan 0 error.
 
 ---
 
-_(Catatan: Harap selalu perbarui dokumen ini jika ada penyelesaian modul besar, perubahan arsitektur, atau dependensi baru yang signifikan)._
+### [2026-10-22] (Sesi 3) - Standarisasi Aksi, Reset Data & Metrik Musim/Tahunan Curah Hujan
+**Pekerjaan yang Telah Diselesaikan:**
+1. Standarisasi tombol aksi tabel `CurahHujanTable.jsx` (Edit tombol primary, Hapus tombol rose).
+2. Pembersihan data lama `CurahHujan::truncate()` siap re-import bersih.
+3. Penambahan kalkulasi metrik musiman (Kemarau/MK: bln 4-9, Penghujan/MP: bln 1-3 & 10-12) pada `CurahHujanService.php`, `SummaryCard.jsx`, dan filter musim `CurahHujanFilter.jsx`.
 
+---
 
+### [2026-10-22] (Sesi 2) - Modul CRUD Data Curah Hujan (Import & Export Excel)
+**Pekerjaan yang Telah Diselesaikan:**
+1. Database migration `curah_hujan` dengan foreign key kecamatan dan compound unique index `[tahun, bulan, kecamatan_id]`.
+2. Model Eloquent `CurahHujan` dan relasi ke `Kecamatan`.
+3. Form Requests `StoreCurahHujanRequest`, `UpdateCurahHujanRequest`, dan `ImportCurahHujanRequest`.
+4. Fitur import dan export Excel (`CurahHujanImport`, `CurahHujanExport`, `CurahHujanTemplateExport`).
+5. Service Layer `CurahHujanService`, Controller `CurahHujanController`, dan antarmuka React di `resources/js/Pages/curah-hujan/`.
 
+---
+
+### [2026-10-22] - Konsistensi Warna Status Endemis & Perapian Filter Dashboard
+**Pekerjaan yang Telah Diselesaikan:**
+1. Standarisasi konstanta warna risiko `STATUS_COLORS` (Endemis: Merah `#EF4444`, Sporadis: Oranye `#F97316`, Potensial: Amber `#F59E0B`, Aman: Hijau `#10B981`) di badge, donut chart, legenda, dan layer poligon peta.
+2. Perapian filter terpusat di `DashboardFilter.jsx` dan penyederhanaan kontrol overlay peta.
+
+---
+
+### [2026-10-13] (Sesi 1 s.d. 4) - Redesign Adminator, Standarisasi Radius, & Resolusi Status Endemis
+**Pekerjaan yang Telah Diselesaikan:**
+1. Desain Sidebar & Navbar ala Adminator Dashboard (flush full-height sidebar, flat navbar, user card di footer).
+2. Standarisasi border radius tegas (`rounded-md` untuk tombol/form, `rounded-lg` untuk card/tabel/modal) menggantikan style terlalu bulat (`rounded-2xl`/`3xl`).
+3. Perbaikan pembacaan status endemis peta & tabel dengan resolusi musim 3D (`resolveMusimKey`).
+
+---
+
+### [2026-09-27] - Refaktor Arsitektur Dashboard & Sinkronisasi Peta
+**Pekerjaan yang Telah Diselesaikan:**
+1. Pemecahan komponen monolithic dashboard ke folder `partials/`.
+2. Penerapan Service Layer di backend Laravel.
+3. Sinkronisasi format musim antara data prediksi endemis dan data historis serangan pada peta.
+
+---
+
+### [2026-08-28] - Inisiasi Auth & Standarisasi UI Dasar
+**Pekerjaan yang Telah Diselesaikan:**
+1. Penerapan Auth Middleware pada seluruh rute dashboard dan master data.
+2. Refaktor form login Breeze, layout profil, dan inisiasi dokumen desain `DESIGN.md`.
+3. Setup awal automasi pengujian Playwright di `apps/auto-testing`.

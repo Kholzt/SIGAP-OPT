@@ -137,3 +137,33 @@ class ModelMetadata(Base):
             "model_path": self.model_path,
             "created_at": self.created_at.isoformat() if self.created_at else None,
         }
+
+
+class CurahHujan(Base):
+    """Model untuk tabel curah_hujan."""
+
+    __tablename__ = "curah_hujan"
+
+    id = Column(BigInteger, primary_key=True, autoincrement=True)
+    tahun = Column(Integer, nullable=False)
+    bulan = Column(Integer, nullable=False)
+    kecamatan_id = Column(BigInteger, ForeignKey("kecamatan.id"), nullable=False)
+    curah_hujan = Column(Float, nullable=False, default=0.0)
+    hari_hujan = Column(Integer, nullable=False, default=0)
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=True)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=True)
+
+    kecamatan = relationship("Kecamatan")
+
+    def to_dict(self) -> dict:
+        return {
+            "id": self.id,
+            "tahun": self.tahun,
+            "bulan": self.bulan,
+            "kecamatan_id": self.kecamatan_id,
+            "curah_hujan": self.curah_hujan,
+            "hari_hujan": self.hari_hujan,
+            "created_at": self.created_at.isoformat() if self.created_at else None,
+            "updated_at": self.updated_at.isoformat() if self.updated_at else None,
+        }
+

@@ -216,3 +216,42 @@ class OptService:
             text("SELECT DISTINCT musim_tanaman FROM histori_serangan WHERE musim_tanaman IS NOT NULL ORDER BY musim_tanaman ASC")
         )
         return [row[0] for row in result.fetchall() if row[0]]
+
+    def get_curah_hujan(
+        self,
+        tahun: Optional[int] = None,
+        bulan: Optional[int] = None,
+        kecamatan_id: Optional[int] = None,
+    ) -> List[Dict[str, Any]]:
+        """Mengambil data curah hujan dengan filter opsional."""
+        query = "SELECT id, tahun, bulan, kecamatan_id, curah_hujan, hari_hujan FROM curah_hujan"
+        clauses = []
+        params: Dict[str, Any] = {}
+        if tahun is not None:
+            clauses.append("tahun = :tahun")
+            params["tahun"] = tahun
+        if bulan is not None:
+            clauses.append("bulan = :bulan")
+            params["bulan"] = bulan
+        if kecamatan_id is not None:
+            clauses.append("kecamatan_id = :kecamatan_id")
+            params["kecamatan_id"] = kecamatan_id
+
+        if clauses:
+            query += " WHERE " + " AND ".join(clauses)
+        query += " ORDER BY tahun ASC, bulan ASC, kecamatan_id ASC"
+
+        if self.db is None:
+            return []
+        result = self.db.execute(text(query), params)
+        return [
+            {
+                "id": r[0],
+                "tahun": r[1],
+                "bulan": r[2],
+                "kecamatan_id": r[3],
+                "curah_hujan": float(r[4]),
+                "hari_hujan": int(r[5]),
+            }
+            for r in result.fetchall()
+        ]
