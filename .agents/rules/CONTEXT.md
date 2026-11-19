@@ -8,16 +8,18 @@ Dokumen ini adalah **Single Source of Truth (SSOT)** mengenai arsitektur sistem,
 
 > [!IMPORTANT]
 > **FOKUS PENGEMBANGAN AKTIF (LOCKED FOCUS):**
-> Saat ini seluruh sesi dan setiap prompt **DIKUNCI DAN DIFOKUSKAN PENUH PADA DIREKTORI `apps/web`** (Aplikasi Web Laravel + Inertia/React).
+> Saat ini seluruh sesi dan setiap prompt **DIKUNCI DAN DIFOKUSKAN PENUH PADA DIREKTORI `apps/skripsi`** (Modul Naskah Skripsi Polije: LaTeX/XeLaTeX, Word DOCX via Pandoc, Manajemen Sitasi BibTeX APA 7th, dan Kepatuhan Buku Pedoman KTI Polije).
 >
-> Setiap sub-proyek memiliki konteks terisolasi masing-masing (*Single Source of Truth*):
-> - **Aplikasi Web:** [`apps/web/.agents/rules/CONTEXT.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/web/.agents/rules/CONTEXT.md)
+> **PRINSIP ISOLASI KONTEKS MANDIRI (STRICT CONTEXT ISOLATION):**
+> Setiap sub-proyek dalam repositori ini memiliki file konteks terisolasi masing-masing (*Single Source of Truth* / SSOT) agar tidak saling tumpang tindih:
 > - **Naskah Skripsi Polije:** [`apps/skripsi/.agents/rules/CONTEXT.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/skripsi/.agents/rules/CONTEXT.md)
-> - **Machine Learning Service:** [`apps/ml/PRD.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/ml/PRD.md)
+> - **Aplikasi Web (Laravel/React):** [`apps/web/.agents/rules/CONTEXT.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/web/.agents/rules/CONTEXT.md)
+> - **Machine Learning Service (FastAPI):** [`apps/ml/.agents/rules/CONTEXT.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/ml/.agents/rules/CONTEXT.md)
 >
 > **ATURAN WAJIB SETIAP SESI:**
-> 1. Saat bekerja di `apps/web`, selalu rujuk dan perbarui [`apps/web/.agents/rules/CONTEXT.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/web/.agents/rules/CONTEXT.md).
-> 2. Jangan mencampur logic atau riwayat pengerjaan web ke dalam konteks aplikasi lain.
+> 1. Saat bekerja di `apps/skripsi`, agen **HANYA** merujuk, mematuhi, dan memperbarui log di [`apps/skripsi/.agents/rules/CONTEXT.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/skripsi/.agents/rules/CONTEXT.md).
+> 2. **DILARANG KERAS** mencampuradukkan riwayat pengembangan web (`apps/web`) atau machine learning (`apps/ml`) ke dalam naskah skripsi selain sebagai objek/metode yang diteliti.
+> 3. Dokumen root ini hanya berfungsi sebagai indeks (*Hub Router*) dan tidak boleh mengaburkan aturan baku akademik yang berlaku di `apps/skripsi`.
 
 ---
 
@@ -70,6 +72,10 @@ Dokumen ini adalah **Single Source of Truth (SSOT)** mengenai arsitektur sistem,
 6. **Kebijakan Dokumentasi (`DOCUMENTATION_POLICY.md`):**
    - Setiap fitur baru atau perbaikan bug wajib didokumentasikan di folder `docs/` dengan link bergaya Obsidian/Markdown jika saling berelasi.
 
+7. **Mandat Pembuatan Walkthrough Pasca-Eksekusi Plan (Wajib):**
+   - Setiap kali sebuah rencana implementasi (*implementation plan*) selesai dieksekusi pada modul mana pun (`apps/skripsi`, `apps/web`, `apps/ml`), agen **WAJIB** membuat dokumen laporan hasil (*walkthrough*) di folder `docs/superpowers/walkthroughs/` pada sub-proyek terkait.
+   - Dokumen *walkthrough* wajib mendokumentasikan berkas yang diubah, keputusan teknis, serta bukti verifikasi uji kompilasi/testing, dan ditautkan langsung ke dalam log sesi `CONTEXT.md`.
+
 ---
 
 ## 📦 Inventarisasi Kondisi Codebase Terkini
@@ -112,17 +118,37 @@ Dokumen ini adalah **Single Source of Truth (SSOT)** mengenai arsitektur sistem,
 
 ## 📅 Log Aktivitas & Keputusan Teknis
 
+### [2026-11-19] (Sesi 6) - Eksekusi Humanisasi, Sintaksis, Diksi, dan Pemurnian Naskah Skripsi (`laporan.tex`)
+**Konteks Pekerjaan:**
+Mengeksekusi rencana implementasi `apps/skripsi/docs/superpowers/plans/2026-11-19-humanisasi-dan-pemurnian-isi-laporan.md` untuk memurnikan isi naskah Bab 1 s.d. Bab 3 sesuai standar Pedoman KTI Polije dan Humanizer ID. Walkthrough terdokumentasi di [`apps/skripsi/docs/superpowers/walkthroughs/2026-11-19-humanisasi-dan-pemurnian-isi-laporan-walkthrough.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/skripsi/docs/superpowers/walkthroughs/2026-11-19-humanisasi-dan-pemurnian-isi-laporan-walkthrough.md).
+
+**Pekerjaan yang Telah Diselesaikan:**
+1. **Bab 1:** Eliminasi kalke AI-slop, pembuka paragraf mekanis (*"Namun,..."*, *"Berdasarkan latar belakang tersebut..."*), dan penyelarasan paralelisme perincian rumusan masalah, tujuan, manfaat, serta batasan masalah.
+2. **Bab 2:** Standardisasi sitasi naratif vs dalam kurung (`\citep`), perajutan sitasi tematis, perapian klausul keterangan variabel rumus dengan tanda baca titik koma (;) dan konjungsi (dan), serta penertiban istilah asing dicetak miring (`\emph{...}`).
+3. **Bab 3:** Penambahan dokumentasi metodologis *in-memory Cartesian grid* dan *zero-threshold clamping* ($< 0.01\text{ ha} \to 0.0$), perapian sintaksis perangkat keras/lunak, serta pengawalan frasa baku konsensus *"diumpankan kembali (\emph{fed back})"*.
+4. **Driver & Metadata:** Audit parameter sentral di `a0-identitas.tex` dan `laporan.tex`.
+5. **Verifikasi Kompilasi Ganda:** Build dokumen `build_docs.py` menghasilkan `laporan.pdf` (4,58 MB) dan `[1] Revisi Aktif.docx` (3,76 MB) dengan status 100% SUKSES tanpa error.
+
+---
+
 ### [2026-11-19] (Sesi 5) - Pengalihan dan Penguncian Fokus Aktif ke Modul Skripsi (apps/skripsi)
 **Konteks Pekerjaan:**
-Mendokumentasikan instruksi pengguna untuk memusatkan dan mengunci fokus pengembangan secara eksklusif pada direktori `apps/skripsi` (naskah akademik skripsi Polije), serta perapian tata letak tabel naskah.
+Mendokumentasikan instruksi pengguna untuk memusatkan dan mengunci fokus pengembangan secara eksklusif pada direktori `apps/skripsi` (naskah akademik skripsi Polije), perapian tata letak tabel naskah, serta penyusunan rencana implementasi dan walkthrough pengolahan data dua cabang output.
+
+**Dokumen Rujukan Terkait:**
+- Rencana Implementasi Data & Tabel: [`apps/skripsi/docs/superpowers/plans/2026-11-19-data-processing-dual-output-dan-layout-tabel.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/skripsi/docs/superpowers/plans/2026-11-19-data-processing-dual-output-dan-layout-tabel.md)
+- Rencana Implementasi Humanisasi Naskah: [`apps/skripsi/docs/superpowers/plans/2026-11-19-humanisasi-dan-pemurnian-isi-laporan.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/skripsi/docs/superpowers/plans/2026-11-19-humanisasi-dan-pemurnian-isi-laporan.md)
+- Laporan Walkthrough: [`apps/skripsi/docs/superpowers/walkthroughs/2026-11-19-data-processing-dual-output-dan-layout-tabel-walkthrough.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/skripsi/docs/superpowers/walkthroughs/2026-11-19-data-processing-dual-output-dan-layout-tabel-walkthrough.md)
 
 **Pekerjaan yang Telah Diselesaikan:**
 1. **Penguncian Fokus Aktif:** Memperbarui banner `LOCKED FOCUS` pada `.agents/rules/CONTEXT.md` root dan `apps/skripsi/.agents/rules/CONTEXT.md` agar memprioritaskan penulisan naskah LaTeX, format KTI Polije, sitasi BibTeX APA 7th, dan kompilasi build dokumen.
 2. **Standardisasi Spacing Tabel & Gambar:**
    - Mengonfigurasi `\floatsep`, `\textfloatsep`, `\intextsep`, `\arraystretch{1.15}`, dan `\captionsetup[table]{position=above, skip=6pt}` di `untouch/xx-preambles.tex`.
-   - Menambahkan kalimat naratif transisi baku KTI di antara tabel beruntun di Bab 3 (Tabel 3.2, 3.3, 3.4 dan Tabel 3.5, 3.6).
+   - Mengatasi peregangan raksasa di halaman 25 dengan mengunci `\@fpsep`, `\@fptop`, `\@fpbot`, dan `\raggedbottom`.
+   - Menambahkan kalimat naratif transisi baku KTI di antara tabel beruntun di Bab 3 (Tabel 3.2, 3.3, 3.4 dan Tabel 3.5, 3.6), serta menetapkan specifier `[H]`.
    - Memperbaiki path relatif gambar lampiran di `a8-lampiran.tex`.
-3. **Verifikasi Build:** Memastikan `build_docs.py` menghasilkan `laporan.pdf` (XeLaTeX) dan `[1] Revisi Aktif.docx` (Pandoc) secara sukses 100%.
+3. **Desain Pengolahan Data Dua Cabang Output:** Mengunci pendekatan *In-Memory Cartesian Grid & Zero-Filling* tanpa menyimpan data dummy ke MySQL.
+4. **Verifikasi Build:** Memastikan `build_docs.py` menghasilkan `laporan.pdf` (XeLaTeX) dan `[1] Revisi Aktif.docx` (Pandoc) secara sukses 100%.
 
 ---
 
