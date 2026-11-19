@@ -8,11 +8,16 @@ Dokumen ini adalah **Single Source of Truth (SSOT)** mengenai arsitektur sistem,
 
 > [!IMPORTANT]
 > **FOKUS PENGEMBANGAN AKTIF (LOCKED FOCUS):**
-> Saat ini seluruh sesi dan setiap prompt **DIKUNCI DAN DIFOKUSKAN PENUH PADA DIREKTORI `apps/skripsi`** (Modul Naskah Skripsi Polije - LaTeX XeLaTeX, Pandoc Word DOCX, Sitasi BibTeX APA 7th, dan Kepatuhan Buku Pedoman KTI Polije). Seluruh penulisan, revisi bab, perbaikan tata bahasa/pedoman, penataan tabel/gambar, serta kompilasi naskah wajib berpusat secara eksklusif di direktori ini.
+> Saat ini seluruh sesi dan setiap prompt **DIKUNCI DAN DIFOKUSKAN PENUH PADA DIREKTORI `apps/web`** (Aplikasi Web Laravel + Inertia/React).
+>
+> Setiap sub-proyek memiliki konteks terisolasi masing-masing (*Single Source of Truth*):
+> - **Aplikasi Web:** [`apps/web/.agents/rules/CONTEXT.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/web/.agents/rules/CONTEXT.md)
+> - **Naskah Skripsi Polije:** [`apps/skripsi/.agents/rules/CONTEXT.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/skripsi/.agents/rules/CONTEXT.md)
+> - **Machine Learning Service:** [`apps/ml/PRD.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/ml/PRD.md)
 >
 > **ATURAN WAJIB SETIAP SESI:**
-> 1. Setiap kali menyelesaikan suatu fitur, refaktor, optimasi, atau perbaikan bug (*bugfix*) yang signifikan, agen **WAJIB** memperbarui bagian **"Log Aktivitas & Keputusan Teknis"** di file ini sebelum mengakhiri sesi.
-> 2. Jika pekerjaan memiliki file rencana implementasi (*implementation plan*) atau panduan rinci (*walkthrough/docs*), di dalam log dokumen ini **cukup membuat rujukan/link** ke file terkait (misal: `docs/...` atau `.agents/plans/...`).
+> 1. Saat bekerja di `apps/web`, selalu rujuk dan perbarui [`apps/web/.agents/rules/CONTEXT.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/web/.agents/rules/CONTEXT.md).
+> 2. Jangan mencampur logic atau riwayat pengerjaan web ke dalam konteks aplikasi lain.
 
 ---
 
@@ -85,11 +90,12 @@ Dokumen ini adalah **Single Source of Truth (SSOT)** mengenai arsitektur sistem,
   - Model Prediksi (`/model-prediksi`): Halaman UI analisis prediksi (saat ini masih mock-up/placeholder).
 
 ### 2. Machine Learning Service (`apps/ml`)
-- **Spesifikasi & Konsep:** Terdokumentasi lengkap di [`apps/ml/PRD.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/ml/PRD.md).
-- **Infrastruktur API:** FastAPI (`main.py`) dengan endpoint `/health`, `/api/histori`, `/api/master/kecamatan`, `/api/master/opt`, dan `/api/master/summary`.
-- **Database & ORM:** SQLAlchemy (`opt_models.py` & `db.py`) terhubung ke tabel MySQL (`kecamatan`, `opt`, `histori_serangan`, `status_endemis`, `model_metadata`).
-- **Data Preprocessing:** Modul `OptDataPreprocessor` di [`preprocessing.py`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/ml/app/src/preprocessing.py) siap untuk data cleaning, cyclical features, lag features, rolling features, dan time series split.
-- **Next Step ML:** Integrasi pipeline pelatihan model Random Forest (`POST /api/ml/train`), evaluasi metrik (`GET /api/ml/evaluation`), dan mesin *recursive forecasting* 6 bulan (`POST /api/ml/forecast`) ke dalam REST API.
+- **Fokus & Konteks Khusus:** Seluruh dokumentasi teknis, aturan pemodelan 7 prediktor, pipeline recursive forecasting 6 bulan, spesifikasi REST API, dan log aktivitas ML diisolasi secara mandiri pada [`apps/ml/.agents/rules/CONTEXT.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/ml/.agents/rules/CONTEXT.md).
+- **Spesifikasi & Konsep:** Terdokumentasi lengkap di [`apps/ml/PRD.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/ml/PRD.md) dan rencana implementasi di [`docs/superpowers/plans/2026-11-19-ml-forecasting-pipeline.md`](file:///d:/Projek/2026-07/SIGAP-TANI/docs/superpowers/plans/2026-11-19-ml-forecasting-pipeline.md).
+- **Infrastruktur API:** FastAPI (`main.py`) dengan endpoint `/health`, `/api/histori`, `/api/master/kecamatan`, `/api/master/opt`, `/api/master/summary`, `/api/ml/train`, `/api/ml/forecast`, `/api/ml/evaluation`, dan `/api/ml/climatology`.
+- **Database & ORM:** SQLAlchemy (`opt_models.py` & `db.py`) terhubung ke tabel MySQL (`kecamatan`, `opt`, `histori_serangan`, `curah_hujan`, `status_endemis`, `model_metadata`).
+- **Core Engine:** Preprocessing gabungan OPT + cuaca (`preprocessor.py`), baseline klimatologis bulanan WMO (`climatology.py`), Random Forest training & evaluasi (`trainer.py`), serta recursive forecaster 6 bulan & Equal Interval Classification (`forecaster.py`).
+- **Test Suite:** 12 unit & integration test di `apps/ml/tests/` (100% lulus).
 
 ### 3. Automated Testing (`apps/auto-testing`)
 - E2E Testing suite menggunakan Playwright menargetkan `http://localhost:8000`.
