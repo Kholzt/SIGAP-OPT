@@ -5,5 +5,29 @@
     "bf6a74187a65",
     "16eb93af45f5",
     "09ab472d749c"
+  ],
+  "latex-workshop.latex.autoClean.run": "onBuilt",
+  "latex-workshop.latex.clean.subfolder.enabled": true,
+  "latex-workshop.view.pdf.spreadMode": "none",
+  "latex-workshop.latex.clean.fileTypes": [
+    "*.aux",
+    "*.bbl",
+    "*.blg",
+    "*.idx",
+    "*.ind",
+    "*.lof",
+    "*.lot",
+    "*.out",
+    "*.toc",
+    "*.fls",
+    "*.log",
+    "*.fdb_latexmk",
+    "*.synctex.gz",
+    "*.xdv",
+    "*.nav",
+    "*.snm",
+    "*.vrb",
+    "*.bcf",
+    "*.run.xml"
   ]
 }

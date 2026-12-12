@@ -76,6 +76,13 @@ Dokumen ini adalah **Single Source of Truth (SSOT)** mengenai arsitektur sistem,
    - Setiap kali sebuah rencana implementasi (*implementation plan*) selesai dieksekusi pada modul mana pun (`apps/skripsi`, `apps/web`, `apps/ml`), agen **WAJIB** membuat dokumen laporan hasil (*walkthrough*) di folder `docs/superpowers/walkthroughs/` pada sub-proyek terkait.
    - Dokumen *walkthrough* wajib mendokumentasikan berkas yang diubah, keputusan teknis, serta bukti verifikasi uji kompilasi/testing, dan ditautkan langsung ke dalam log sesi `CONTEXT.md`.
 
+8. **Mandat Transparansi Diff Teks/Kalimat/Paragraf pada Implementation Plan (Wajib):**
+   - Setiap kali menyusun rencana implementasi (*implementation plan*) yang memodifikasi teks naskah (LaTeX/Word) maupun konfigurasi kode, agen **WAJIB** menyertakan secara eksplisit kata, kalimat, atau paragraf apa yang akan diubah dalam format perbandingan sebelum (*before*) dan sesudah (*after*).
+   - Pengembang dan pengguna harus dapat mengetahui secara persis perubahan redaksional maupun teknis sebelum eksekusi dilakukan.
+
+9. **Penamaan Berkas Plan & Walkthrough dengan Jam dan Menit (Wajib):**
+   - Setiap berkas *implementation plan* dan *walkthrough* baru wajib menyertakan jam dan menit dengan format `YYYY-MM-DD-HHMM-<nama-topik>.md` dan `YYYY-MM-DD-HHMM-<nama-topik>-walkthrough.md` untuk membedakan setiap file yang dibuat pada tanggal yang sama.
+
 ---
 
 ## 📦 Inventarisasi Kondisi Codebase Terkini
@@ -117,6 +124,64 @@ Dokumen ini adalah **Single Source of Truth (SSOT)** mengenai arsitektur sistem,
 ---
 
 ## 📅 Log Aktivitas & Keputusan Teknis
+
+### [2026-11-19] (Sesi 10) - Standardisasi Tabel Full Width, Caption Rata Kiri, Eliminasi Caption Ganda, dan Penataan Bebas Ruang Kosong
+**Konteks Pekerjaan:**
+Menstandarkan seluruh tabel pada naskah skripsi agar berukuran penuh (*full width* `\textwidth`), memformat *caption* tabel rata kiri di atas tabel dengan caption gambar tetap rata tengah di bawah gambar (standar KTI Polije), mengeliminasi kalimat pengantar kaku (*double caption effect*), menerapkan aliran gambar menggeser teks seperti Word (*Strict In-Line Flow* via `placeins` & `[H]`), serta memperkuat narasi akademis (Opsi 1) untuk menjamin *Zero Blank Space* dan keterbacaan gambar yang tajam.
+
+**Dokumen Rujukan Terkait:**
+- Rencana Implementasi: [`apps/skripsi/docs/superpowers/plans/2026-11-19-standardisasi-tabel-fullwidth-dan-caption-ratakiri.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/skripsi/docs/superpowers/plans/2026-11-19-standardisasi-tabel-fullwidth-dan-caption-ratakiri.md)
+- Laporan Walkthrough: [`apps/skripsi/docs/superpowers/walkthroughs/2026-11-19-standardisasi-tabel-dan-caption-walkthrough.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/skripsi/docs/superpowers/walkthroughs/2026-11-19-standardisasi-tabel-dan-caption-walkthrough.md)
+
+**Pekerjaan yang Telah Diselesaikan:**
+1. Konfigurasi sentral preamble (`untouch/xx-preambles.tex`): Menambahkan `\usepackage[section]{placeins}` agar float tidak melompati batas bab/subbab, dan mengonfigurasi `\captionsetup[table]{singlelinecheck=false, justification=raggedright}` sehingga seluruh judul tabel rata kiri di atas tabel, sementara caption gambar tetap rata tengah di bawah gambar.
+2. Standardisasi tabel full-width (`tabularx`): Mengonversi Tabel 2.1 s.d. 2.5 di `b2-bab2.tex` dan Tabel 3.2 di `b3-bab3.tex` ke lingkungan `tabularx` selebar `\textwidth` dengan spasi sel tunggal `\setstretch{1.0}`. Kolom 'Kelas' dan 'Kisaran' rata tengah (`c`), dan 'Kriteria' rata kiri dinamis (`X`).
+3. Eliminasi efek *double caption*: Mengintegrasikan rujukan tabel ke dalam kalimat rumus/interval secara luwes, menghapus seluruh kalimat pengantar kaku yang berdiri sendiri di atas tabel.
+4. Strict Word-style in-line flow: Seluruh gambar di Bab 2 dan Bab 3 dikonversi menggunakan specifier `[H]` dan skala proporsional (`0.70\linewidth` s.d. `0.90\linewidth`), memastikan gambar menggeser teks di bawahnya ke bawah tanpa teks subbab lain menyalip naik.
+5. Pengayaan narasi akademis (Opsi 1): Subbab 2.10 dan 2.11 diperkaya pembahasannya sehingga Halaman 15 terisi padat penuh; Gambar 2.1 tampil tajam (`0.70\linewidth`) di Halaman 16.
+6. Verifikasi build (`build_docs.py`): PDF (4,58 MB) dan Word DOCX (3,76 MB) terbit 100% SUKSES tanpa error maupun warning.
+
+---
+
+### [2026-11-19] (Sesi 9) - Eliminasi Longtable & Warning Infinite Glue Shrinkage pada Bab 2 (`b2-bab2.tex`)
+**Konteks Pekerjaan:**
+Menghilangkan pesan peringatan `ignored error: Infinite glue shrinkage found in box being split` pada `\end{longtable}` (Tabel 2.6 *State of the Art*) yang menimbulkan indikator garis merah/error pada line 367 di VS Code LaTeX Workshop.
+
+**Dokumen Rujukan Terkait:**
+- Rencana Implementasi: [`apps/skripsi/docs/superpowers/plans/2026-11-19-eliminasi-longtable-dan-penataan-layout-bab2.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/skripsi/docs/superpowers/plans/2026-11-19-eliminasi-longtable-dan-penataan-layout-bab2.md)
+- Laporan Walkthrough: [`apps/skripsi/docs/superpowers/walkthroughs/2026-11-19-eliminasi-longtable-dan-penataan-layout-bab2-walkthrough.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/skripsi/docs/superpowers/walkthroughs/2026-11-19-eliminasi-longtable-dan-penataan-layout-bab2-walkthrough.md)
+
+**Pekerjaan yang Telah Diselesaikan:**
+1. Mengidentifikasi akar masalah: TeX engine menggunakan primitif `\vsplit` pada `longtable` saat memotong baris tabel multi-halaman. Interaksi antara `\emergencystretch=\maxdimen`, spasi 1.5, dan sel paragraf bertingkat memicu deteksi elastisitas lem tak hingga (*infinite glue shrinkage*).
+2. Mengganti `longtable` dengan lingkungan float baku skripsi `\begin{table}[H]` dan `\begin{tabularx}{\textwidth}{...}` dengan perataan `\RaggedRight` serta font `\small`. Format ini seragam dengan standar seluruh tabel Bab 3 (Tabel 3.1 s.d. 3.7).
+3. Penataan Aliran Alami Tanpa Ruang Kosong (Zero Blank Space): Seluruh perintah pemutus paksa `\newpage` dihapus. Gambar 2.1 diskalakan proporsional (`width=0.48\linewidth`) sehingga tertampung padat di halaman 15 bersama Subbab 2.11 dan Subbab 2.10. Tabel 2.6 menggunakan spasi tunggal (`\setstretch{1.0}`) dan `\footnotesize` sehingga Subbab 2.12 (*State of the Art*) dan Tabel 2.6 termuat berdampingan di halaman 16 tanpa sisa ruang kosong.
+4. Verifikasi kompilasi penuh (`build_docs.py`): PDF (4,58 MB) dan Word DOCX (3,76 MB) terbit 100% SUKSES tanpa ruang kosong menganga, tanpa warning, dan tanpa error TeX.
+
+---
+
+### [2026-11-19] (Sesi 8) - Perbaikan Sistem Auto-Clean File Sampah/Auxiliary LaTeX
+**Konteks Pekerjaan:**
+Mengatasi masalah file sampah sisa kompilasi LaTeX (`.aux`, `.log`, `.toc`, `.lof`, `.lot`, `.out`, `.fls`, `.fdb_latexmk`, dll.) yang menumpuk di folder `apps/skripsi/naskah_latex/` dan subfolder `untouch/` saat proses build maupun penyimpanan dokumen.
+
+**Pekerjaan yang Telah Diselesaikan:**
+1. Mengidentifikasi akar masalah: perintah `latexmk -c` bawaan tidak menjangkau subdirektori (`untouch/`) serta tidak menghapus file indeks (`.toc`, `.lof`, `.lot`). Konfigurasi VS Code LaTeX Workshop sebelumnya juga disetel `"latex-workshop.latex.autoClean.run": "never"`.
+2. Menambahkan fungsi pembersih Python mandiri `clean_auxiliary_files(target_dir)` pada [`apps/skripsi/scripts/build_docs.py`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/skripsi/scripts/build_docs.py) yang menelusuri folder secara rekursif dan menghapus seluruh file auxiliary segera setelah PDF berhasil diterbitkan.
+3. Memperbarui konfigurasi editor VS Code pada [`apps/skripsi/.vscode/settings.json`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/skripsi/.vscode/settings.json) dan root [`.vscode/settings.json`](file:///d:/Projek/2026-07/SIGAP-TANI/.vscode/settings.json) dengan menyetel `"latex-workshop.latex.autoClean.run": "onBuilt"` serta mengaktifkan pembersihan subfolder (`"latex-workshop.latex.clean.subfolder.enabled": true`).
+4. Verifikasi: Eksekusi build berhasil membersihkan 20 berkas sampah secara otomatis (`Auxiliary files remaining: 0`), menghasilkan lingkungan naskah yang bersih rapi.
+
+---
+
+### [2026-11-19] (Sesi 7) - Penyesuaian Diksi Mahasiswa (Student-Friendly Academic Tone) pada `laporan.tex`
+**Konteks Pekerjaan:**
+Mengeksekusi rencana implementasi `apps/skripsi/docs/superpowers/plans/2026-11-19-penyederhanaan-diksi-mahasiswa-laporan.md` untuk menyelaraskan gaya bahasa naskah agar mencerminkan karakter penulisan mahasiswa Sarjana Terapan Teknik Informatika yang wajar, komunikatif, dan mudah dipahami, tanpa istilah hiper-akademis/pompous. Laporan walkthrough terdokumentasi di [`apps/skripsi/docs/superpowers/walkthroughs/2026-11-19-penyederhanaan-diksi-mahasiswa-walkthrough.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/skripsi/docs/superpowers/walkthroughs/2026-11-19-penyederhanaan-diksi-mahasiswa-walkthrough.md).
+
+**Pekerjaan yang Telah Diselesaikan:**
+1. **Bab 1:** Mengganti istilah hiper-akademis (*lokus*, *tonase panen*, *heterogenitas tingkat serangan*, *layer kartografi tematik interaktif*, *instrumen mitigasi proaktif*) menjadi padanan wajar mahasiswa (*lokasi penelitian*, *jumlah hasil panen*, *perbedaan tingkat serangan di lapangan*, *peta digital interaktif*, *memperkirakan potensi serangan lebih awal*).
+2. **Bab 2:** Menyederhanakan teori biologis dan teknis (*fase fenologi* $\to$ *tahap pertumbuhan*, *komoditas pengganggu* $\to$ *jenis OPT*, *variabel eksogen* $\to$ *variabel eksternal*, *vektor masukan* $\to$ *data masukan*, *rerata aritmetika* $\to$ *nilai rata-rata*). Memberikan penjelasan fungsional pada metrik evaluasi MAE, RMSE, dan $R^2$.
+3. **Bab 3:** Menyederhanakan penjelasan *in-memory grid*, pembulatan mendekati nol (*zero-threshold clamping*), pemilahan cuaca uji vs operasional, spesifikasi Leaflet.js, serta pengujian UAT.
+4. **Verifikasi Kompilasi Ganda:** Dokumen PDF `laporan.pdf` (4,58 MB) dan Word `[1] Revisi Aktif.docx` (3,76 MB) terbit 100% SUKSES tanpa error. Jarak halaman 25 tetap stabil dan proporsional.
+
+---
 
 ### [2026-11-19] (Sesi 6) - Eksekusi Humanisasi, Sintaksis, Diksi, dan Pemurnian Naskah Skripsi (`laporan.tex`)
 **Konteks Pekerjaan:**
