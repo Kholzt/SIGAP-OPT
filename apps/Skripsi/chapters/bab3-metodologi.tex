@@ -1,0 +1,842 @@
+\chapter{METODE PENELITIAN}
+
+\section{Waktu dan Tempat
+Pelaksanaan}\label{waktu-dan-tempat-pelaksanaan}
+
+Penelitian dengan judul \textbf{"Prediksi dan Pemetaan Luas Serangan
+Serta Status Endemis Organisme Pengganggu Tanaman Padi Menggunakan
+\emph{Random Forest} Berbasis GIS "} dilaksanakan selama 10 bulan pada
+Program Studi Teknik Informatika, Jurusan Teknologi Informasi,
+Politeknik Negeri Jember.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.2319}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0795}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0754}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0754}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0800}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0767}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0723}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0756}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0788}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0767}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0777}}@{}}
+\caption{\protect\phantomsection\label{_Toc236202814}{}Tabel 3.1 Jadwal
+Kegiatan Penelitian}\tabularnewline
+\toprule\noalign{}
+\multirow{2}{=}{\begin{minipage}[b]{\linewidth}\centering
+Jadwal Kegiatan
+\end{minipage}} &
+\multicolumn{10}{>{\centering\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.7681} + 18\tabcolsep}@{}}{%
+\begin{minipage}[b]{\linewidth}\centering
+Bulan
+\end{minipage}} \\
+& \begin{minipage}[b]{\linewidth}\centering
+Agu
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Sep
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Okt
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Nov
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Des
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Jan
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Feb
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Mar
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Apr
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Mei
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\multirow{2}{=}{\begin{minipage}[b]{\linewidth}\centering
+Jadwal Kegiatan
+\end{minipage}} &
+\multicolumn{10}{>{\centering\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.7681} + 18\tabcolsep}@{}}{%
+\begin{minipage}[b]{\linewidth}\centering
+Bulan
+\end{minipage}} \\
+& \begin{minipage}[b]{\linewidth}\centering
+Agu
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Sep
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Okt
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Nov
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Des
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Jan
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Feb
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Mar
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Apr
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Mei
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Studi Literatur dan Identifikasi Masalah & & & & & & & & & & \\
+Pengumpulan dan Pengolahan Data & & & & & & & & & & \\
+Pengembangan Model Random Forest & & & & & & & & & & \\
+Penentuan Status Endemis dan Analisis Hasil & & & & & & & & & & \\
+Pengembangan Sistem GIS & & & & & & & & & & \\
+Pengujian dan Evaluasi Sistem & & & & & & & & & & \\
+\end{longtable}
+
+\section{Alat dan Bahan}\label{alat-dan-bahan}
+
+\subsection{Alat}\label{alat}
+
+\subsubsection{Perangkat Keras}\label{perangkat-keras}
+
+Penelitian ini menggunakan perangkat keras berupa laptop atau komputer
+yang digunakan dalam proses pengolahan data, pelatihan model
+\emph{machine learning,} perhitungan status endemis, serta pengembangan
+sistem GIS. Adapun spesifikasi minimal perangkat keras yang digunakan
+adalah sebagai berikut:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Processor Intel Core i5 atau setara.
+\item
+  RAM minimal 8 GB.
+\item
+  Media penyimpanan SSD/HDD minimal 256 GB.
+\item
+  Koneksi internet.
+\end{enumerate}
+
+\subsubsection{Perangkat Lunak}\label{perangkat-lunak}
+
+Perangkat lunak yang digunakan dalam penelitian ini meliputi:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Python.
+\item
+  Google Colaboratory atau Jupyter Notebook.
+\item
+  Visual Studio Code.
+\item
+  Laravel.
+\item
+  MySQL.
+\item
+  Leaflet.js.
+\item
+  Google Chrome.
+\item
+  Git.
+\item
+  Flask.
+\end{enumerate}
+
+\subsection{Bahan}\label{bahan}
+
+Bahan yang digunakan dalam penelitian ini berupa data historis serangan
+Organisme Pengganggu Tanaman (OPT) pada tanaman padi yang diperoleh dari
+Dinas Pertanian Kabupaten Bondowoso. Dataset yang digunakan berjumlah
+sekitar 20.125 record dan terdiri atas data bulan, tahun, kecamatan
+,kecamatan, jenis OPT, luas serangan, luas penanganan, dan luas puso.
+Selain itu, penelitian ini juga menggunakan data spasial berupa batas
+administrasi kecamatan Kabupaten Bondowoso yang diperoleh dari portal
+geospasial Kabupaten Bondowoso dalam format data spasial yang dapat
+diolah menggunakan perangkat lunak GIS. Data tersebut digunakan untuk
+memvisualisasikan hasil prediksi luas serangan dan status endemis
+wilayah dalam bentuk peta berbasis \emph{Geographic Information System}
+(GIS).
+
+\section{Tahapan Penelitian}\label{tahapan-penelitian}
+
+Tahapan penelitian disusun dan dilaksanakan secara sistematis mulai dari
+identifikasi masalah hingga pengujian sistem. Setiap tahapan dirancang
+untuk saling mendukung sehingga menghasilkan sistem yang mampu
+memprediksi luas serangan OPT, menentukan status endemis wilayah, serta
+menyajikan hasil analisis dalam bentuk visualisasi berbasis GIS. Alur
+tahapan penelitian secara keseluruhan ditunjukkan pada
+\hyperref[_Ref233457174]{Gambar 3. 1}.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.75\linewidth]{gambar/tahapan-penelitian.png}
+\caption{\protect\phantomsection\label{_Ref233457174}{}Gambar 3. 1
+Tahapan Penelitian}
+\end{figure}
+
+\subsection{Identifikasi Masalah}\label{identifikasi-masalah}
+
+Tahap identifikasi masalah dilakukan untuk memahami kondisi dan
+permasalahan yang terjadi terkait serangan Organisme Pengganggu Tanaman
+(OPT) padi di Kabupaten Bondowoso. Berdasarkan data historis yang
+diperoleh dari Dinas Pertanian Kabupaten Bondowoso, serangan OPT
+menunjukkan pola yang berfluktuasi pada setiap wilayah dan periode
+tertentu. Kondisi tersebut menyebabkan sulitnya memperkirakan
+peningkatan serangan OPT secara dini sehingga dapat memengaruhi
+efektivitas kegiatan pengendalian yang dilakukan.
+
+Selain itu, informasi mengenai tingkat kerawanan wilayah berdasarkan
+status endemis masih belum tersedia dalam bentuk sistem yang
+terintegrasi dan mudah dipahami. Oleh karena itu, diperlukan suatu
+sistem yang mampu memprediksi luas serangan OPT serta menyajikan
+informasi status endemis wilayah sebagai dasar pengambilan keputusan
+dalam kegiatan monitoring dan pengendalian OPT tanaman padi.
+
+\subsection{Studi Literatur}\label{studi-literatur}
+
+Studi literatur dilakukan untuk memperoleh landasan teori dan referensi
+ilmiah yang mendukung penelitian. Literatur diperoleh dari jurnal
+nasional maupun internasional, buku, prosiding, dan sumber ilmiah
+lainnya yang berkaitan dengan Organisme Pengganggu Tanaman (OPT), metode
+\emph{Random Forest, Geographic Information System} (GIS), \emph{machine
+learning}, status endemis OPT, dan metrik evaluasi model prediksi. Hasil
+studi literatur digunakan sebagai dasar dalam penyusunan metodologi
+penelitian, pemilihan metode yang digunakan, serta pengembangan sistem
+secara keseluruhan.
+
+\subsection{Pengumpulan Data}\label{pengumpulan-data}
+
+Tahap pengumpulan data dilakukan untuk memperoleh data yang digunakan
+dalam proses analisis dan pembangunan model prediksi. Data yang
+digunakan dalam penelitian ini terdiri atas dua sumber, yaitu data
+historis serangan OPT dan data cuaca.
+
+\subsubsection{Data Historis Serangan OPT}\label{data-historis-serangan-opt}
+
+Data historis serangan OPT tanaman padi merupakan data sekunder yang
+diperoleh dari Dinas Pertanian Kabupaten Bondowoso, mencakup periode
+tahun 2016 hingga 2025 pada tingkat kecamatan. Variabel yang digunakan
+meliputi bulan, tahun, musim tanam, kecamatan, jenis OPT, luas serangan,
+dan luas puso. Jenis OPT yang digunakan terdiri atas Blas, Hawar Daun
+Bakteri (HDB), Penggerek Batang Padi (PBP), Tungro, Tikus Sawah, dan
+Wereng Batang Coklat (WBC).Contoh struktur data historis serangan OPT
+ditunjukkan pada \hyperref[_Ref235626997]{Tabel 3. 3}.
+
+\subsubsection{Data Cuaca}\label{data-cuaca}
+
+Data cuaca berupa curah hujan dan frekuensi hujan bulanan diperoleh dari
+alat pengamatan cuaca di tingkat kecamatan, sehingga data tersebut dapat
+langsung digunakan sesuai dengan satuan wilayah analisis dalam
+penelitian ini tanpa memerlukan proses pemetaan wilayah tambahan. Contoh
+struktur data cuaca ditunjukkan pada \hyperref[_Ref235627012]{Tabel 3.
+4}.
+
+Kedua sumber data tersebut selanjutnya digabungkan berdasarkan
+kesesuaian tahun, bulan, dan kecamatan untuk membentuk dataset akhir
+yang digunakan dalam penelitian. Detail dataset yang digunakan
+ditunjukkan pada Tabel 3.2.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1999}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1998}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1998}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1998}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2006}}@{}}
+\caption{\protect\phantomsection\label{_Ref233507753}{}Tabel 3.2 Detail
+Dataset Serangan OPT}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Jumlah Record}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Jumlah Kecamatan}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Jumlah Jenis OPT}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Jumlah Variabel}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Jumlah Record}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Jumlah Kecamatan}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Jumlah Jenis OPT}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Jumlah Variabel}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Data Raw & 24.682 & 22 & 38 & 18 \\
+Data Digunakan & 20.125 & 22 & 6 & 7 \\
+\end{longtable}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1298}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1272}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.2093}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1217}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1403}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1288}}@{}}
+\caption{\protect\phantomsection\label{_Ref235626997}{}Tabel 3. 3 Contoh
+Dataset Serangan OPT}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Tahun}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Bulan}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Kecamatan}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Jenis OPT}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{luas puso}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{luas serangan}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{musim tanam}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Tahun}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Bulan}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Kecamatan}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Jenis OPT}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{luas puso}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{luas serangan}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{musim tanam}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2016 & 1 & BINAKAL & BLAS & 0 & 0 & 15/16 \\
+2016 & 1 & BINAKAL & TUNGRO & 0 & 0.2 & 15/16 \\
+2016 & 1 & BONDOWOSO & BLAS & 0 & 0.2 & 15/16 \\
+2016 & 1 & BONDOWOSO & PBP & 0 & 0 & 15/16 \\
+2016 & 1 & BONDOWOSO & TUNGRO & 0 & 0.3 & 15/16 \\
+2016 & 1 & BOTOLINGGO & PBP & 0 & 1.6 & 15/16 \\
+2016 & 1 & CERMEE & PBP & 0 & 0 & 15/16 \\
+2016 & 1 & CERMEE & TUNGRO & 0 & 4.3 & 15/16 \\
+2016 & 1 & CURAHDAMI & BLAS & 0 & 29.5 & 15/16 \\
+\end{longtable}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0709}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3756}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3035}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\caption{\protect\phantomsection\label{_Ref235627012}{}Tabel 3. 4 Contoh
+Dataset Curah Hujan}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{No}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Stasiun/Wilayah Pengamatan}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Curah Hujan (CH) (mm)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Hari Hujan (HH) (hari)}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{No}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Stasiun/Wilayah Pengamatan}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Curah Hujan (CH) (mm)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Hari Hujan (HH) (hari)}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & Curahdami & 194 & 14 \\
+2 & Pakem & 142 & 13 \\
+3 & Binakal & 113 & 9 \\
+4 & Tenggarang & 482 & 27 \\
+5 & Grujugan & 80 & 6 \\
+6 & Maesan & 214 & 19 \\
+7 & Jambesari Darus Sholah & 119 & 9 \\
+8 & Pujer & 93 & 19 \\
+\end{longtable}
+
+\subsection{ Pengolahan
+Data}\label{pengolahan-data}
+
+Data yang diperoleh dari Dinas Pertanian Kabupaten Bondowoso terlebih
+dahulu melalui tahapan pengolahan data secara umum sebelum digunakan
+pada kedua alur analisis dalam penelitian ini, yaitu alur prediksi luas
+serangan menggunakan Random Forest dan alur penentuan status endemis
+menggunakan metode LPHP. Tahapan pada sub-bab ini bersifat umum karena
+hasilnya menjadi dasar data bersih (\emph{clean dataset}) yang
+selanjutnya diolah lebih lanjut sesuai kebutuhan masing-masing alur
+analisis.
+
+\subsubsection{Data \emph{Cleaning}}\label{data-cleaning}
+
+Tahap data \emph{cleaning} dilakukan untuk mengidentifikasi dan
+menghapus data yang memiliki nilai kosong (\emph{missing value}), data
+duplikat, maupun data yang tidak sesuai. Selain itu, dilakukan
+penyaringan data sehingga hanya enam jenis OPT yang digunakan dalam
+penelitian, yaitu BLAS, HDB, PBP, TIKUS, TUNGRO, dan WBC. Keenam jenis
+OPT tersebut dipilih karena termasuk dalam jenis OPT prioritas yang
+direkomendasikan untuk dilakukan peramalan berdasarkan Buku Prakiraan
+OPT Pangan Musim Tanam 2025--2026 yang diterbitkan oleh Balai Besar
+Peramalan Organisme Pengganggu Tumbuhan (BBPOPT) pada tahun 2025
+(BBPOPT, 2025).
+
+\subsubsection{Agregasi Data}\label{agregasi-data}
+
+Dataset historis menunjukkan bahwa pada beberapa kondisi terdapat lebih
+dari satu pencatatan untuk kombinasi tahun, bulan, kecamatan, dan jenis
+OPT yang sama. Agar setiap periode hanya memiliki satu data pengamatan,
+dilakukan proses agregasi menggunakan operasi SUM terhadap variabel
+numerik seperti luas serangan, dan luas puso, karena ketiganya melekat
+pada kombinasi kecamatan, bulan, dan jenis OPT yang sama sehingga perlu
+dijumlahkan agar tidak terjadi kehilangan informasi.
+
+Hasil proses agregasi menghasilkan satu record untuk setiap kombinasi
+tahun, bulan, kecamatan, dan jenis OPT, sehingga data lebih konsisten
+dan sesuai untuk proses pembentukan model prediksi. Selanjutnya, data
+curah hujan dan frekuensi hujan bulanan per kecamatan yang diperoleh
+dari BMKG digabungkan ke dalam dataset berdasarkan kesesuaian tahun,
+bulan, dan kecamatan.
+
+\subsubsection{Pemilihan Variabel Relevan}\label{pemilihan-variabel-relevan}
+
+Dari dataset hasil agregasi, dilakukan pemilihan variabel yang relevan
+untuk digunakan pada kedua alur analisis penelitian ini, guna
+menghilangkan atribut yang tidak memberikan kontribusi terhadap proses
+analisis, baik pada proses prediksi maupun pada proses penentuan status
+endemis.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2348}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.7652}}@{}}
+\caption{\protect\phantomsection\label{_Toc236202818}{}Tabel 3. 5
+Variabel dataset yang digunakan}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Variabel}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Fungsi}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Variabel}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Fungsi}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Tahun & Merepresentasikan perubahan pola serangan antar tahun \\
+Bulan & Menggambarkan pola musiman serangan \\
+Kecamatan & Representasi lokasi administratif \\
+Jenis OPT & Membedakan karakteristik masing-masing OPT \\
+Luas puso & Menggambarkan tingkat kerusakan akibat puso \\
+Luas serangan & Target prediksi sekaligus pembentuk fitur lag \\
+Musim tanam & Digunakan pada proses penentuan status endemis \\
+Curah hujan & Menggambarkan kondisi cuaca yang mendukung perkembangan
+OPT \\
+Frekuensi hujan & Menggambarkan jumlah hari hujan dalam 1 bulan \\
+\end{longtable}
+
+Sementara itu, beberapa variabel tidak digunakan dalam penelitian ini
+beserta alasannya, sebagaimana disajikan pada
+\hyperref[_Ref234782219]{Gambar 3. 2}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2855}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.7145}}@{}}
+\caption{\protect\phantomsection\label{_Ref234782219}{}Gambar 3. 2
+Variabel dataset yang tidak digunakan}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Variabel}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Alasan Tidak Digunakan}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Variabel}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Alasan Tidak Digunakan}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Periode laporan & Hanya merupakan informasi pelaporan petugas lapangan
+dan tidak berpengaruh terhadap pola serangan \\
+Komoditas & Seluruh data yang dianalisis merupakan komoditas padi
+sehingga tidak memberikan variasi informasi \\
+ltsR, ltsS, ltsB & Merupakan rincian tingkat keparahan serangan yang
+telah direpresentasikan oleh variabel luas serangan \\
+Luas penanganan & Tindakan penanganan dilakukan setelah serangan
+terjadi, sehingga secara logika merupakan akibat, bukan penyebab, dari
+serangan periode berikutnya \\
+lpKim, lpAH, lpEra, lpCL & Merupakan rincian metode penanganan yang
+tidak digunakan karena variabel induknya (luas penanganan) juga tidak
+digunakan \\
+Desa & Skala yang digunakan dalam penelitian adalah tingkat kecamatan \\
+\end{longtable}
+
+\subsection{Perancangan Sistem}\label{perancangan-sistem}
+
+Tahap perancangan sistem dilakukan untuk menyusun rancangan aplikasi
+yang akan dikembangkan sebelum proses implementasi. Perancangan sistem
+bertujuan sebagai acuan dalam membangun aplikasi sehingga seluruh
+kebutuhan pengguna dapat diakomodasi dengan baik. Pada tahap ini
+dilakukan penyusunan kebutuhan sistem, perancangan alur sistem, serta
+perancangan antarmuka pengguna (mockup).
+
+\subsubsection{Kebutuhan Sistem}\label{kebutuhan-sistem}
+
+Tahap ini dilakukan untuk mengidentifikasi kebutuhan sistem berdasarkan
+proses bisnis yang akan diterapkan pada aplikasi. Kebutuhan sistem
+terdiri atas kebutuhan fungsional yang menggambarkan fitur-fitur yang
+harus tersedia agar sistem dapat menjalankan seluruh proses penelitian.
+
+Halaman-halaman utama dalam sistem beserta fungsinya disajikan pada
+\hyperref[_Ref233404529]{Tabel 3.6}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0643}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1884}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2030}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.5444}}@{}}
+\caption{\protect\phantomsection\label{_Ref233404529}{}Tabel 3.6
+Kebutuhan Fungsional Sistem}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+No
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Nama Halaman
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Jenis Pengguna
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fungsi
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+No
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Nama Halaman
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Jenis Pengguna
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fungsi
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & \emph{Landing page} & Umum & Menampilkan peta prediksi luas serangan
+OPT, dan peta status endemis. \\
+2 & \emph{Dashboard} & Administrator & Menampilkan ringkasan statistik
+dan rekapitulasi sistem secara keseluruhan \\
+3 & Data OPT & Administrator & Mengelola data historis serangan OPT \\
+4 & Prediksi & Administrator & Menjalankan proses prediksi luas serangan
+menggunakan model Random Forest melalui layanan API Flask dan
+menampilkan hasilnya. \\
+5 & Status Endemis & Administrator & Menampilkan klasifikasi status
+endemis tiap kecamatan berdasarkan hasil perhitungan metode LPHP
+terhadap data historis OPT. \\
+\end{longtable}
+
+\subsubsection{Rancangan Alur Sistem}\label{rancangan-alur-sistem}
+
+Rancangan alur sistem menggambarkan proses kerja aplikasi secara
+keseluruhan mulai dari pengelolaan data historis Organisme Pengganggu
+Tanaman (OPT), proses prediksi luas serangan menggunakan model Random
+Forest melalui layanan Flask API, penentuan status endemis berdasarkan
+metode LPHP, hingga penyajian hasil dalam bentuk tabel, grafik, dan peta
+Geographic Information System (GIS). Rancangan ini menjadi acuan dalam
+proses implementasi aplikasi. Rancangan alur sistem yang digunakan dalam
+penelitian ini ditunjukkan pada \hyperref[_Ref233404500]{Gambar 3. 3}.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.75\linewidth]{gambar/rancangan-alur-sistem.png}
+\caption{\protect\phantomsection\label{_Ref233404500}{}Gambar 3. 3
+Rancangan Alur Sistem}
+\end{figure}
+
+\subsubsection{Rancangan Antarmuka Sistem}\label{rancangan-antarmuka-sistem}
+
+Rancangan antarmuka bertujuan memberikan gambaran tampilan aplikasi
+sebelum proses implementasi. Antarmuka dirancang agar memudahkan
+pengguna dalam mengakses seluruh fitur sistem. Rancangan halaman
+meliputi landing page, dashboard administrator, halaman data historis
+OPT, halaman prediksi, dan halaman status endemis. Seluruh rancangan
+\emph{mockup} tersebut ditampilkan pada \hyperref[_Ref233404567]{Gambar
+3. 4} hingga \hyperref[_Ref236072090]{Gambar 3. 8}.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.75\linewidth]{gambar/desain-landing.png}
+\caption{\protect\phantomsection\label{_Ref233404567}{}Gambar 3. 4
+Desain Landing}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.75\linewidth]{gambar/desain-dashboard.png}
+\caption{\protect\phantomsection\label{_Toc232433050}{}Gambar 3. 5
+Desain \emph{Dashboard}}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.75\linewidth]{gambar/desain-data-opt.png}
+\caption{\protect\phantomsection\label{_Toc232433051}{}Gambar 3. 6
+Desain Data OPT}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.75\linewidth]{gambar/desain-prediksi.png}
+\caption{\protect\phantomsection\label{_Toc236202804}{}Gambar 3. 7
+Desain Prediksi}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.75\linewidth]{gambar/desain-status-endemis.png}
+\caption{\protect\phantomsection\label{_Ref236072090}{}Gambar 3. 8
+Desain Status Endemis}
+\end{figure}
+
+\subsection{Implementasi Model \emph{Random
+Forest}}\label{implementasi-model-random-forest}
+
+Tahap ini dilakukan untuk membangun model prediksi luas serangan OPT
+menggunakan algoritma \emph{Random Forest} berdasarkan dataset hasil
+pengolahan data umum pada Subbab 3.3.4. Sebelum data digunakan dalam
+proses pelatihan model, dilakukan sejumlah tahapan pengolahan tambahan
+yang bersifat khusus untuk kebutuhan pemodelan \emph{machine learning},
+yaitu penyaringan variabel input model, transformasi data, \emph{feature
+engineering}, serta pembagian data latih dan uji.
+
+\subsubsection{Penyaringan Variabel Input Model}\label{penyaringan-variabel-input-model}
+
+Dari variabel-variabel relevan yang telah dipilih pada Subbab 3.3.4,
+dilakukan penyaringan lebih lanjut untuk memperoleh variabel yang secara
+khusus digunakan sebagai input model \emph{Random Forest}. Variabel yang
+digunakan sebagai dasar pembentukan model prediksi adalah Tahun, Bulan,
+Kecamatan, Jenis OPT, Luas serangan, Curah hujan, dan Frekuensi hujan,
+yang selanjutnya diproses melalui tahapan \emph{transformasi} data dan
+\emph{feature engineering} berikut.
+
+\begin{enumerate}[label=\alph*.]
+\item \emph{Transformasi} Data
+
+Tahap transformasi data dilakukan untuk menyesuaikan format dan tipe
+data agar dapat diproses oleh algoritma \emph{Random Forest}. Variabel
+numerik dikonversi ke dalam tipe data numerik, sedangkan variabel
+kategorikal seperti Kecamatan dan Jenis OPT ditransformasikan ke bentuk
+numerik menggunakan teknik \emph{encoding}.
+
+\item \emph{Feature Engineering}
+
+Tahap \emph{feature engineering} dilakukan untuk membentuk fitur
+historis yang meningkatkan kemampuan model dalam mempelajari pola
+serangan OPT. Fitur yang dibentuk meliputi lag luas serangan
+(ltsJ(t-1)), lag curah hujan (chJ(t-1)), dan lag frekuensi hujan
+(fhJ(t-1)), yaitu nilai pada periode sebelumnya. Penggunaan fitur lag
+dimaksudkan agar model memanfaatkan informasi historis yang telah
+tersedia sebelum periode prediksi, sehingga hasil prediksi lebih
+merepresentasikan kondisi aktual dan terhindar dari \emph{data leakage}.
+
+Model \emph{Random Forest} yang dibangun menggunakan tujuh variabel,
+yaitu Tahun, Bulan, Kecamatan, Jenis OPT, lag ltsJ, lag chJ, dan lag
+fhJ.
+
+\end{enumerate}
+\subsubsection{Pembagian Data Latih dan Uji}\label{pembagian-data-latih-dan-uji}
+
+Setelah tahapan pengolahan data untuk kebutuhan pemodelan selesai
+dilakukan, dataset dibagi menjadi data latih dan data uji menggunakan
+metode Time Series Split dengan proporsi 80:20 berdasarkan urutan waktu.
+Sebanyak 80\% data historis digunakan sebagai data pelatihan, sedangkan
+20\% data terbaru digunakan sebagai data pengujian untuk mengevaluasi
+kemampuan model dalam memprediksi luas serangan OPT pada periode
+berikutnya.
+
+\subsubsection{Pemodelan dan Optimasi Random Forest}\label{pemodelan-dan-optimasi-random-forest}
+
+Model dibangun menggunakan variabel input berupa bulan, tahun,
+kecamatan, jenis OPT, luas serangan periode sebelumnya, curah hujan
+periode sebelumnya, dan frekuensi hujan periode sebelumnya. Optimasi
+parameter dilakukan melalui metode grid search pada parameter utama,
+yaitu n\_estimators, max\_depth, dan min\_samples\_split, guna
+memperoleh konfigurasi model dengan performa optimal.
+
+\begin{enumerate}[label=\alph*.]
+\item \emph{Recursive Forecasting}
+
+Model yang dihasilkan bersifat \emph{one-step-ahead}, sehingga hanya
+mampu memprediksi luas serangan OPT untuk satu periode ke depan.
+Mengingat kebutuhan sistem adalah menghasilkan prediksi untuk satu musim
+tanam penuh (enam bulan), digunakan pendekatan \emph{recursive
+forecasting} dengan tahapan sebagai berikut:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Model memprediksi luas serangan OPT pada bulan ke-1 menggunakan data
+  aktual bulan sebelumnya.
+\item
+  Hasil prediksi bulan ke-1 digunakan sebagai input untuk memprediksi
+  bulan ke-2.
+\item
+  Proses diulang secara berurutan hingga diperoleh prediksi bulan ke-3
+  sampai bulan ke-6, sehingga dihasilkan rangkaian prediksi luas
+  serangan OPT untuk satu musim tanam penuh pada setiap kecamatan dan
+  jenis OPT.
+\end{enumerate}
+
+Pendekatan ini dipilih karena memungkinkan model Random Forest yang
+dirancang untuk prediksi satu langkah tetap dapat digunakan untuk
+prediksi multi-langkah tanpa perlu membangun model terpisah bagi setiap
+bulan.
+
+.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.75\linewidth]{gambar/alur-random-forest.png}
+\caption{\protect\phantomsection\label{_Toc236202806}{}Gambar 3. 9
+Implementasi Random Forest}
+\end{figure}
+
+\end{enumerate}
+
+\subsection{Analisis Hasil Prediksi}\label{analisis-hasil-prediksi}
+
+Tahap analisis hasil prediksi dilakukan untuk mengevaluasi performa
+model \emph{Random Forest} dalam memprediksi luas serangan OPT. Hasil
+prediksi pada data uji dibandingkan dengan nilai aktual menggunakan tiga
+metrik evaluasi \emph{regresi}, yaitu:
+
+\begin{enumerate}[label=\alph*.]
+\item \emph{Mean Absolute Error} (MAE): mengukur rata-rata selisih absolut antara nilai aktual dan nilai prediksi tanpa mempertimbangkan arah \emph{error}, sehingga tepat digunakan untuk menilai akurasi prediksi secara keseluruhan.
+
+\item \emph{Root Mean Squared Error} (RMSE): mengukur besarnya kesalahan prediksi dengan memberikan penalti lebih besar terhadap \emph{error} yang tinggi, sehingga sensitif terhadap prediksi yang menyimpang jauh dari nilai aktual.
+
+\item \emph{Koefisien Determinasi} (R\textsuperscript{2}): mengukur proporsi variasi data aktual yang dapat dijelaskan oleh model. Nilai R\textsuperscript{2} yang mendekati 1 menunjukkan model mampu mempelajari pola data dengan baik.
+
+Nilai MAE dan RMSE yang semakin kecil serta nilai R\textsuperscript{2} yang semakin
+mendekati 1 menunjukkan bahwa model memiliki performa yang semakin baik.
+Setelah evaluasi selesai, hasil prediksi luas serangan diklasifikasikan
+menggunakan metode \emph{Equal Interval Classification} untuk
+menghasilkan kategori tingkat keparahan serangan sebelum
+divisualisasikan dalam GIS.
+
+\end{enumerate}
+
+\subsection{Penentuan Status Endemis}\label{penentuan-status-endemis}
+
+Penentuan status endemis dilakukan berdasarkan data historis aktual,
+bukan dari hasil prediksi model. Perhitungan mengacu pada metode yang
+ditetapkan dalam Petunjuk Teknis Pelaksanaan Kegiatan Laboratorium
+Pengamatan Hama dan Penyakit (LPHP) (Direktorat Perlindungan Tanaman
+Pangan, 2017). Data yang digunakan berupa Luas Terkena (T) dan Luas Puso
+(P) yang direkapitulasi secara kumulatif per musim tanam untuk setiap
+kecamatan dan setiap jenis OPT..
+
+Perhitungan status endemis dilakukan melalui tahapan berikut untuk
+setiap kecamatan dan setiap jenis OPT:
+
+\begin{enumerate}[label=\alph*.]
+\item Menghitung rata-rata luas terkena (t\textsubscript{j}) dan mengklasifikasikannya menjadi kelas Kt menggunakan metode \emph{equal range}.
+
+\item Menghitung rata-rata luas puso (p\textsubscript{j}) dan mengklasifikasikannya menjadi kelas Kp menggunakan metode \emph{equal range}.
+
+\item Menghitung rasio puso (Rp\textsubscript{j} = p\textsubscript{j}/t\textsubscript{j}) dan mengklasifikasikannya menjadi kelas KRp menggunakan metode \emph{equal range}.
+
+\item Menghitung frekuensi serangan (F\textsubscript{j}) dan mengklasifikasikannya menjadi kelas KF menggunakan metode \emph{equal range}.
+
+\item Menjumlahkan keempat kelas tersebut menjadi nilai KtpRpF\textsubscript{j} dengan rentang 0 hingga 12.
+
+\item Mengklasifikasikan nilai KtpRpF\textsubscript{j} menjadi kategori akhir daerah serangan yaitu Aman (0), Potensial (1--4), Sporadis (5--8), atau Endemis (9--12).
+
+Setiap kecamatan memiliki status endemis yang berbeda untuk
+masing-masing jenis OPT sesuai dengan kondisi historis serangan pada
+wilayah tersebut. Hasil klasifikasi status endemis selanjutnya digunakan
+sebagai dasar visualisasi peta berbasis GIS agar informasi wilayah
+berisiko dapat diidentifikasi dengan mudah oleh pengguna.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.75\linewidth]{gambar/alur-status-endemis.png}
+\caption{\protect\phantomsection\label{_Toc236202807}{}Gambar 3. 10 Alur
+Status Endemis}
+\end{figure}
+
+\end{enumerate}
+
+\subsection{Implementasi Sistem}\label{implementasi-sistem}
+
+Tahap implementasi sistem dilakukan berdasarkan hasil perancangan yang
+telah disusun sebelumnya. Sistem dikembangkan menggunakan framework
+Laravel sebagai aplikasi berbasis web dengan MySQL sebagai basis data.
+Model Random Forest dibangun menggunakan Python dan diimplementasikan
+melalui framework Flask sebagai layanan Application Programming
+Interface (API).
+
+Pada tahap ini diimplementasikan seluruh fitur sesuai dengan hasil
+perancangan, meliputi pengelolaan data historis OPT, proses prediksi
+luas serangan menggunakan model Random Forest, perhitungan status
+endemis menggunakan metode LPHP,dan visualisasi Geographic Information
+System (GIS). Laravel berkomunikasi dengan Flask melalui API untuk
+memperoleh hasil prediksi, kemudian hasil tersebut ditampilkan pada
+aplikasi web.
+
+\subsection{Pengujian Sistem}\label{pengujian-sistem}
+
+Tahap pengujian sistem dilakukan untuk memastikan seluruh fitur sistem
+berjalan sesuai rancangan sekaligus mengetahui tingkat penerimaan
+pengguna terhadap sistem yang dikembangkan. Pengujian dilakukan melalui
+dua tahap sebagai berikut:
+
+\begin{enumerate}[label=\alph*.]
+\item \emph{Black Box Testing}: pengujian fungsionalitas sistem yang mencakup proses input data, prediksi luas serangan OPT, penentuan status endemis, dan tampilan visualisasi GIS. Pengujian dilakukan tanpa memeriksa struktur kode program dan berfokus pada kesesuaian output yang dihasilkan terhadap input yang diberikan.
+
+\item \emph{User Acceptance Testing} (UAT): pengujian yang melibatkan pengguna terkait, yaitu petugas Dinas Pertanian Kabupaten Bondowoso, untuk menilai kesesuaian sistem dengan kebutuhan pengguna di lapangan. Pengujian dilakukan dengan meminta pengguna mencoba langsung fitur-fitur sistem, kemudian memberikan penilaian melalui kuesioner terkait kemudahan penggunaan, kesesuaian fitur, dan manfaat sistem dalam mendukung kegiatan monitoring dan pengendalian OPT.
+
+Hasil dari kedua pengujian tersebut digunakan sebagai dasar evaluasi
+keberhasilan sistem, baik dari sisi fungsional maupun tingkat penerimaan
+pengguna, serta sebagai bahan pertimbangan perbaikan sistem apabila
+ditemukan kekurangan selama proses pengujian berlangsung.
+
+\end{enumerate}

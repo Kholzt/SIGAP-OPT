@@ -1,0 +1,1568 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,top=4cm,bottom=3cm,left=4cm,right=3cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{multirow}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\textbf{Prediksi dan Pemetaan Luas Serangan Serta Status Endemis Organisme Pengganggu Tanaman Padi Menggunakan Random Forest Berbasis GIS}
+
+\textbf{SKRIPSI}
+
+\includegraphics[width=1.5748in,height=1.58in]{d:/Skripsi/media/image1.png}
+
+oleh
+
+\textbf{Muhammad Nor Kholit}
+
+\textbf{NIM E41231973}
+
+\textbf{PROGRAM STUDI TEKNIK INFORMATIKA}
+
+\textbf{JURUSAN TEKNOLOGI INFORMASI}
+
+\textbf{POLITEKNIK NEGERI JEMBER}
+
+\textbf{2026}
+
+\textbf{Prediksi dan Pemetaan Luas Serangan Serta Status Endemis Organisme Pengganggu Tanaman Padi Menggunakan Random Forest Berbasis GIS}
+
+\textbf{SKRIPSI}
+
+\includegraphics[width=1.5748in,height=1.58in]{d:/Skripsi/media/image1.png}
+
+sebagai salah satu syarat untuk memperoleh gelar Sarjana Terapan (S.Tr.)
+
+di Program Studi Teknik Informatika
+
+Jurusan Teknologi Informasi
+
+oleh
+
+\textbf{Muhammad Nor Kholit}
+
+\textbf{NIM E41231973}
+
+\textbf{PROGRAM STUDI TEKNIK INFORMATIKA}
+
+\textbf{JURUSAN TEKNOLOGI INFORMASI}
+
+\textbf{POLITEKNIK NEGERI JEMBER}
+
+\textbf{2026}
+
+\includegraphics[width=5.51181in,height=7.83284in,alt={D:\textbackslash Skripsi\textbackslash asset\textbackslash Lembar Pengesahan.png}]{d:/Skripsi/media/image2.png}
+
+\section{DAFTAR ISI}\label{daftar-isi}
+
+\section{}\label{section}
+
+\hyperref[daftar-isi]{DAFTAR ISI \hyperref[daftar-isi]{iii}}
+
+\hyperref[daftar-gambar]{DAFTAR GAMBAR \hyperref[daftar-gambar]{v}}
+
+\hyperref[daftar-tabel]{DAFTAR TABEL \hyperref[daftar-tabel]{vi}}
+
+\hyperref[daftar-lampiran]{DAFTAR Lampiran \hyperref[daftar-lampiran]{vii}}
+
+\hyperref[pendahuluan]{BAB 1 PENDAHULUAN \hyperref[pendahuluan]{1}}
+
+\hyperref[latar-belakang]{1.1 Latar Belakang \hyperref[latar-belakang]{1}}
+
+\hyperref[rumusan-masalah]{1.2 Rumusan Masalah \hyperref[rumusan-masalah]{4}}
+
+\hyperref[tujuan]{1.3 Tujuan \hyperref[tujuan]{4}}
+
+\hyperref[manfaat]{1.4 Manfaat \hyperref[manfaat]{4}}
+
+\hyperref[batasan-masalah]{1.5 Batasan Masalah \hyperref[batasan-masalah]{5}}
+
+\hyperref[tinjauan-pustaka]{BAB 2 TINJAUAN PUSTAKA \hyperref[tinjauan-pustaka]{6}}
+
+\hyperref[tanaman-padi]{2.1 Tanaman Padi \hyperref[tanaman-padi]{6}}
+
+\hyperref[organisme-pengganggu-tanaman-opt]{2.2 Organisme Pengganggu Tanaman (OPT) \hyperref[organisme-pengganggu-tanaman-opt]{6}}
+
+\hyperref[peramalan-forecasting]{2.3 Peramalan (\emph{Forecasting}) \hyperref[peramalan-forecasting]{7}}
+
+\hyperref[recursive-forecasting]{2.3.1 \emph{Recursive forecasting} \hyperref[recursive-forecasting]{8}}
+
+\hyperref[random-forest]{\emph{2.4} \emph{Random Forest} \hyperref[random-forest]{8}}
+
+\hyperref[status-endemis-organisme-pengganggu-tanaman-opt]{2.5 gStatus Endemis Organisme Pengganggu Tanaman (OPT) \hyperref[status-endemis-organisme-pengganggu-tanaman-opt]{9}}
+
+\hyperref[rata-rata-luas-serangan-terkena-t]{2.5.1 Rata-rata Luas Serangan Terkena (T) \hyperref[rata-rata-luas-serangan-terkena-t]{11}}
+
+\hyperref[rata-rata-luas-serangan-puso-p]{2.5.2 Rata-rata Luas Serangan Puso (P) \hyperref[rata-rata-luas-serangan-puso-p]{12}}
+
+\hyperref[rasio-puso-rp]{2.5.3 Rasio Puso (Rp) \hyperref[rasio-puso-rp]{13}}
+
+\hyperref[frekuensi-serangan-f]{2.5.4 Frekuensi Serangan (F) \hyperref[frekuensi-serangan-f]{14}}
+
+\hyperref[penentuan-kategori-daerah-serangan-status-endemis]{2.5.5 Penentuan Kategori Daerah Serangan (Status Endemis) \hyperref[penentuan-kategori-daerah-serangan-status-endemis]{14}}
+
+\hyperref[geographic-information-system-gis]{2.6 \emph{Geographic Information System} (GIS) \hyperref[geographic-information-system-gis]{16}}
+
+\hyperref[equal-range-classification-kisaran-sama]{2.7 \emph{Equal range Classification} (Kisaran Sama) \hyperref[equal-range-classification-kisaran-sama]{16}}
+
+\hyperref[equal-interval-classification]{2.8 Equal Interval Classification \hyperref[equal-interval-classification]{17}}
+
+\hyperref[mean-absolute-error-mae]{2.9 \emph{Mean Absolute Error} (MAE) \hyperref[mean-absolute-error-mae]{18}}
+
+\hyperref[root-mean-squared-error-rmse]{2.10 \emph{Root Mean Squared Error} (RMSE) \hyperref[root-mean-squared-error-rmse]{18}}
+
+\hyperref[koefisien-determinasi-r2]{2.11 Koefisien determinasi R\textsuperscript{2} \hyperref[koefisien-determinasi-r2]{18}}
+
+\hyperref[flowchart]{2.12 Flowchart \hyperref[flowchart]{19}}
+
+\hyperref[state-of-the-art]{\emph{2.13} \emph{State of the Art} \hyperref[state-of-the-art]{20}}
+
+\hyperref[metode-penelitian]{BAB 3 METODE PENELITIAN \hyperref[metode-penelitian]{23}}
+
+\hyperref[waktu-dan-tempat-pelaksanaan]{3.1 Waktu dan Tempat Pelaksanaan \hyperref[waktu-dan-tempat-pelaksanaan]{23}}
+
+\hyperref[alat-dan-bahan]{3.2 Alat dan Bahan \hyperref[alat-dan-bahan]{24}}
+
+\hyperref[alat]{3.2.1 Alat \hyperref[alat]{24}}
+
+\hyperref[bahan]{3.2.2 Bahan \hyperref[bahan]{24}}
+
+\hyperref[tahapan-penelitian]{3.3 Tahapan Penelitian \hyperref[tahapan-penelitian]{25}}
+
+\hyperref[identifikasi-masalah]{3.3.1 Identifikasi Masalah \hyperref[identifikasi-masalah]{25}}
+
+\hyperref[studi-literatur]{3.3.2 Studi Literatur \hyperref[studi-literatur]{26}}
+
+\hyperref[pengumpulan-data]{3.3.3 Pengumpulan Data \hyperref[pengumpulan-data]{26}}
+
+\hyperref[pengolahan-data]{3.3.4 Pengolahan Data \hyperref[pengolahan-data]{28}}
+
+\hyperref[perancangan-sistem]{3.3.5 Perancangan Sistem \hyperref[perancangan-sistem]{31}}
+
+\hyperref[implementasi-model-random-forest]{3.3.6 Implementasi Model \emph{Random Forest} \hyperref[implementasi-model-random-forest]{35}}
+
+\hyperref[analisis-hasil-prediksi]{3.3.7 Analisis Hasil Prediksi \hyperref[analisis-hasil-prediksi]{37}}
+
+\hyperref[penentuan-status-endemis]{3.3.8 Penentuan Status Endemis \hyperref[penentuan-status-endemis]{38}}
+
+\hyperref[implementasi-sistem]{3.3.9 Implementasi Sistem \hyperref[implementasi-sistem]{39}}
+
+\hyperref[pengujian-sistem]{3.3.10 Pengujian Sistem \hyperref[pengujian-sistem]{40}}
+
+\hyperref[daftar-pustaka]{DAFTAR PUSTAKA \hyperref[daftar-pustaka]{41}}
+
+\hyperref[lampiran]{LAMPIRAN \hyperref[lampiran]{44}}
+
+\section{\texorpdfstring{DAFTAR GAMBAR\\
+}{DAFTAR GAMBAR }}\label{daftar-gambar}
+
+\hyperref[_Toc235806542]{Gambar 2. 1 Simbol Flowchart \hyperref[_Toc235806542]{20}}
+
+\hyperref[_Ref233457174]{Gambar 3. 1 Tahapan Penelitian \hyperref[_Ref233457174]{25}}
+
+\hyperref[_Ref234782219]{Gambar 3. 2 Variabel yang Tidak Digunakan \hyperref[_Ref234782219]{29}}
+
+\hyperref[_Ref233404500]{Gambar 3. 3 Rancangan Alur Sistem \hyperref[_Ref233404500]{32}}
+
+\hyperref[_Ref233404567]{Gambar 3. 4 Desain Landing \hyperref[_Ref233404567]{33}}
+
+\hyperref[_Toc232433050]{Gambar 3. 5 Desain \emph{Dashboard} \hyperref[_Toc232433050]{34}}
+
+\hyperref[_Toc232433051]{Gambar 3. 6 Desain Data OPT \hyperref[_Toc232433051]{34}}
+
+\hyperref[_Toc235806549]{Gambar 3. 7 Desain Prediksi \hyperref[_Toc235806549]{35}}
+
+\hyperref[_Toc235806550]{Gambar 3. 8 Desain Status Endemis \hyperref[_Toc235806550]{35}}
+
+\hyperref[_Toc235806551]{Gambar 3. 10 Implementasi Random Forest \hyperref[_Toc235806551]{37}}
+
+\hyperref[_Toc235806552]{Gambar 3. 11 Alur Status Endemis \hyperref[_Toc235806552]{39}}
+
+\section{DAFTAR TABEL}\label{daftar-tabel}
+
+\hyperref[_Ref233900307]{Tabel 2. 1 Klasifikasi Rata-rata Luas Serangan Terkena (Kt) \hyperref[_Ref233900307]{11}}
+
+\hyperref[_Ref234003259]{Tabel 2. 2 Klasifikasi Rata-rata Luas Serangan Puso (Kp) \hyperref[_Ref234003259]{12}}
+
+\hyperref[_Ref234003394]{Tabel 2. 3 Klasifikasi Rasio Puso (KRp) \hyperref[_Ref234003394]{13}}
+
+\hyperref[_Ref234003425]{Tabel 2. 4 Klasifikasi Frekuensi Serangan (KF) \hyperref[_Ref234003425]{14}}
+
+\hyperref[_Ref234003512]{Tabel 2. 5 Klasifikasi Kategori Daerah Serangan (Status Endemis) \hyperref[_Ref234003512]{15}}
+
+\hyperref[_Ref233500430]{Tabel 2.6 State of the Art \hyperref[_Ref233500430]{20}}
+
+\hyperref[_Toc235806559]{Tabel 3.1 Jadwal Kegiatan Penelitian \hyperref[_Toc235806559]{23}}
+
+\hyperref[_Ref233507753]{Tabel 3.2 Detail Dataset Serangan OPT \hyperref[_Ref233507753]{27}}
+
+\hyperref[_Ref235626997]{Tabel 3. 3 Contoh Dataset Serangan OPT \hyperref[_Ref235626997]{27}}
+
+\hyperref[_Ref235627012]{Tabel 3. 4 Contoh Dataset Curah Hujan \hyperref[_Ref235627012]{27}}
+
+\hyperref[_Toc235806563]{Tabel 3. 5 Variabel dataset yang digunakan \hyperref[_Toc235806563]{29}}
+
+\hyperref[_Ref233404529]{Tabel 3.6 Kebutuhan Fungsional Sistem \hyperref[_Ref233404529]{31}}
+
+\section{DAFTAR Lampiran}\label{daftar-lampiran}
+
+\hyperref[_Toc235806565]{Lampiran 1 Dokumentasi Wawancara \hyperref[_Toc235806565]{44}}
+
+\hyperref[_Toc235806566]{Lampiran 2 Surat Validasi Pakar \hyperref[_Toc235806566]{47}}
+
+\section{}\label{section-1}
+
+\section{\texorpdfstring{ PENDAHULUAN}{ PENDAHULUAN}}\label{pendahuluan}
+
+\subsection{Latar Belakang}\label{latar-belakang}
+
+Pertanian merupakan sektor strategis yang memegang peranan penting dalam mendukung ketahanan pangan dan perekonomian nasional, terutama di Indonesia sebagai negara agraris. Di antara berbagai komoditas pertanian, padi menjadi komoditas yang sangat penting karena menjadi bahan makanan pokok bagi sebagian besar masyarakat Indonesia. Berdasarkan data Badan Pusat Statistik (BPS), produksi padi nasional pada tahun 2025 mencapai 60.207.101 ton gabah kering giling (Badan Pusat Statistik, 2025). Tingginya kebutuhan terhadap komoditas ini menuntut keberlanjutan produksi yang terjaga secara optimal agar stabilitas pangan nasional tetap terjamin.
+
+Namun, keberlanjutan produksi padi kerap terganggu oleh serangan Organisme Pengganggu Tanaman (OPT) yang menjadi salah satu ancaman utama dalam sistem budidaya padi. Serangan OPT tidak hanya menurunkan kuantitas hasil panen, tetapi juga berdampak pada kualitas gabah yang dihasilkan, sehingga OPT seperti Blas, Hawar Daun Bakteri (HDB), Penggerek Batang Padi, Tungro, Tikus Sawah, dan Wereng Batang Coklat (WBC) ditetapkan sebagai OPT prioritas dalam sistem peramalan tanaman pangan nasional (BBPOPT, 2025). Permasalahan ini semakin kompleks karena intensitas dan pola serangan OPT dipengaruhi oleh kondisi lingkungan, seperti suhu, kelembapan, dan curah hujan, yang turut mendukung perkembangan OPT di lapangan (Hasjim dkk., 2025). Variasi karakteristik wilayah turut menyebabkan intensitas serangan OPT dapat berbeda secara signifikan antar daerah dan periode tertentu, sehingga diperlukan pendekatan prediksi yang mampu mempertimbangkan faktor temporal maupun spasial (Arimawarni dkk., 2023).
+
+Meskipun sistem peramalan OPT nasional telah dikembangkan oleh Balai Besar Peramalan Organisme Pengganggu Tumbuhan (BBPOPT), informasi yang dihasilkan masih bersifat agregat pada tingkat regional dan belum menyajikan proyeksi spasial hingga tingkat kecamatan secara terintegrasi. Sementara itu, pemantauan di tingkat lapangan masih banyak dilakukan melalui pengamatan langsung oleh petugas maupun petani, yang membutuhkan waktu, tenaga, dan biaya tidak sedikit terutama pada wilayah dengan cakupan lahan yang luas. Pendekatan ini cenderung bersifat reaktif karena tindakan pengendalian pada umumnya baru dapat dilakukan setelah gejala serangan teramati secara langsung, sehingga peningkatan serangan sulit diidentifikasi secara dini dan risiko meluasnya kerusakan tanaman menjadi lebih besar.
+
+Perkembangan teknologi informasi membuka peluang bagi pengembangan sistem prediksi yang lebih andal untuk mendukung pengendalian OPT. Salah satu pendekatan yang relevan adalah sistem \emph{forecasting} berbasis data historis yang mampu memproyeksikan kondisi serangan di masa mendatang, sehingga tindakan pencegahan dapat dilakukan secara lebih cepat dan tepat sasaran (Arimawarni dkk., 2023). Berbagai penelitian sebelumnya telah menerapkan metode \emph{machine learning} dan \emph{deep learning} pada sektor pertanian, seperti \emph{Random Forest}, XGBoost, RNN, dan LSTM, untuk melakukan prediksi produksi maupun sebaran hama tanaman (Negara dkk., 2022; Wulandari dkk., 2022; Yasin dkk., 2025). Penerapan berbagai metode tersebut menunjukkan bahwa pendekatan berbasis kecerdasan buatan memiliki potensi yang baik dalam mempelajari pola dan hubungan antar variabel pada data pertanian. Selain itu, hasil penelitian terdahulu juga menunjukkan bahwa metode \emph{machine learning} mampu menghasilkan tingkat akurasi prediksi yang baik pada berbagai permasalahan di bidang pertanian. Kemampuan tersebut menjadikan machine learning semakin banyak dimanfaatkan sebagai alat bantu dalam proses pengambilan keputusan berbasis data pada sektor pertanian modern.
+
+Salah satu algoritma machine learning yang banyak digunakan dalam bidang prediksi adalah \emph{Random Forest}. Algoritma ini menunjukkan performa yang baik pada data pertanian \emph{multivariat} dan menghasilkan tingkat akurasi yang tinggi dibandingkan beberapa metode lainnya, dengan nilai \emph{koefisien determinasi} (R²) yang dapat mencapai 0,997 pada prediksi produksi padi (Yasin dkk., 2025). Selain itu, \emph{Random Forest} mampu memodelkan hubungan antar variabel yang kompleks dan bersifat non-linear sehingga sesuai untuk permasalahan pertanian yang dipengaruhi oleh berbagai faktor lingkungan dan wilayah (De Fretes \& Mangaluk, 2025) .
+
+Meskipun penelitian mengenai prediksi di sektor pertanian telah banyak dilakukan, sebagian besar masih berfokus pada prediksi produksi pertanian secara umum atau skala wilayah yang luas, dan belum ada yang secara spesifik mengintegrasikan prediksi luas serangan OPT, penentuan status endemis berbasis indikator baku LPHP, dan visualisasi spasial berbasis GIS dalam satu sistem terpadu pada tingkat kecamatan. Pemanfaatan GIS memungkinkan hasil prediksi disajikan dalam bentuk peta persebaran serangan dan status endemis wilayah sehingga pihak terkait dapat mengidentifikasi wilayah berisiko tinggi dan menentukan prioritas pengendalian secara lebih efektif dan terarah.
+
+Penelitian ini dilaksanakan di Kabupaten Bondowoso dengan memanfaatkan data historis serangan OPT tanaman padi yang diperoleh dari Dinas Pertanian. Kabupaten Bondowoso dipilih sebagai lokus penelitian karena tercatat memiliki luas panen padi sebesar 56.112,32 hektar pada tahun 2025 (Badan Pusat Statistik Provinsi Jawa Timur, 2025), yang menunjukkan bahwa wilayah ini merupakan salah satu sentra produksi padi dengan aktivitas pertanian yang cukup luas di Provinsi Jawa Timur, sehingga pemantauan terhadap potensi serangan OPT perlu dilakukan secara berkelanjutan. Ketersediaan data historis pada tingkat kecamatan memungkinkan proses prediksi dan pemetaan wilayah terdampak dilakukan secara lebih detail dan sesuai kondisi lapangan.
+
+Berdasarkan latar belakang tersebut, penelitian ini mengembangkan sistem prediksi dan pemetaan luas serangan OPT serta pemetaan status endemis tanaman padi menggunakan metode \emph{Random Forest} yang terintegrasi dengan GIS pada tingkat kecamatan di Kabupaten Bondowoso, sebagai upaya mendukung pengendalian OPT yang lebih proaktif, tepat sasaran, dan berbasis data spasial.
+
+\subsection{Rumusan Masalah}\label{rumusan-masalah}
+
+Berdasarkan latar belakang tersebut, maka rumusan masalah dalam penelitian ini adalah:
+
+\paragraph{\texorpdfstring{Bagaimana membangun sistem prediksi luas serangan OPT padi berbasis \emph{Random Forest} dan GIS pada tingkat kecamatan di Kabupaten Bondowoso?}{Bagaimana membangun sistem prediksi luas serangan OPT padi berbasis Random Forest dan GIS pada tingkat kecamatan di Kabupaten Bondowoso?}}\label{bagaimana-membangun-sistem-prediksi-luas-serangan-opt-padi-berbasis-random-forest-dan-gis-pada-tingkat-kecamatan-di-kabupaten-bondowoso}
+
+\paragraph{Bagaimana menentukan status endemis wilayah berdasarkan data historis serangan OPT dan memetakannya menggunakan GIS?}\label{bagaimana-menentukan-status-endemis-wilayah-berdasarkan-data-historis-serangan-opt-dan-memetakannya-menggunakan-gis}
+
+\paragraph{\texorpdfstring{Bagaimana performa model \emph{Random Forest} dalam memprediksi luas serangan OPT, diukur menggunakan MAE, RMSE, dan R²?}{Bagaimana performa model Random Forest dalam memprediksi luas serangan OPT, diukur menggunakan MAE, RMSE, dan R²?}}\label{bagaimana-performa-model-random-forest-dalam-memprediksi-luas-serangan-opt-diukur-menggunakan-mae-rmse-dan-ruxb2}
+
+\subsection{Tujuan}\label{tujuan}
+
+Tujuan dari penelitian ini adalah:
+
+\paragraph{\texorpdfstring{Membangun sistem prediksi luas serangan OPT padi berbasis \emph{Random Forest} dan GIS pada tingkat kecamatan di Kabupaten Bondowoso.}{Membangun sistem prediksi luas serangan OPT padi berbasis Random Forest dan GIS pada tingkat kecamatan di Kabupaten Bondowoso.}}\label{membangun-sistem-prediksi-luas-serangan-opt-padi-berbasis-random-forest-dan-gis-pada-tingkat-kecamatan-di-kabupaten-bondowoso.}
+
+\paragraph{Menentukan status endemis wilayah berdasarkan data historis serangan OPT dan memetakannya menggunakan GIS.}\label{menentukan-status-endemis-wilayah-berdasarkan-data-historis-serangan-opt-dan-memetakannya-menggunakan-gis.}
+
+\paragraph{\texorpdfstring{Mengukur performa model \emph{Random Forest} dalam memprediksi luas serangan OPT menggunakan MAE, RMSE, dan R².}{Mengukur performa model Random Forest dalam memprediksi luas serangan OPT menggunakan MAE, RMSE, dan R².}}\label{mengukur-performa-model-random-forest-dalam-memprediksi-luas-serangan-opt-menggunakan-mae-rmse-dan-ruxb2.}
+
+\subsection{\texorpdfstring{Manfaat }{Manfaat }}\label{manfaat}
+
+Penelitian ini diharapkan dapat memberikan manfaat bagi berbagai pihak yang terlibat dalam pengelolaan dan pengendalian Organisme Pengganggu Tanaman (OPT) tanaman padi, antara lain:
+
+\paragraph{Bagi Dinas Pertanian Kabupaten Bondowoso, sistem ini dapat digunakan sebagai alat bantu dalam memprediksi luas serangan OPT dan memetakan wilayah kecamatan berdasarkan status endemis sehingga pengendalian OPT dapat dilakukan lebih cepat dan tepat sasaran.}\label{bagi-dinas-pertanian-kabupaten-bondowoso-sistem-ini-dapat-digunakan-sebagai-alat-bantu-dalam-memprediksi-luas-serangan-opt-dan-memetakan-wilayah-kecamatan-berdasarkan-status-endemis-sehingga-pengendalian-opt-dapat-dilakukan-lebih-cepat-dan-tepat-sasaran.}
+
+\paragraph{Bagi Petani, informasi prediksi serangan OPT yang dihasilkan sistem dapat digunakan sebagai acuan dalam melakukan tindakan pencegahan lebih awal sehingga risiko kerugian hasil panen dapat diminimalkan.}\label{bagi-petani-informasi-prediksi-serangan-opt-yang-dihasilkan-sistem-dapat-digunakan-sebagai-acuan-dalam-melakukan-tindakan-pencegahan-lebih-awal-sehingga-risiko-kerugian-hasil-panen-dapat-diminimalkan.}
+
+\paragraph{Bagi Peneliti, penelitian ini dapat dijadikan referensi dalam pengembangan sistem prediksi serangan OPT berbasis Random Forest dan GIS pada bidang pertanian.}\label{bagi-peneliti-penelitian-ini-dapat-dijadikan-referensi-dalam-pengembangan-sistem-prediksi-serangan-opt-berbasis-random-forest-dan-gis-pada-bidang-pertanian.}
+
+\subsection{Batasan Masalah}\label{batasan-masalah}
+
+Agar penelitian lebih terarah dan tidak melebar, maka batasan masalah dalam penelitian ini adalah sebagai berikut:
+
+\paragraph{Data yang digunakan adalah data historis serangan OPT tanaman padi Kabupaten Bondowoso.}\label{data-yang-digunakan-adalah-data-historis-serangan-opt-tanaman-padi-kabupaten-bondowoso.}
+
+\paragraph{Jenis OPT dibatasi pada Blas, HDB, Penggerek Batang Padi (PBP), Tungro, Tikus Sawah, dan WBC.}\label{jenis-opt-dibatasi-pada-blas-hdb-penggerek-batang-padi-pbp-tungro-tikus-sawah-dan-wbc.}
+
+\paragraph{\texorpdfstring{Penelitian berfokus pada prediksi luas serangan menggunakan \emph{Random Forest}, penentuan status endemis berbasis data historis, serta visualisasi GIS tingkat kecamatan.}{Penelitian berfokus pada prediksi luas serangan menggunakan Random Forest, penentuan status endemis berbasis data historis, serta visualisasi GIS tingkat kecamatan.}}\label{penelitian-berfokus-pada-prediksi-luas-serangan-menggunakan-random-forest-penentuan-status-endemis-berbasis-data-historis-serta-visualisasi-gis-tingkat-kecamatan.}
+
+\paragraph{\texorpdfstring{Hasil prediksi luas serangan diklasifikasikan menggunakan \emph{Equal Interval Classification} sebelum divisualisasikan dalam GIS. }{Hasil prediksi luas serangan diklasifikasikan menggunakan Equal Interval Classification sebelum divisualisasikan dalam GIS. }}\label{hasil-prediksi-luas-serangan-diklasifikasikan-menggunakan-equal-interval-classification-sebelum-divisualisasikan-dalam-gis.}
+
+\paragraph{\texorpdfstring{Tidak dilakukan analisis spasial lanjutan seperti interpolasi dan \emph{geostatistik}.}{Tidak dilakukan analisis spasial lanjutan seperti interpolasi dan geostatistik.}}\label{tidak-dilakukan-analisis-spasial-lanjutan-seperti-interpolasi-dan-geostatistik.}
+
+\section{\texorpdfstring{ TINJAUAN PUSTAKA}{ TINJAUAN PUSTAKA}}\label{tinjauan-pustaka}
+
+\subsection{Tanaman Padi}\label{tanaman-padi}
+
+Padi merupakan salah satu komoditas pangan utama di Indonesia karena menjadi sumber bahan pangan pokok berupa beras yang dikonsumsi oleh sebagian besar masyarakat. Selain berperan dalam ketahanan pangan nasional, sektor pertanian padi juga mendukung perekonomian masyarakat, terutama petani di wilayah pedesaan. Berdasarkan data Badan Pusat Statistik (BPS), produksi padi nasional pada tahun 2025 mencapai lebih dari 60.207.101 ton gabah kering giling (Badan Pusat Statistik, 2025).
+
+Produksi padi dipengaruhi oleh berbagai faktor, baik faktor lingkungan maupun faktor budidaya, seperti sistem irigasi, penggunaan benih, penggunaan pestisida, kondisi cuaca, serta serangan organisme pengganggu tanaman (OPT). Tanaman padi memiliki tingkat kerentanan yang cukup tinggi terhadap perubahan kondisi lingkungan, di mana faktor iklim seperti curah hujan, suhu udara, dan kelembapan dapat memengaruhi pertumbuhan tanaman sekaligus meningkatkan potensi penyebaran OPT (Hasjim dkk., 2025). Kondisi tersebut menyebabkan produktivitas padi pada setiap wilayah dapat berbeda-beda, sehingga diperlukan pengelolaan pertanian yang baik serta pemanfaatan teknologi untuk membantu menjaga stabilitas produksi dan ketahanan pangan nasional.
+
+\subsection{Organisme Pengganggu Tanaman (OPT)}\label{organisme-pengganggu-tanaman-opt}
+
+Organisme Pengganggu Tanaman (OPT) merupakan organisme yang menyebabkan gangguan pada tanaman budidaya sehingga menurunkan kuantitas dan kualitas hasil produksi. Secara umum, OPT dikelompokkan menjadi tiga kelompok utama, yaitu hama, penyakit tanaman, dan gulma. Hama merupakan organisme yang merusak bagian tanaman secara langsung, penyakit tanaman disebabkan oleh patogen seperti jamur, bakteri, dan virus, sedangkan gulma merupakan tumbuhan pengganggu yang bersaing dengan tanaman utama dalam memperoleh unsur hara, air, dan cahaya (Adisti \& Razak, 2024).
+
+Pada tanaman padi, serangan OPT menjadi salah satu faktor penghambat utama produktivitas karena dapat merusak tanaman pada berbagai fase pertumbuhan, mulai dari persemaian hingga panen, sehingga berdampak pada penurunan kuantitas maupun kualitas gabah yang dihasilkan (Salbaqish dkk., 2025). Intensitas serangannya dipengaruhi oleh berbagai faktor lingkungan seperti suhu, kelembapan, curah hujan, dan perubahan iklim yang mendukung perkembangan OPT di lapangan (Hasjim dkk., 2025). Dalam penelitian ini, OPT yang menjadi objek prediksi dan pemetaan dibatasi pada enam jenis utama yang paling sering menyebabkan penurunan produktivitas padi, yaitu Blas, Hawar Daun Bakteri (HDB), Penggerek Batang Padi (PBP), Tungro, Tikus Sawah, dan Wereng Batang Coklat (WBC), yang merupakan OPT prioritas dalam sistem peramalan tanaman pangan nasional (BBPOPT, 2025).
+
+\subsection{\texorpdfstring{Peramalan (\emph{Forecasting})}{Peramalan (Forecasting)}}\label{peramalan-forecasting}
+
+Peramalan (\emph{forecasting}) merupakan suatu proses untuk memperkirakan kondisi atau kejadian yang akan terjadi pada masa mendatang berdasarkan data historis, pola yang terbentuk, serta informasi yang relevan. Tujuan utama peramalan adalah menyediakan informasi yang dapat digunakan sebagai dasar dalam perencanaan dan pengambilan keputusan sehingga ketidakpastian di masa depan dapat diminimalkan. Secara umum, metode peramalan dapat dikelompokkan menjadi dua pendekatan, yaitu pendekatan kualitatif dan pendekatan kuantitatif. Pendekatan kualitatif didasarkan pada pengetahuan, pengalaman, serta penilaian para ahli, sedangkan pendekatan kuantitatif memanfaatkan data historis dan teknik statistik maupun \emph{machine learning} untuk menghasilkan prediksi. Peramalan banyak diterapkan pada berbagai bidang, seperti ekonomi, bisnis, pertanian, kesehatan, dan teknologi informasi, karena mampu membantu dalam memperkirakan tren, kebutuhan, maupun kondisi yang akan terjadi pada periode mendatang. Oleh karena itu, peramalan menjadi salah satu alat penting dalam mendukung penyusunan strategi, pengalokasian sumber daya, serta pengambilan keputusan yang lebih efektif dan efisien (Arimawarni dkk., 2023).
+
+\subsubsection{\texorpdfstring{\emph{Recursive forecasting}}{Recursive forecasting}}\label{recursive-forecasting}
+
+\emph{Recursive forecasting} merupakan salah satu strategi yang digunakan dalam prediksi multi-langkah (\emph{multi-step ahead forecasting}) pada model \emph{machine learning}. Strategi ini bekerja dengan menerapkan model one-step ahead secara berulang, di mana pada setiap langkah nilai hasil prediksi dari langkah sebelumnya digunakan sebagai input tambahan untuk memprediksi langkah berikutnya tanpa mengubah model yang telah dilatih (Tyralis \& Papacharalampous, 2017). Dengan cara ini, prediksi untuk beberapa periode ke depan dapat dihasilkan secara berurutan hanya menggunakan satu model tunggal, sehingga strategi ini lebih efisien secara komputasi dibandingkan strategi direct yang membutuhkan model terpisah untuk setiap \emph{horizon} prediksi.
+
+Dalam penerapannya menggunakan algoritma \emph{Random Forest, recursive forecasting} memanfaatkan variabel \emph{lag} yaitu nilai historis dari variabel target pada periode-periode sebelumnya sebagai prediktor model. Tyralis \& Papacharalampous (2017) membuktikan bahwa performa prediksi tertinggi \emph{Random Forest} diperoleh ketika menggunakan sejumlah kecil variabel \emph{lag} terbaru, karena penambahan jumlah variabel \emph{lag} secara langsung menyebabkan berkurangnya ukuran data latih sehingga informasi yang dapat dipelajari model dari data historis menjadi lebih terbatas. Oleh karena itu, penentuan jumlah variabel \emph{lag} yang optimal merupakan langkah penting dalam membangun model \emph{recursive forecasting} berbasis \emph{Random Forest} yang andal dan akurat.
+
+\subsection{\texorpdfstring{\emph{Random Forest}}{Random Forest}}\label{random-forest}
+
+\emph{Random Forest} merupakan algoritma \emph{machine learning} berbasis \emph{ensemble learning} yang bekerja dengan membangun sejumlah besar \emph{Decision Tree} secara bersamaan untuk menghasilkan prediksi yang lebih akurat dan stabil. \emph{Random forest} adalah kombinasi dari beberapa \emph{tree predictor}, di mana setiap pohon bergantung pada nilai vektor acak yang disampel secara independen dengan distribusi yang sama untuk seluruh pohon dalam \emph{forest} tersebut, dan \emph{generalization error} dari \emph{forest} akan konvergen seiring bertambahnya jumlah pohon yang dibentuk (Breiman, 2001).
+
+\emph{Decision Tree} merupakan komponen dasar pembentuk \emph{Random Forest} yang bekerja dengan membagi data secara rekursif berdasarkan atribut paling berpengaruh hingga membentuk struktur pohon yang terdiri atas \emph{root node} sebagai simpul awal, \emph{internal node} sebagai percabangan atribut, dan \emph{leaf node} sebagai hasil akhir prediksi. Meski demikian, penggunaan satu \emph{Decision Tree} tunggal cenderung tidak stabil dan rentan \emph{overfitting} karena perubahan kecil pada data pelatihan dapat menghasilkan struktur pohon yang sangat berbeda.
+
+\emph{Random Forest} mengatasi kelemahan tersebut melalui dua mekanisme utama yaitu \emph{bootstrap sampling} dan pemilihan atribut secara acak pada setiap percabangan. \emph{Bootstrap} \emph{sampling} mengambil sampel data secara acak dengan pengembalian dari dataset pelatihan untuk membentuk setiap pohon secara \emph{independen}, sehingga setiap pohon memiliki keragaman yang cukup untuk saling melengkapi dan model lebih kuat terhadap \emph{noise} dan \emph{outlier}, sebagaimana dijelaskan dalam konsep dasar \emph{Random Forest} (Breiman, 2001). Dalam penelitian ini, \emph{Random Forest} digunakan untuk tugas \emph{regresi} yaitu memprediksi nilai numerik berupa luas serangan OPT dalam satuan hektar, dan hasil prediksi akhir diperoleh dengan menghitung rata-rata dari seluruh pohon yang terbentuk (Manurung dkk., 2025).
+
+\emph{Random Forest} memiliki beberapa keunggulan yang menjadikannya pilihan tepat untuk penelitian ini, antara lain kemampuannya menangani data \emph{multivariat} dan hubungan \emph{non-linear} antar variabel, risiko \emph{overfitting} yang lebih rendah, serta kemampuannya menghasilkan akurasi tinggi pada data pertanian yang kompleks (Yasin dkk., 2025). Hal ini diperkuat oleh Manurung dkk. (2025) yang membuktikan bahwa \emph{Random Forest Regressor} menghasilkan nilai MSE sebesar 0,0004 dan R² sebesar 0,9918 dalam memprediksi produksi padi menggunakan 200 \emph{Decision Tree}, menunjukkan kemampuan \emph{Random Forest} memodelkan hubungan antar variabel pertanian dengan sangat baik.
+
+\subsection{Status Endemis Organisme Pengganggu Tanaman (OPT)}\label{status-endemis-organisme-pengganggu-tanaman-opt}
+
+Status endemis merupakan tingkat pengelompokan suatu wilayah berdasarkan frekuensi dan intensitas serangan Organisme Pengganggu Tanaman (OPT) dalam periode tertentu. Penentuan status endemis pada penelitian ini mengacu pada metode yang ditetapkan dalam Petunjuk Teknis Pelaksanaan Kegiatan Laboratorium Pengamatan Hama dan Penyakit (LPHP) yang diterbitkan oleh Direktorat Perlindungan Tanaman Pangan pada tahun 2017 dan digunakan sebagai standar operasional oleh petugas Pengamat Hama dan Penyakit (PHP) di lapangan (Direktorat Perlindungan Tanaman Pangan, 2017).
+
+Data dasar yang digunakan dalam penentuan status endemis adalah data historis serangan OPT yang terdiri atas dua variabel utama, yaitu Luas Terkena (T) dan Luas Puso (P) dalam satuan hektar. Luas Terkena (T) merupakan luas area tanaman padi yang mengalami serangan OPT, sedangkan Luas Puso (P) merupakan luas area tanaman padi yang mengalami gagal panen akibat serangan OPT.
+
+Karena pola tanam padi di Kabupaten Bondowoso umumnya terdiri atas dua musim tanam dalam satu tahun, yaitu Musim Hujan (MH) dan Musim Kemarau (MK), maka data serangan OPT dianalisis berdasarkan musim tanam menggunakan pendekatan analisis untuk tanaman musiman.
+
+Penentuan status endemis dilakukan menggunakan empat indikator utama, yaitu:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Rata-rata luas serangan terkena (T).
+\item
+  Rata-rata luas serangan puso (P).
+\item
+  Rasio puso (Rp).
+\item
+  Frekuensi serangan (F).
+\end{enumerate}
+
+Keempat indikator tersebut kemudian diklasifikasikan menggunakan metode klasifikasi kisaran sama (\emph{equal range}). Metode ini membagi rentang nilai indikator yang lebih besar dari nol menjadi tiga interval dengan panjang kelas yang sama sehingga menghasilkan kategori rendah, menengah, dan tinggi. Sementara itu, nilai indikator yang sama dengan nol diklasifikasikan sebagai kategori tidak ada serangan. Oleh karena itu, hasil klasifikasi terdiri atas empat kategori, yaitu tidak ada serangan, rendah, menengah, dan tinggi.
+
+Metode \emph{equal range} dipilih karena mampu memberikan interval klasifikasi yang seragam sehingga memudahkan interpretasi tingkat intensitas serangan antar wilayah serta sesuai dengan pendekatan klasifikasi yang digunakan dalam pedoman LPHP.
+
+\subsubsection{Rata-rata Luas Serangan Terkena (T)}\label{rata-rata-luas-serangan-terkena-t}
+
+Rata-rata luas serangan terkena pada masing-masing kecamatan dihitung menggunakan persamaan berikut:
+
+\(t_{j} = \ \frac{1}{m}\sum_{i = 1}^{m}T_{ij}\)..............................................
+
+2. 1
+
+Keterangan:
+
+tj = rata-rata luas serangan terkena pada kecamatan ke-j.
+
+m = jumlah musim tanam yang digunakan dalam analisis.
+
+Tij = luas serangan terkena pada kecamatan ke-j pada musim tanam ke-i.
+
+i = 1,2,3,...,m.
+
+j = 1,2,3,...,k.
+
+k = jumlah kecamatan yang dianalisis.
+
+Selang klasifikasi rata-rata luas serangan terkena ditentukan menggunakan metode \emph{equal range} dengan persamaan:
+
+\(S_{t}\  = \frac{1}{3}Maks(T)\) ...............................................
+
+2. 2
+
+Keterangan:
+
+St = interval kelas rata-rata luas serangan terkena.
+
+Maks(T) = nilai rata-rata luas serangan terkena tertinggi dari seluruh kecamatan yang dianalisis.
+
+Nilai 3 = jumlah kelas aktif, yaitu rendah, menengah, dan tinggi.
+
+Berdasarkan nilai interval tersebut, klasifikasi rata-rata luas serangan terkena dibagi menjadi empat kelas, yaitu tidak ada serangan, rendah, menengah, dan tinggi sebagaimana disajikan pada \hyperref[_Ref233900307]{Tabel 2. 1}.
+
+\protect\phantomsection\label{_Ref233900307}{}Tabel 2. 1 Klasifikasi Rata-rata Luas Serangan Terkena (Kt)
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1783}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3756}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4462}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Kelas Kt\textsubscript{j}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Kisaran Nilai t\textsubscript{j}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Kriteria
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & 0 & Tidak pernah mengalami serangan \\
+1 & 0 \textless{} t\textsubscript{j} ≤ St & Luas serangan rendah \\
+2 & St \textless{} t\textsubscript{j} ≤ 2St & Luas serangan menengah \\
+3 & 2St \textless{} t\textsubscript{j} ≤ 3St & Luas serangan tinggi \\
+\end{longtable}
+}
+
+\subsubsection{Rata-rata Luas Serangan Puso (P)}\label{rata-rata-luas-serangan-puso-p}
+
+Rata-rata luas serangan puso pada masing-masing kecamatan dihitung menggunakan persamaan berikut:
+
+\(p_{j} = \ \frac{1}{m}\sum_{i = 1}^{m}P_{ij}\) ..........................................
+
+2. 3
+
+Keterangan:
+
+p\textsubscript{j} = rata-rata luas serangan puso pada kecamatan ke-j.
+
+m = jumlah musim tanam yang digunakan dalam analisis.
+
+P\textsubscript{ij} = luas serangan puso pada kecamatan ke-j pada musim tanam ke-i.
+
+i = 1,2,3,...,m.
+
+j = 1,2,3,...,k.
+
+k = jumlah kecamatan yang dianalisis.
+
+Selang klasifikasi rata-rata luas serangan puso ditentukan menggunakan metode \emph{equal range} menggunakan persamaan:
+
+\(S_{p}\  = \frac{1}{3}Maks(P)\) ......................................................
+
+2. 4
+
+Keterangan:
+
+S\textsubscript{p} = interval kelas rata-rata luas serangan puso.
+
+Maks(P) = nilai rata-rata luas serangan puso tertinggi dari seluruh kecamatan yang dianalisis.
+
+Nilai 3 = jumlah kelas aktif, yaitu rendah, menengah, dan tinggi.
+
+Berdasarkan nilai interval tersebut, klasifikasi rata-rata luas puso dibagi menjadi empat kelas, yaitu tidak ada serangan, rendah, menengah, dan tinggi sebagaimana disajikan pada \hyperref[_Ref234003259]{Tabel 2. 2}.
+
+\protect\phantomsection\label{_Ref234003259}{}Tabel 2. 2 Klasifikasi Rata-rata Luas Serangan Puso (Kp)
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1783}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3756}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4462}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Kelas Kp\textsubscript{j}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Kisaran Nilai p\textsubscript{j}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Kriteria
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & 0 & Tidak pernah mengalami puso \\
+1 & 0 \textless{} p\textsubscript{j} ≤ Sp & Luas puso rendah \\
+2 & Sp \textless{} p\textsubscript{j} ≤ 2Sp & Luas puso menengah \\
+3 & 2Sp \textless{} p\textsubscript{j} ≤ 3Sp & Luas puso tinggi \\
+\end{longtable}
+}
+
+\subsubsection{Rasio Puso (Rp)}\label{rasio-puso-rp}
+
+Rasio puso menunjukkan proporsi luas puso terhadap luas serangan pada masing-masing kecamatan. Nilai rasio puso dihitung menggunakan persamaan berikut:
+
+\({Rp}_{j}\  = \frac{p_{j}}{t_{j}}\) ..................................................
+
+2. 5
+
+Keterangan:
+
+Rp\textsubscript{j} = rasio puso pada kecamatan ke-j.
+
+p\textsubscript{j} = rata-rata luas serangan puso pada kecamatan ke-j.
+
+t\textsubscript{j} = rata-rata luas serangan terkena pada kecamatan ke-j.
+
+Apabila nilai t\textsubscript{j} sama dengan 0, maka nilai Rp\textsubscript{j} ditetapkan sebesar 0 karena wilayah tersebut tidak mengalami serangan sehingga tidak terdapat proporsi luas puso terhadap luas serangan.
+
+Selang klasifikasi rasio puso ditentukan menggunakan metode \emph{equal range} dengan persamaan:
+
+\(SRp\  = \frac{1}{3}Maks(Rp)\) ..........................................
+
+2. 6
+
+Keterangan:
+
+SRp = interval kelas rasio puso.
+
+Maks(Rp) = nilai rasio puso tertinggi dari seluruh kecamatan yang dianalisis.
+
+Nilai 3 = jumlah kelas aktif, yaitu rendah, menengah, dan tinggi.
+
+Berdasarkan nilai interval tersebut, klasifikasi rasio puso dibagi menjadi empat kelas, yaitu tidak ada serangan, rendah, menengah, dan tinggi sebagaimana disajikan pada \hyperref[_Ref234003394]{Tabel 2. 3}.
+
+\protect\phantomsection\label{_Ref234003394}{}Tabel 2. 3 Klasifikasi Rasio Puso (KRp)
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2140}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3756}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4105}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Kelas KRp\textsubscript{j}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Kisaran Nilai Rp\textsubscript{j}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Kriteria
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & 0 & Tidak terdapat kejadian puso \\
+1 & 0 \textless{} Rp\textsubscript{j} ≤ SRp & Rasio puso rendah \\
+2 & SRp \textless{} Rp\textsubscript{j} ≤ 2SRp & Rasio puso menengah \\
+3 & 2SRp \textless{} Rp\textsubscript{j} ≤ 3SRp & Rasio puso tinggi \\
+\end{longtable}
+}
+
+\subsubsection{Frekuensi Serangan (F)}\label{frekuensi-serangan-f}
+
+Frekuensi serangan menunjukkan jumlah musim tanam yang mengalami serangan pada suatu kecamatan selama periode pengamatan. Frekuensi serangan dihitung berdasarkan jumlah musim tanam yang memiliki nilai luas serangan lebih besar dari nol. Persamaan frekuensi serangan dituliskan sebagai berikut:
+
+\(\ Fj\  = \ \sum_{i = 1}^{m}\ I(Tij\  > \ 0)\) .........................................
+
+2. 7
+
+Keterangan:
+
+F\textsubscript{j} = frekuensi serangan pada kecamatan ke-j.
+
+m = jumlah musim tanam yang dianalisis.
+
+T\textsubscript{ij} = luas terkena pada kecamatan ke-j pada musim tanam ke-i.
+
+I(T\textsubscript{ij} \textgreater{} 0)= fungsi indikator yang bernilai 1 apabila T\textsubscript{ij} \textgreater{} 0 dan bernilai 0 apabila T\textsubscript{ij} = 0.
+
+Selang klasifikasi frekuensi serangan ditentukan menggunakan metode \emph{equal range} dengan persamaan:
+
+\(SF\  = \frac{1}{3}Maks(F)\) .................................................
+
+2. 8
+
+Keterangan:
+
+SF = interval kelas frekuensi serangan.
+
+Maks(F) = nilai frekuensi serangan tertinggi dari seluruh kecamatan yang dianalisis.
+
+Nilai 3 = jumlah kelas aktif, yaitu rendah, menengah, dan tinggi.
+
+Berdasarkan nilai interval tersebut, klasifikasi frekuensi serangan dibagi menjadi empat kelas, yaitu tidak ada serangan, rendah, menengah, dan tinggi sebagaimana disajikan pada \hyperref[_Ref234003425]{Tabel 2. 4}.
+
+\protect\phantomsection\label{_Ref234003425}{}Tabel 2. 4 Klasifikasi Frekuensi Serangan (KF)
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1783}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3576}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4641}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Kelas KF\textsubscript{j}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Kisaran Nilai F\textsubscript{j}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Kriteria
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & 0 & Tidak pernah mengalami serangan \\
+1 & 0 \textless{} F\textsubscript{j} ≤ SF & Frekuensi serangan rendah \\
+2 & SF \textless{} F\textsubscript{j} ≤ 2SF & Frekuensi serangan menengah \\
+3 & 2SF \textless{} F\textsubscript{j} ≤ 3SF & Frekuensi serangan tinggi \\
+\end{longtable}
+}
+
+\subsubsection{Penentuan Kategori Daerah Serangan (Status Endemis)}\label{penentuan-kategori-daerah-serangan-status-endemis}
+
+Tahap akhir penentuan status endemis dilakukan dengan menggabungkan keempat kelas indikator, yaitu kelas rata-rata luas serangan terkena (Kt), kelas rata-rata luas serangan puso (Kp), kelas rasio puso (KRp), dan kelas frekuensi serangan (KF).
+
+Nilai gabungan dihitung menggunakan persamaan berikut:
+
+\({KtpRpF}_{j}\  = \ {Kt}_{j}\  + \ {Kp}_{j}\  + \ {KRp}_{j}\  + \ {KF}_{j}\) ...........................
+
+2. 9
+
+Keterangan:
+
+Kt\textsubscript{j} = kelas rata-rata luas serangan terkena pada kecamatan ke-j.
+
+Kp\textsubscript{j} = kelas rata-rata luas serangan puso pada kecamatan ke-j.
+
+KRp\textsubscript{j} = kelas rasio puso pada kecamatan ke-j.
+
+KF\textsubscript{j} = kelas frekuensi serangan pada kecamatan ke-j.
+
+j = 1,2,3,...,k.
+
+k = jumlah kecamatan yang dianalisis.
+
+Nilai KtpRpF\textsubscript{j} memiliki rentang antara 0 sampai dengan 12 karena masing-masing indikator memiliki nilai kelas maksimum sebesar 3.
+
+Selang klasifikasi kategori daerah serangan ditentukan menggunakan metode \emph{equal range} dengan persamaan berikut:
+
+\(SKtpRpF\  = \frac{1}{3}\ 12\) ...........................
+
+2. 10
+
+Keterangan:
+
+SKtpRpF = interval kelas kategori daerah serangan.
+
+Nilai 12 = nilai maksimal tertinggi dari seluruh kecamatan yang dianalisis.
+
+Nilai 3 = jumlah kategori daerah serangan, yaitu potensial, sporadis, dan endemis.
+
+Berdasarkan nilai interval tersebut, klasifikasi status endemis dibagi menjadi empat kelas, yaitu aman, potensial, sporadis, dan endemis sebagaimana disajikan pada \hyperref[_Ref234003512]{Tabel 2. 5}.
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2498}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3933}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3569}}@{}}
+\caption{\protect\phantomsection\label{_Ref234003512}{}Tabel 2. 5 Klasifikasi Kategori Daerah Serangan (Status Endemis)}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Kelas KKtpRpF\textsubscript{j}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Kisaran Nilai KtpRpF\textsubscript{j}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Kategori Daerah Serangan
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Kelas KKtpRpF\textsubscript{j}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Kisaran Nilai KtpRpF\textsubscript{j}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Kategori Daerah Serangan
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & 0 & Aman \\
+1 & 0 \textless{} KtpRpF\textsubscript{j} ≤ SKtpRpF & Potensial \\
+2 & SKtpRpF \textless{} KtpRpF\textsubscript{j} ≤ 2SKtpRpF & Sporadis \\
+3 & 2SKtpRpF \textless{} KtpRpF\textsubscript{j} ≤ 3SKtpRpF & Endemis \\
+\end{longtable}
+
+Kategori aman menunjukkan wilayah yang tidak memiliki riwayat serangan selama periode pengamatan. Kategori potensial menunjukkan wilayah yang memiliki tingkat serangan rendah sehingga memerlukan pemantauan secara berkala. Kategori sporadis menunjukkan wilayah yang mengalami serangan secara berulang dengan tingkat keparahan menengah. Sementara itu, kategori endemis menunjukkan wilayah yang mengalami serangan dengan frekuensi dan intensitas tinggi secara terus-menerus sehingga memerlukan prioritas pengendalian dan pengawasan yang lebih intensif.
+
+Hasil klasifikasi status endemis selanjutnya digunakan untuk menyusun peta sebaran daerah serangan OPT berbasis Sistem Informasi Geografis (SIG) pada tingkat kecamatan di Kabupaten Bondowoso. Setiap kategori wilayah, yaitu aman, potensial, sporadis, dan endemis, direpresentasikan menggunakan simbol warna yang berbeda sehingga memudahkan proses interpretasi dan pengambilan keputusan oleh pengguna maupun pemangku kepentingan terkait.
+
+\subsection{\texorpdfstring{\emph{Geographic Information System} (GIS)}{Geographic Information System (GIS)}}\label{geographic-information-system-gis}
+
+\emph{Geographic Information System} (GIS) atau Sistem Informasi Geografis merupakan suatu sistem yang dapat melakukan pengumpulan, penyimpanan, analisis, dan penyajian suatu objek dan fenomena di mana lokasi geografi merupakan karakteristik yang penting dalam melakukan analisis (Esri, 2024). Dalam bidang pertanian, GIS memungkinkan pemetaan dan pengelolaan sumber daya alam secara lebih efektif, di mana data geografis terkait lahan pertanian, distribusi sumber daya alam, serta potensi dan kendala yang dihadapi dapat dianalisis secara lebih akurat (Wahyuni, 2025). Pada penelitian ini, GIS digunakan untuk memvisualisasikan hasil prediksi luas serangan OPT dan status endemis pada tingkat kecamatan di Kabupaten Bondowoso dalam bentuk peta digital interaktif.
+
+\subsection{\texorpdfstring{\emph{Equal range Classification} (Kisaran Sama)}{Equal range Classification (Kisaran Sama)}}\label{equal-range-classification-kisaran-sama}
+
+\emph{Equal range} atau klasifikasi kisaran sama merupakan metode yang membagi rentang nilai ke dalam beberapa kelas dengan lebar interval yang sama. Panjang interval kelas dihitung berdasarkan nilai maksimum yang dimiliki oleh masing-masing indikator yang digunakan dalam proses klasifikasi. Metode ini umum diterapkan pada data yang memiliki batas nilai maksimum yang telah ditetapkan secara baku, sehingga pembagian kelas tidak dipengaruhi oleh distribusi data aktual di lapangan, melainkan mengikuti skala konseptual yang berlaku. Dalam penelitian ini, metode \emph{equal range} digunakan untuk menentukan status endemis OPT dengan mengacu pada Petunjuk Teknis LPHP (Direktorat Perlindungan Tanaman Pangan, 2017). Perhitungan panjang interval kelas dilakukan berdasarkan nilai maksimum teoritis dari setiap indikator, yaitu T, P, Rp, dan F, sebagaimana ditunjukkan pada Persamaan 2.5, bukan berdasarkan nilai maksimum aktual yang diperoleh dari data historis serangan OPT.
+
+\subsection{Equal Interval Classification}\label{equal-interval-classification}
+
+\emph{Equal Interval Classification} merupakan metode klasifikasi data spasial yang membagi rentang nilai atribut ke dalam beberapa kelompok atau interval kelas untuk memperoleh rentang nilai yang sama besar, serta menekankan besaran nilai suatu atribut relatif terhadap nilai lainnya (Esri, 2024).
+
+Lebar \emph{interval} pada metode ini dihitung dengan mengambil nilai maksimum dari kumpulan data, mengurangkannya dengan nilai minimum, kemudian membaginya dengan jumlah kelas yang ditentukan (Schlosser, 2024). Persamaan \emph{Equal Interval Classification} ditunjukkan pada persamaan \hyperref[_Ref233497887]{2. 11}.
+
+\(Interval\  = \ \frac{(max\  - \ min)}{n}\ \)\ldots\ldots\ldots\ldots\ldots\ldots\ldots\ldots....
+
+\protect\phantomsection\label{_Ref233497887}{}2. 11
+
+Keterangan:\\
+Interval = lebar/rentang tiap kelas\\
+max = nilai tertinggi dalam data\\
+min= nilai terendah dalam data\\
+n = banyaknya kategori/kelas yang ditentukan
+
+Metode ini banyak digunakan dalam pemetaan tematik karena sederhana, mudah dipahami, dan menghasilkan legenda peta yang informatif bagi pengguna \emph{non-teknis}. Pada penelitian ini, \emph{Equal Interval Classification} digunakan untuk mengklasifikasikan hasil prediksi luas serangan OPT ke dalam beberapa kategori tingkat keparahan sebelum divisualisasikan dalam bentuk peta GIS.
+
+\subsection{\texorpdfstring{\emph{Mean Absolute Error} (MAE)}{Mean Absolute Error (MAE)}}\label{mean-absolute-error-mae}
+
+MAE bekerja dengan mengukur besar rata-rata error dan nilai aktual tanpa pertimbangan mengenai arahnya (Prihandoko dkk., 2024). MAE sangat tepat untuk diterapkan pada aplikasi yang bertujuan untuk meminimalkan rata-rata error dan tidak terlalu sensitif terhadap outlier dibanding metrik lain. MAE diterapkan dengan memberikan kumpulan data (n), dimana y\textsubscript{i} merupakan nilai sebenarnya dan ŷ\textsubscript{i} adalah nilai prediksi data ke-I pada dataset. MAE dapat dihitung menggunakan persamaan \hyperref[_Ref233497791]{2. 12}:
+
+\begin{quote}
+\(MAE\  = \ \frac{\sum_{i = 1}^{n}{\ |y_{i} - \ ŷ_{i}|\ \ }}{n}\)\ldots\ldots\ldots\ldots\ldots\ldots\ldots\ldots\ldots\ldots{}
+
+\protect\phantomsection\label{_Ref233497791}{}2. 12
+\end{quote}
+
+Keterangan:
+
+n = jumlah data
+
+\emph{y}\textsubscript{i} = nilai sebenarnya
+
+ŷ\textsubscript{𝑖} = hasil peramalan
+
+\subsection{\texorpdfstring{\emph{Root Mean Squared Error} (RMSE)}{Root Mean Squared Error (RMSE)}}\label{root-mean-squared-error-rmse}
+
+RMSE bekerja dengan mengukur akar kuadrat rata-rata prediksi dan nilai aktual. Metrik ini kerap digunakan dalam mengukur selisih antara nilai dari data sebenarnya dan nilai hasil dari prediksi model (Prihandoko dkk., 2024). Memiliki satuan yang sama dengan variabel target memudahkan metrik ini dalam menginterpretasikan dan menghubungkan dengan konteks masalah. RMSE dapat dihitung menggunakan persamaan \hyperref[_Ref233497733]{2. 13}:
+
+\begin{quote}
+\(RMSE\  = \ \sqrt{\frac{\sum_{i = 1}^{n}\ (y_{i} - ŷ_{i}\ )^{2}}{n}}\) \ldots\ldots\ldots\ldots\ldots\ldots..\ldots..
+
+\protect\phantomsection\label{_Ref233497733}{}2. 13
+\end{quote}
+
+Keterangan persamaan RMSE:
+
+n = jumlah data
+
+y = nilai aktual pada observasi ke-i
+
+ŷ\textsubscript{𝑖} = nilai yang di prediksi pada observasi ke-i
+
+\subsection{\texorpdfstring{Koefisien determinasi R\textsuperscript{2}}{Koefisien determinasi R2}}\label{koefisien-determinasi-r2}
+
+Koefisien determinasi atau \emph{R-Squared} (R²) merupakan metrik evaluasi yang digunakan untuk mengukur kemampuan model regresi dalam menjelaskan variasi nilai target berdasarkan variabel-variabel prediktor yang digunakan. Nilai R² menunjukkan proporsi variasi data aktual yang dapat dijelaskan oleh model. Semakin tinggi nilai R², maka semakin besar kemampuan model dalam mempelajari hubungan antara variabel input dan variabel target sehingga hasil prediksi yang dihasilkan semakin baik (Manurung dkk., 2025).
+
+Nilai R² berada pada rentang 0 hingga 1. Nilai yang mendekati 1 menunjukkan bahwa model mampu menjelaskan sebagian besar variasi data aktual, sedangkan nilai yang mendekati 0 menunjukkan bahwa kemampuan model dalam menjelaskan variasi data masih rendah. Oleh karena itu, R² sering digunakan sebagai indikator untuk menilai kualitas model regresi dalam melakukan prediksi.
+
+Persamaan koefisien determinasi ditunjukkan pada Persamaan \hyperref[_Ref233497641]{2. 14}.
+
+\begin{quote}
+\(R^{2} = \ 1\  - \ \frac{\sum_{i = 1}^{n}\ (yi - ŷi)^{2}}{\sum_{i = 1}^{n}\ (yi - ȳ)²}\)\ldots\ldots\ldots\ldots\ldots\ldots\ldots\ldots\ldots\ldots{}
+
+\protect\phantomsection\label{_Ref233497641}{}2. 14
+\end{quote}
+
+Keterangan:
+
+R\textsuperscript{2} = koefisien determinasi
+
+\emph{y\textsubscript{i}}\textsubscript{\hspace{0pt}} = nilai aktual
+
+\hspace{0pt}\(\hat{y}\) = nilai prediksi
+
+\(\overline{y}\) = rata-rata nilai aktual
+
+\emph{n} = jumlah data pengamatan
+
+Dalam penelitian ini, nilai R² digunakan untuk mengetahui kemampuan model \emph{Random Forest} dalam menjelaskan hubungan antara variabel-variabel yang digunakan terhadap luas serangan Organisme Pengganggu Tanaman (OPT). Nilai R² yang tinggi menunjukkan bahwa model mampu mempelajari pola data historis dengan baik sehingga hasil prediksi yang dihasilkan lebih representatif terhadap kondisi sebenarnya.
+
+\subsection{Flowchart}\label{flowchart}
+
+Flowchart atau bagan alir merupakan diagram yang digunakan untuk menggambarkan alur proses secara sistematis menggunakan simbol-simbol tertentu. Flowchart digunakan untuk menjelaskan urutan kegiatan, hubungan antarproses, serta arah aliran proses dalam suatu sistem.
+
+\begin{figure}
+\centering
+\includegraphics[width=3.74074in,height=3.84207in]{d:/Skripsi/media/image3.png}
+\caption{\protect\phantomsection\label{_Toc235806542}{}Gambar 2. 1 Simbol Flowchart}
+\end{figure}
+
+\subsection{\texorpdfstring{\emph{State of the Art}}{State of the Art}}\label{state-of-the-art}
+
+\emph{State of the art} berasal dari penelitian-penelitian terdahulu yang menjadi bahan panduan bagi peneliti dalam melakukan analisis pada penelitian yang akan dilakukan. \hyperref[_Ref233500430]{Tabel 2.6} memuat daftar \emph{state of the art} dengan beberapa persamaan yang menjadi landasan pada proses penelitian ini.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0660}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1710}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1841}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1487}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1826}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2475}}@{}}
+\caption{\protect\phantomsection\label{_Ref233500430}{}Tabel 2.6 State of the Art}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\textbf{No.}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Penulis}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Judul / Tahun}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Metode}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Hasil}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Pembeda}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\textbf{No.}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Penulis}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Judul / Tahun}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Metode}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Hasil}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Pembeda}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & Anugraha, Yoga Safitra
+
+Yenni, Helda
+
+Agustin, Wirta
+
+Asnal, Hadi (2026) & Model Prediksi Produktivitas Padi Menggunakan XGBoost dan \emph{Random Forest} & XGBoost dan \emph{Random Forest} & Metode ensemble menunjukkan performa terbaik pada data pertanian yang kompleks dan non-linear. & Belum mengintegrasikan hasil prediksi dengan GIS dan tidak melakukan klasifikasi status endemis.. \\
+2 & Yasin, Feri
+
+Firmansyah, Muhammad Raafi\textquotesingle u
+
+Aldo, Dasril
+
+Amrustian, Muhammad Afrizal (2025) & Multivariate \emph{Forecasting} of Paddy Production: A Comparative Study of \emph{Machine learning} Models & \emph{Random Forest}, XGBoost, SVR, Linear Regression & Random Forest dan XGBoost unggul dibanding SVR dan Linear Regression pada data multivariat. & Menggunakan data produksi agregat, belum mempertimbangkan karakteristik spasial per kecamatan. \\
+3 & Manurung, Dionikxon
+
+Zealtiel, Billiam
+
+Lubis, Andre Hasudungan (2025) & Prediksi Produksi Tanaman Padi di Indonesia dengan Menggunakan Algoritma \emph{Random Forest} Regressor & \emph{Random Forest} Regressor & Menghasilkan MSE 0,0004 dan R² 0,9918, akurasi sangat tinggi pada data pertanian. & Berfokus pada produksi padi, belum ada identifikasi status endemis atau pemetaan wilayah. \\
+4 & Wulandari, Selvi;
+
+Sugiartawan, Putu;
+
+Setiawan, I Made Dedy (2022) & Prediksi Luas Sebaran Hama Wereng dengan RNN \emph{Time series} & RNN & Memprediksi sebaran hama wereng dengan RMSE 10,05 dan MAPE 16,64\%. & Hanya satu jenis OPT (wereng), belum ada klasifikasi status endemis atau visualisasi GIS. \\
+5 & Negara, I Gede Sunia
+
+Sugiartawan, Putu
+
+Murpratiwi, Santi Ika (2022) & Prediksi Sebaran Hama Padi Dengan Metode LSTM Pada Pertanian Padi Di Buleleng & LSTM & Menghasilkan error rendah karena efektif menangkap pola temporal. & Terbatas pada analisis temporal, belum mengintegrasikan analisis spasial dan multi-OPT. \\
+\end{longtable}
+
+Berdasarkan hasil analisis \emph{state of the art}, penelitian terdahulu menunjukkan bahwa metode ensemble seperti \emph{Random Forest} dan XGBoost memiliki kemampuan yang baik dalam menangani data pertanian yang bersifat kompleks, multivariat, dan non-linear (Anugraha dkk., 2026; Manurung dkk., 2025; Yasin dkk., 2025). Di sisi lain, metode berbasis \emph{deep learning} seperti RNN dan LSTM juga telah digunakan untuk memprediksi sebaran hama tanaman dan terbukti mampu menangkap pola temporal pada data \emph{time series} dengan baik (Negara dkk., 2022; Wulandari dkk., 2022).
+
+Namun demikian, sebagian besar penelitian sebelumnya masih berfokus pada prediksi produksi padi secara umum atau prediksi sebaran satu jenis hama tertentu secara terpisah. Penelitian terdahulu juga umumnya hanya menghasilkan model prediksi tanpa mengintegrasikan informasi tingkat kerawanan wilayah maupun visualisasi spasial sebagai pendukung pengambilan keputusan.
+
+Berdasarkan hasil penelusuran literatur yang dilakukan penulis, penelitian yang mengintegrasikan prediksi luas serangan OPT multi-jenis, penentuan status endemis berdasarkan pedoman LPHP, serta visualisasi berbasis Geographic Information System (GIS) pada tingkat kecamatan dalam satu sistem terpadu masih sangat terbatas.
+
+Berdasarkan kesenjangan tersebut, penelitian ini menawarkan kontribusi berupa pengembangan sistem yang mampu melakukan prediksi luas serangan enam jenis OPT menggunakan Random Forest, menentukan status endemis wilayah berdasarkan metode LPHP, serta memvisualisasikan hasil analisis dalam bentuk peta GIS interaktif pada tingkat kecamatan di Kabupaten Bondowoso. Dengan demikian, novelty penelitian ini terletak pada integrasi prediksi luas serangan OPT multi-jenis, analisis status endemis berbasis LPHP, dan visualisasi GIS dalam satu sistem pendukung pengambilan keputusan pengendalian OPT berbasis wilayah.
+
+\section{\texorpdfstring{ METODE PENELITIAN}{ METODE PENELITIAN}}\label{metode-penelitian}
+
+\subsection{Waktu dan Tempat Pelaksanaan}\label{waktu-dan-tempat-pelaksanaan}
+
+Penelitian dengan judul \textbf{"Prediksi dan Pemetaan Luas Serangan Serta Status Endemis Organisme Pengganggu Tanaman Padi Menggunakan \emph{Random Forest} Berbasis GIS "} dilaksanakan selama 10 bulan pada Program Studi Teknik Informatika, Jurusan Teknologi Informasi, Politeknik Negeri Jember.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.2319}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0795}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0754}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0754}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0800}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0767}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0723}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0756}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0788}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0767}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0777}}@{}}
+\caption{\protect\phantomsection\label{_Toc235806559}{}Tabel 3.1 Jadwal Kegiatan Penelitian}\tabularnewline
+\toprule\noalign{}
+\multirow{2}{=}{\begin{minipage}[b]{\linewidth}\centering
+Jadwal Kegiatan
+\end{minipage}} & \multicolumn{10}{>{\centering\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.7681} + 18\tabcolsep}@{}}{%
+\begin{minipage}[b]{\linewidth}\centering
+Bulan
+\end{minipage}} \\
+& \begin{minipage}[b]{\linewidth}\centering
+Agu
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Sep
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Okt
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Nov
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Des
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Jan
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Feb
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Mar
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Apr
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Mei
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\multirow{2}{=}{\begin{minipage}[b]{\linewidth}\centering
+Jadwal Kegiatan
+\end{minipage}} & \multicolumn{10}{>{\centering\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.7681} + 18\tabcolsep}@{}}{%
+\begin{minipage}[b]{\linewidth}\centering
+Bulan
+\end{minipage}} \\
+& \begin{minipage}[b]{\linewidth}\centering
+Agu
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Sep
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Okt
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Nov
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Des
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Jan
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Feb
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Mar
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Apr
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Mei
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Studi Literatur dan Identifikasi Masalah & & & & & & & & & & \\
+Pengumpulan dan Pengolahan Data & & & & & & & & & & \\
+Pengembangan Model Random Forest & & & & & & & & & & \\
+Penentuan Status Endemis dan Analisis Hasil & & & & & & & & & & \\
+Pengembangan Sistem GIS & & & & & & & & & & \\
+Pengujian dan Evaluasi Sistem & & & & & & & & & & \\
+\end{longtable}
+
+\subsection{Alat dan Bahan}\label{alat-dan-bahan}
+
+\subsubsection{Alat}\label{alat}
+
+\paragraph{Perangkat Keras}\label{perangkat-keras}
+
+Penelitian ini menggunakan perangkat keras berupa laptop atau komputer yang digunakan dalam proses pengolahan data, pelatihan model \emph{machine learning,} perhitungan status endemis, serta pengembangan sistem GIS. Adapun spesifikasi minimal perangkat keras yang digunakan adalah sebagai berikut:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Processor Intel Core i5 atau setara.
+\item
+  RAM minimal 8 GB.
+\item
+  Media penyimpanan SSD/HDD minimal 256 GB.
+\item
+  Koneksi internet.
+\end{enumerate}
+
+\paragraph{Perangkat Lunak}\label{perangkat-lunak}
+
+Perangkat lunak yang digunakan dalam penelitian ini meliputi:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Python.
+\item
+  Google Colaboratory atau Jupyter Notebook.
+\item
+  Visual Studio Code.
+\item
+  Laravel.
+\item
+  MySQL.
+\item
+  Leaflet.js.
+\item
+  Google Chrome.
+\item
+  Git.
+\item
+  Flask.
+\end{enumerate}
+
+\subsubsection{Bahan}\label{bahan}
+
+Bahan yang digunakan dalam penelitian ini berupa data historis serangan Organisme Pengganggu Tanaman (OPT) pada tanaman padi yang diperoleh dari Dinas Pertanian Kabupaten Bondowoso. Dataset yang digunakan berjumlah sekitar 20.125 record dan terdiri atas data bulan, tahun, kecamatan ,kecamatan, jenis OPT, luas serangan, luas penanganan, dan luas puso. Selain itu, penelitian ini juga menggunakan data spasial berupa batas administrasi kecamatan Kabupaten Bondowoso yang diperoleh dari portal geospasial Kabupaten Bondowoso dalam format data spasial yang dapat diolah menggunakan perangkat lunak GIS. Data tersebut digunakan untuk memvisualisasikan hasil prediksi luas serangan dan status endemis wilayah dalam bentuk peta berbasis \emph{Geographic Information System} (GIS).
+
+\subsection{Tahapan Penelitian}\label{tahapan-penelitian}
+
+Tahapan penelitian disusun dan dilaksanakan secara sistematis mulai dari identifikasi masalah hingga pengujian sistem. Setiap tahapan dirancang untuk saling mendukung sehingga menghasilkan sistem yang mampu memprediksi luas serangan OPT, menentukan status endemis wilayah, serta menyajikan hasil analisis dalam bentuk visualisasi berbasis GIS. Alur tahapan penelitian secara keseluruhan ditunjukkan pada \hyperref[_Ref233457174]{Gambar 3. 1}.
+
+\begin{figure}
+\centering
+\includegraphics[width=5.5in,height=1.82708in,alt={D:\textbackslash Skripsi\textbackslash asset\textbackslash Tahapan Penelitian 2.png}]{d:/Skripsi/media/image4.png}
+\caption{\protect\phantomsection\label{_Ref233457174}{}Gambar 3. 1 Tahapan Penelitian}
+\end{figure}
+
+\subsubsection{Identifikasi Masalah}\label{identifikasi-masalah}
+
+Tahap identifikasi masalah dilakukan untuk memahami kondisi dan permasalahan yang terjadi terkait serangan Organisme Pengganggu Tanaman (OPT) padi di Kabupaten Bondowoso. Berdasarkan data historis yang diperoleh dari Dinas Pertanian Kabupaten Bondowoso, serangan OPT menunjukkan pola yang berfluktuasi pada setiap wilayah dan periode tertentu. Kondisi tersebut menyebabkan sulitnya memperkirakan peningkatan serangan OPT secara dini sehingga dapat memengaruhi efektivitas kegiatan pengendalian yang dilakukan.
+
+Selain itu, informasi mengenai tingkat kerawanan wilayah berdasarkan status endemis masih belum tersedia dalam bentuk sistem yang terintegrasi dan mudah dipahami. Oleh karena itu, diperlukan suatu sistem yang mampu memprediksi luas serangan OPT serta menyajikan informasi status endemis wilayah sebagai dasar pengambilan keputusan dalam kegiatan monitoring dan pengendalian OPT tanaman padi.
+
+\subsubsection{Studi Literatur}\label{studi-literatur}
+
+Studi literatur dilakukan untuk memperoleh landasan teori dan referensi ilmiah yang mendukung penelitian. Literatur diperoleh dari jurnal nasional maupun internasional, buku, prosiding, dan sumber ilmiah lainnya yang berkaitan dengan Organisme Pengganggu Tanaman (OPT), metode \emph{Random Forest, Geographic Information System} (GIS), \emph{machine learning}, status endemis OPT, dan metrik evaluasi model prediksi. Hasil studi literatur digunakan sebagai dasar dalam penyusunan metodologi penelitian, pemilihan metode yang digunakan, serta pengembangan sistem secara keseluruhan.
+
+\subsubsection{Pengumpulan Data}\label{pengumpulan-data}
+
+Tahap pengumpulan data dilakukan untuk memperoleh data yang digunakan dalam proses analisis dan pembangunan model prediksi. Data yang digunakan dalam penelitian ini terdiri atas dua sumber, yaitu data historis serangan OPT dan data cuaca.
+
+\paragraph{Data Historis Serangan OPT}\label{data-historis-serangan-opt}
+
+Data historis serangan OPT tanaman padi merupakan data sekunder yang diperoleh dari Dinas Pertanian Kabupaten Bondowoso, mencakup periode tahun 2016 hingga 2025 pada tingkat kecamatan. Variabel yang digunakan meliputi bulan, tahun, musim tanam, kecamatan, jenis OPT, luas serangan, dan luas puso. Jenis OPT yang digunakan terdiri atas Blas, Hawar Daun Bakteri (HDB), Penggerek Batang Padi (PBP), Tungro, Tikus Sawah, dan Wereng Batang Coklat (WBC).Contoh struktur data historis serangan OPT ditunjukkan pada \hyperref[_Ref235626997]{Tabel 3. 3}.
+
+\paragraph{Data Cuaca}\label{data-cuaca}
+
+Data cuaca berupa curah hujan dan frekuensi hujan bulanan diperoleh dari alat pengamatan cuaca di tingkat kecamatan, sehingga data tersebut dapat langsung digunakan sesuai dengan satuan wilayah analisis dalam penelitian ini tanpa memerlukan proses pemetaan wilayah tambahan. Contoh struktur data cuaca ditunjukkan pada \hyperref[_Ref235627012]{Tabel 3. 4}.
+
+Kedua sumber data tersebut selanjutnya digabungkan berdasarkan kesesuaian tahun, bulan, dan kecamatan untuk membentuk dataset akhir yang digunakan dalam penelitian. Detail dataset yang digunakan ditunjukkan pada Tabel 3.2.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1999}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1998}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1998}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1998}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2006}}@{}}
+\caption{\protect\phantomsection\label{_Ref233507753}{}Tabel 3.2 Detail Dataset Serangan OPT}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Jumlah Record}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Jumlah Kecamatan}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Jumlah Jenis OPT}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Jumlah Variabel}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Jumlah Record}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Jumlah Kecamatan}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Jumlah Jenis OPT}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Jumlah Variabel}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Data Raw & 24.682 & 22 & 38 & 18 \\
+Data Digunakan & 20.125 & 22 & 6 & 7 \\
+\end{longtable}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1298}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1272}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.2093}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1217}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1403}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1288}}@{}}
+\caption{\protect\phantomsection\label{_Ref235626997}{}Tabel 3. 3 Contoh Dataset Serangan OPT}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Tahun}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Bulan}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Kecamatan}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Jenis OPT}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{luas puso}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{luas serangan}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{musim tanam}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Tahun}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Bulan}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Kecamatan}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Jenis OPT}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{luas puso}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{luas serangan}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{musim tanam}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2016 & 1 & BINAKAL & BLAS & 0 & 0 & 15/16 \\
+2016 & 1 & BINAKAL & TUNGRO & 0 & 0.2 & 15/16 \\
+2016 & 1 & BONDOWOSO & BLAS & 0 & 0.2 & 15/16 \\
+2016 & 1 & BONDOWOSO & PBP & 0 & 0 & 15/16 \\
+2016 & 1 & BONDOWOSO & TUNGRO & 0 & 0.3 & 15/16 \\
+2016 & 1 & BOTOLINGGO & PBP & 0 & 1.6 & 15/16 \\
+2016 & 1 & CERMEE & PBP & 0 & 0 & 15/16 \\
+2016 & 1 & CERMEE & TUNGRO & 0 & 4.3 & 15/16 \\
+2016 & 1 & CURAHDAMI & BLAS & 0 & 29.5 & 15/16 \\
+\end{longtable}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0709}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3756}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3035}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\caption{\protect\phantomsection\label{_Ref235627012}{}Tabel 3. 4 Contoh Dataset Curah Hujan}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{No}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Stasiun/Wilayah Pengamatan}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Curah Hujan (CH) (mm)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Hari Hujan (HH) (hari)}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{No}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Stasiun/Wilayah Pengamatan}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Curah Hujan (CH) (mm)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Hari Hujan (HH) (hari)}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & Curahdami & 194 & 14 \\
+2 & Pakem & 142 & 13 \\
+3 & Binakal & 113 & 9 \\
+4 & Tenggarang & 482 & 27 \\
+5 & Grujugan & 80 & 6 \\
+6 & Maesan & 214 & 19 \\
+7 & Jambesari Darus Sholah & 119 & 9 \\
+8 & Pujer & 93 & 19 \\
+\end{longtable}
+
+\subsubsection{\texorpdfstring{ Pengolahan Data}{ Pengolahan Data}}\label{pengolahan-data}
+
+Data yang diperoleh dari Dinas Pertanian Kabupaten Bondowoso terlebih dahulu melalui tahapan \emph{preprocessing} sebelum digunakan dalam proses pembentukan model \emph{Random Forest}. Tahapan ini bertujuan untuk meningkatkan kualitas data sehingga model mampu mempelajari pola serangan Organisme Pengganggu Tanaman (OPT) secara lebih optimal.
+
+\paragraph{\texorpdfstring{Data \emph{Cleaning}}{Data Cleaning}}\label{data-cleaning}
+
+Tahap data \emph{cleaning} dilakukan untuk mengidentifikasi dan menghapus data yang memiliki nilai kosong (\emph{missing value}), data duplikat, maupun data yang tidak sesuai. Selain itu, dilakukan penyaringan data sehingga hanya enam jenis OPT yang digunakan dalam penelitian, yaitu BLAS, HDB, PBP, TIKUS, TUNGRO, dan WBC. Keenam jenis OPT tersebut dipilih karena termasuk dalam jenis OPT prioritas yang direkomendasikan untuk dilakukan peramalan berdasarkan Buku Prakiraan OPT Pangan Musim Tanam 2025--2026 yang diterbitkan oleh Balai Besar Peramalan Organisme Pengganggu Tumbuhan (BBPOPT) pada tahun 2025 (BBPOPT, 2025).
+
+\paragraph{Agregasi Data}\label{agregasi-data}
+
+Dataset historis menunjukkan bahwa pada beberapa kondisi terdapat lebih dari satu pencatatan untuk kombinasi tahun, bulan, kecamatan, dan jenis OPT yang sama. Agar setiap periode hanya memiliki satu data pengamatan, dilakukan proses agregasi menggunakan operasi SUM terhadap variabel numerik seperti luas serangan, dan luas puso, karena ketiganya melekat pada kombinasi kecamatan, bulan, dan jenis OPT yang sama sehingga perlu dijumlahkan agar tidak terjadi kehilangan informasi.
+
+Hasil proses agregasi menghasilkan satu record untuk setiap kombinasi tahun, bulan, kecamatan, dan jenis OPT, sehingga data lebih konsisten dan sesuai untuk proses pembentukan model prediksi. Selanjutnya, data curah hujan dan frekuensi hujan bulanan per kecamatan yang diperoleh dari BMKG digabungkan ke dalam dataset berdasarkan kesesuaian tahun, bulan, dan kecamatan.
+
+\paragraph{Feature Selection}\label{feature-selection}
+
+Setelah proses pembersihan data selesai, dilak ukan pemilihan variabel yang digunakan dalam penelitian. Pemilihan variabel bertujuan menghilangkan atribut yang tidak memberikan kontribusi terhadap proses prediksi sehingga model menjadi lebih sederhana dan memiliki kemampuan generalisasi yang lebih baik
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2348}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.7652}}@{}}
+\caption{\protect\phantomsection\label{_Toc235806563}{}Tabel 3. 5 Variabel dataset yang digunakan}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Variabel}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Fungsi}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Variabel}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Fungsi}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Tahun & Merepresentasikan perubahan pola serangan antar tahun \\
+Bulan & Menggambarkan pola musiman serangan \\
+Kecamatan & Representasi lokasi administratif \\
+Jenis OPT & Membedakan karakteristik masing-masing OPT \\
+Luas puso & Menggambarkan tingkat kerusakan akibat puso \\
+Luas serangan & Target prediksi sekaligus pembentuk fitur lag \\
+Musim tanam & Digunakan pada proses penentuan status endemis \\
+Curah hujan & Menggambarkan kondisi cuaca yang mendukung perkembangan OPT \\
+Frekuensi hujan & Menggambarkan jumlah hari hujan dalam 1 bulan \\
+& \\
+\end{longtable}
+
+Sementara itu, beberapa variabel tidak digunakan dalam penelitian ini beserta alasannya, sebagaimana disajikan pada \hyperref[_Ref234782219]{Gambar 3. 2}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2855}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.7145}}@{}}
+\caption{\protect\phantomsection\label{_Ref234782219}{}Gambar 3. 2 Variabel yang Tidak Digunakan}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Variabel}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Alasan Tidak Digunakan}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Variabel}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Alasan Tidak Digunakan}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Periode laporan & Hanya merupakan informasi pelaporan petugas lapangan dan tidak berpengaruh terhadap pola serangan \\
+Komoditas & Seluruh data yang dianalisis merupakan komoditas padi sehingga tidak memberikan variasi informasi \\
+ltsR, ltsS, ltsB & Merupakan rincian tingkat keparahan serangan yang telah direpresentasikan oleh variabel luas serangan \\
+Luas penanganan & Tindakan penanganan dilakukan setelah serangan terjadi, sehingga secara logika merupakan akibat, bukan penyebab, dari serangan periode berikutnya \\
+lpKim, lpAH, lpEra, lpCL & Merupakan rincian metode penanganan yang tidak digunakan karena variabel induknya (luas penanganan) juga tidak digunakan \\
+Desa & Skala yang digunakan dalam penelitian adalah tingkat kecamatan \\
+\end{longtable}
+
+\paragraph{Transformasi Data}\label{transformasi-data}
+
+Tahap transformasi data dilakukan untuk menyesuaikan format dan tipe data agar dapat diproses oleh algoritma \emph{Random Forest}. Variabel numerik dikonversi ke dalam tipe data numerik, sedangkan variabel kategorikal seperti Kecamatan,, Jenis OPT, dan Musim Tanam diubah menjadi bentuk numerik menggunakan teknik encoding.
+
+\paragraph{\texorpdfstring{\emph{Feature Engineering}}{Feature Engineering}}\label{feature-engineering}
+
+Tahap feature engineering dilakukan untuk membentuk fitur historis yang mampu meningkatkan kemampuan model dalam mempelajari pola serangan OPT. Fitur yang dibentuk meliputi lag luas serangan (ltsJ(t−1)), lag curah hujan (chJ(t−1)), dan lag frekuensi hujan (fhJ(t−1)), yaitu nilai pada periode sebelumnya. Penggunaan fitur lag bertujuan agar model memanfaatkan informasi historis yang telah tersedia sebelum periode prediksi sehingga lebih sesuai dengan kondisi nyata dan menghindari terjadinya data leakage.
+
+Pada proses prediksi luas serangan, model Random Forest menggunakan delapan variabel, yaitu Tahun, Bulan, Kecamatan, Jenis OPT, lag ltsJ, lag chJ, dan lag fhJ. Adapun variabel Musim Tanam digunakan pada tahap penentuan status endemis setelah hasil prediksi luas serangan diperoleh, sehingga tidak dilibatkan dalam proses pembentukan model prediksi.
+
+Setelah seluruh proses preprocessing selesai dilakukan, dataset dibagi menjadi data latih dan data uji menggunakan metode Time Series Split dengan proporsi 80:20 berdasarkan urutan waktu. Sebanyak 80\% data historis digunakan sebagai data pelatihan untuk membangun model Random Forest, sedangkan 20\% data terbaru digunakan sebagai data pengujian untuk mengevaluasi kemampuan model dalam memprediksi luas serangan OPT pada periode berikutnya.
+
+\subsubsection{Perancangan Sistem}\label{perancangan-sistem}
+
+Tahap perancangan sistem dilakukan untuk menyusun rancangan aplikasi yang akan dikembangkan sebelum proses implementasi. Perancangan sistem bertujuan sebagai acuan dalam membangun aplikasi sehingga seluruh kebutuhan pengguna dapat diakomodasi dengan baik. Pada tahap ini dilakukan penyusunan kebutuhan sistem, perancangan alur sistem, serta perancangan antarmuka pengguna (mockup).
+
+\paragraph{Kebutuhan Sistem}\label{kebutuhan-sistem}
+
+Tahap ini dilakukan untuk mengidentifikasi kebutuhan sistem berdasarkan proses bisnis yang akan diterapkan pada aplikasi. Kebutuhan sistem terdiri atas kebutuhan fungsional yang menggambarkan fitur-fitur yang harus tersedia agar sistem dapat menjalankan seluruh proses penelitian.
+
+Halaman-halaman utama dalam sistem beserta fungsinya disajikan pada \hyperref[_Ref233404529]{Tabel 3.6}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0643}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1884}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2030}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.5444}}@{}}
+\caption{\protect\phantomsection\label{_Ref233404529}{}Tabel 3.6 Kebutuhan Fungsional Sistem}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+No
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Nama Halaman
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Jenis Pengguna
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fungsi
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+No
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Nama Halaman
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Jenis Pengguna
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fungsi
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & \emph{Landing page} & Umum & Menampilkan peta prediksi luas serangan OPT, dan peta status endemis. \\
+2 & \emph{Dashboard} & Administrator & Menampilkan ringkasan statistik dan rekapitulasi sistem secara keseluruhan \\
+3 & Data OPT & Administrator & Mengelola data historis serangan OPT \\
+4 & Prediksi & Administrator & Menjalankan proses prediksi luas serangan menggunakan model Random Forest melalui layanan API Flask dan menampilkan hasilnya. \\
+5 & Status Endemis & Administrator & Menampilkan klasifikasi status endemis tiap kecamatan berdasarkan hasil perhitungan metode LPHP terhadap data historis OPT. \\
+\end{longtable}
+
+\paragraph{}\label{section-2}
+
+\paragraph{Rancangan Alur Sistem}\label{rancangan-alur-sistem}
+
+Rancangan alur sistem menggambarkan proses kerja aplikasi secara keseluruhan mulai dari pengelolaan data historis Organisme Pengganggu Tanaman (OPT), proses prediksi luas serangan menggunakan model Random Forest melalui layanan Flask API, penentuan status endemis berdasarkan metode LPHP, hingga penyajian hasil dalam bentuk tabel, grafik, dan peta Geographic Information System (GIS). Rancangan ini menjadi acuan dalam proses implementasi aplikasi. Rancangan alur sistem yang digunakan dalam penelitian ini ditunjukkan pada \hyperref[_Ref233404500]{Gambar 3. 3}.
+
+\begin{figure}
+\centering
+\includegraphics[width=5.51181in,height=3.13333in]{d:/Skripsi/media/image5.png}
+\caption{\protect\phantomsection\label{_Ref233404500}{}Gambar 3. 3 Rancangan Alur Sistem}
+\end{figure}
+
+\paragraph{Rancangan Antarmuka Sistem}\label{rancangan-antarmuka-sistem}
+
+Rancangan antarmuka bertujuan memberikan gambaran tampilan aplikasi sebelum proses implementasi. Antarmuka dirancang agar memudahkan pengguna dalam mengakses seluruh fitur sistem. Rancangan halaman meliputi landing page, dashboard administrator, halaman data historis OPT, halaman prediksi, dan halaman status endemis. Seluruh rancangan \emph{mockup} tersebut ditampilkan pada \hyperref[_Ref233404567]{Gambar 3. 4} hingga \hyperref[_Toc235806550]{Gambar 3. 8}.
+
+\begin{figure}
+\centering
+\includegraphics[width=4.33333in,height=3.83333in,alt={Landing - Luas Serangan}]{d:/Skripsi/media/image6.png}
+\caption{\protect\phantomsection\label{_Ref233404567}{}Gambar 3. 4 Desain Landing}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=3.5in,height=3.69052in,alt={D:\textbackslash Skripsi\textbackslash asset\textbackslash Dashboard.png}]{d:/Skripsi/media/image7.png}
+\caption{\protect\phantomsection\label{_Toc232433050}{}Gambar 3. 5 Desain \emph{Dashboard}}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=4.28954in,height=3.43056in,alt={D:\textbackslash Skripsi\textbackslash asset\textbackslash History Serangan OPT.png}]{d:/Skripsi/media/image8.png}
+\caption{\protect\phantomsection\label{_Toc232433051}{}Gambar 3. 6 Desain Data OPT}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=4.41667in,height=3.5in,alt={Prediksi}]{d:/Skripsi/media/image9.png}
+\caption{\protect\phantomsection\label{_Toc235806549}{}Gambar 3. 7 Desain Prediksi}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=4.71851in,height=3.77564in,alt={D:\textbackslash Skripsi\textbackslash asset\textbackslash Status Endemis.png}]{d:/Skripsi/media/image10.png}
+\caption{\protect\phantomsection\label{_Toc235806550}{}Gambar 3. 8 Desain Status Endemis}
+\end{figure}
+
+\subsubsection{\texorpdfstring{Implementasi Model \emph{Random Forest}}{Implementasi Model Random Forest}}\label{implementasi-model-random-forest}
+
+Tahap ini dilakukan untuk membangun model prediksi luas serangan OPT menggunakan algoritma Random Forest. Model dibangun menggunakan data hasil preprocessing dengan variabel input berupa bulan, tahun, kecamatan, jenis OPT, luas serangan periode sebelumnya, curah hujan periode sebelumnya, dan frekuensi hujan periode sebelumnya. Untuk memperoleh konfigurasi model terbaik, dilakukan optimasi parameter menggunakan metode grid search pada parameter utama seperti n\_estimators, max\_depth, dan min\_samples\_split sehingga model yang dihasilkan memiliki performa yang optimal.
+
+Model yang dihasilkan bersifat \emph{one-step-ahead}, yaitu hanya mampu memprediksi luas serangan OPT untuk satu periode ke depan. Mengingat kebutuhan sistem adalah menghasilkan prediksi untuk satu musim tanam penuh (enam bulan), maka digunakan pendekatan \emph{recursive forecasting}. Pada pendekatan ini, hasil prediksi bulan sebelumnya digunakan sebagai input untuk memprediksi bulan berikutnya secara berurutan. Tahapan recursive forecasting yang dilakukan adalah sebagai berikut:
+
+\paragraph{Model memprediksi luas serangan OPT pada bulan ke-1 menggunakan data aktual bulan sebelumnya.}\label{model-memprediksi-luas-serangan-opt-pada-bulan-ke-1-menggunakan-data-aktual-bulan-sebelumnya.}
+
+\paragraph{Hasil prediksi bulan ke-1 digunakan sebagai input untuk memprediksi bulan ke-2.}\label{hasil-prediksi-bulan-ke-1-digunakan-sebagai-input-untuk-memprediksi-bulan-ke-2.}
+
+\paragraph{Proses diulang secara berurutan hingga diperoleh prediksi bulan ke-3 sampai bulan ke-6, sehingga menghasilkan rangkaian prediksi luas serangan OPT untuk satu musim tanam penuh pada setiap kecamatan dan setiap jenis OPT.}\label{proses-diulang-secara-berurutan-hingga-diperoleh-prediksi-bulan-ke-3-sampai-bulan-ke-6-sehingga-menghasilkan-rangkaian-prediksi-luas-serangan-opt-untuk-satu-musim-tanam-penuh-pada-setiap-kecamatan-dan-setiap-jenis-opt.}
+
+Pendekatan ini dipilih karena memungkinkan model \emph{Random Forest} yang dirancang untuk prediksi satu langkah tetap dapat digunakan untuk prediksi multi-langkah tanpa perlu membangun model terpisah untuk setiap bulan.
+
+\begin{figure}
+\centering
+\includegraphics[width=4.11458in,height=5.19494in]{d:/Skripsi/media/image11.png}
+\caption{\protect\phantomsection\label{_Toc235806551}{}Gambar 3. 9 Implementasi Random Forest}
+\end{figure}
+
+\subsubsection{Analisis Hasil Prediksi}\label{analisis-hasil-prediksi}
+
+Tahap analisis hasil prediksi dilakukan untuk mengevaluasi performa model \emph{Random Forest} dalam memprediksi luas serangan OPT. Hasil prediksi pada data uji dibandingkan dengan nilai aktual menggunakan tiga metrik evaluasi \emph{regresi}, yaitu:
+
+\paragraph{\texorpdfstring{\emph{Mean Absolute Error} (MAE): mengukur rata-rata selisih absolut antara nilai aktual dan nilai prediksi tanpa mempertimbangkan arah \emph{error}, sehingga tepat digunakan untuk menilai akurasi prediksi secara keseluruhan.}{Mean Absolute Error (MAE): mengukur rata-rata selisih absolut antara nilai aktual dan nilai prediksi tanpa mempertimbangkan arah error, sehingga tepat digunakan untuk menilai akurasi prediksi secara keseluruhan.}}\label{mean-absolute-error-mae-mengukur-rata-rata-selisih-absolut-antara-nilai-aktual-dan-nilai-prediksi-tanpa-mempertimbangkan-arah-error-sehingga-tepat-digunakan-untuk-menilai-akurasi-prediksi-secara-keseluruhan.}
+
+\paragraph{\texorpdfstring{\emph{Root Mean Squared Error} (RMSE): mengukur besarnya kesalahan prediksi dengan memberikan penalti lebih besar terhadap \emph{error} yang tinggi, sehingga sensitif terhadap prediksi yang menyimpang jauh dari nilai aktual.}{Root Mean Squared Error (RMSE): mengukur besarnya kesalahan prediksi dengan memberikan penalti lebih besar terhadap error yang tinggi, sehingga sensitif terhadap prediksi yang menyimpang jauh dari nilai aktual.}}\label{root-mean-squared-error-rmse-mengukur-besarnya-kesalahan-prediksi-dengan-memberikan-penalti-lebih-besar-terhadap-error-yang-tinggi-sehingga-sensitif-terhadap-prediksi-yang-menyimpang-jauh-dari-nilai-aktual.}
+
+\paragraph{\texorpdfstring{\emph{Koefisien Determinasi} (R²): mengukur proporsi variasi data aktual yang dapat dijelaskan oleh model. Nilai R² yang mendekati 1 menunjukkan model mampu mempelajari pola data dengan baik.}{Koefisien Determinasi (R²): mengukur proporsi variasi data aktual yang dapat dijelaskan oleh model. Nilai R² yang mendekati 1 menunjukkan model mampu mempelajari pola data dengan baik.}}\label{koefisien-determinasi-ruxb2-mengukur-proporsi-variasi-data-aktual-yang-dapat-dijelaskan-oleh-model.-nilai-ruxb2-yang-mendekati-1-menunjukkan-model-mampu-mempelajari-pola-data-dengan-baik.}
+
+Nilai MAE dan RMSE yang semakin kecil serta nilai R² yang semakin mendekati 1 menunjukkan bahwa model memiliki performa yang semakin baik. Setelah evaluasi selesai, hasil prediksi luas serangan diklasifikasikan menggunakan metode \emph{Equal Interval Classification} untuk menghasilkan kategori tingkat keparahan serangan sebelum divisualisasikan dalam GIS.
+
+\subsubsection{Penentuan Status Endemis}\label{penentuan-status-endemis}
+
+Penentuan status endemis dilakukan berdasarkan data historis aktual, bukan dari hasil prediksi model. Perhitungan mengacu pada metode yang ditetapkan dalam Petunjuk Teknis Pelaksanaan Kegiatan Laboratorium Pengamatan Hama dan Penyakit (LPHP) (Direktorat Perlindungan Tanaman Pangan, 2017). Data yang digunakan berupa Luas Terkena (T) dan Luas Puso (P) yang direkapitulasi secara kumulatif per musim tanam untuk setiap kecamatan dan setiap jenis OPT..
+
+Perhitungan status endemis dilakukan melalui tahapan berikut untuk setiap kecamatan dan setiap jenis OPT:
+
+\paragraph{\texorpdfstring{Menghitung rata-rata luas terkena (tⱼ) dan mengklasifikasikannya menjadi kelas Kt menggunakan metode \emph{equal range}.}{Menghitung rata-rata luas terkena (tⱼ) dan mengklasifikasikannya menjadi kelas Kt menggunakan metode equal range.}}\label{menghitung-rata-rata-luas-terkena-tux2c7c-dan-mengklasifikasikannya-menjadi-kelas-kt-menggunakan-metode-equal-range.}
+
+\paragraph{\texorpdfstring{Menghitung rata-rata luas puso (pⱼ) dan mengklasifikasikannya menjadi kelas Kp menggunakan metode \emph{equal range}.}{Menghitung rata-rata luas puso (pⱼ) dan mengklasifikasikannya menjadi kelas Kp menggunakan metode equal range.}}\label{menghitung-rata-rata-luas-puso-pux2c7c-dan-mengklasifikasikannya-menjadi-kelas-kp-menggunakan-metode-equal-range.}
+
+\paragraph{\texorpdfstring{Menghitung rasio puso (Rpⱼ = pⱼ/tⱼ) dan mengklasifikasikannya menjadi kelas KRp menggunakan metode \emph{equal range}.}{Menghitung rasio puso (Rpⱼ = pⱼ/tⱼ) dan mengklasifikasikannya menjadi kelas KRp menggunakan metode equal range.}}\label{menghitung-rasio-puso-rpux2c7c-pux2c7ctux2c7c-dan-mengklasifikasikannya-menjadi-kelas-krp-menggunakan-metode-equal-range.}
+
+\paragraph{\texorpdfstring{Menghitung frekuensi serangan (Fⱼ) dan mengklasifikasikannya menjadi kelas KF menggunakan metode \emph{equal range}.}{Menghitung frekuensi serangan (Fⱼ) dan mengklasifikasikannya menjadi kelas KF menggunakan metode equal range.}}\label{menghitung-frekuensi-serangan-fux2c7c-dan-mengklasifikasikannya-menjadi-kelas-kf-menggunakan-metode-equal-range.}
+
+\paragraph{Menjumlahkan keempat kelas tersebut menjadi nilai KtpRpFⱼ dengan rentang 0 hingga 12.}\label{menjumlahkan-keempat-kelas-tersebut-menjadi-nilai-ktprpfux2c7c-dengan-rentang-0-hingga-12.}
+
+\paragraph{Mengklasifikasikan nilai KtpRpFⱼ menjadi kategori akhir daerah serangan yaitu Aman (0), Potensial (1--4), Sporadis (5--8), atau Endemis (9--12).}\label{mengklasifikasikan-nilai-ktprpfux2c7c-menjadi-kategori-akhir-daerah-serangan-yaitu-aman-0-potensial-14-sporadis-58-atau-endemis-912.}
+
+Setiap kecamatan memiliki status endemis yang berbeda untuk masing-masing jenis OPT sesuai dengan kondisi historis serangan pada wilayah tersebut. Hasil klasifikasi status endemis selanjutnya digunakan sebagai dasar visualisasi peta berbasis GIS agar informasi wilayah berisiko dapat diidentifikasi dengan mudah oleh pengguna.
+
+\begin{figure}
+\centering
+\includegraphics[width=4.08071in,height=3.71429in]{d:/Skripsi/media/image12.png}
+\caption{\protect\phantomsection\label{_Toc235806552}{}Gambar 3. 10 Alur Status Endemis}
+\end{figure}
+
+\subsubsection{Implementasi Sistem}\label{implementasi-sistem}
+
+Tahap implementasi sistem dilakukan berdasarkan hasil perancangan yang telah disusun sebelumnya. Sistem dikembangkan menggunakan framework Laravel sebagai aplikasi berbasis web dengan MySQL sebagai basis data. Model Random Forest dibangun menggunakan Python dan diimplementasikan melalui framework Flask sebagai layanan Application Programming Interface (API).
+
+Pada tahap ini diimplementasikan seluruh fitur sesuai dengan hasil perancangan, meliputi pengelolaan data historis OPT, proses prediksi luas serangan menggunakan model Random Forest, perhitungan status endemis menggunakan metode LPHP,dan visualisasi Geographic Information System (GIS). Laravel berkomunikasi dengan Flask melalui API untuk memperoleh hasil prediksi, kemudian hasil tersebut ditampilkan pada aplikasi web.
+
+\subsubsection{Pengujian Sistem}\label{pengujian-sistem}
+
+Tahap pengujian sistem dilakukan untuk memastikan seluruh fitur sistem berjalan sesuai rancangan sekaligus mengetahui tingkat penerimaan pengguna terhadap sistem yang dikembangkan. Pengujian dilakukan melalui dua tahap sebagai berikut:
+
+\paragraph{\texorpdfstring{\emph{Black Box Testing}: pengujian fungsionalitas sistem yang mencakup proses input data, prediksi luas serangan OPT, penentuan status endemis, dan tampilan visualisasi GIS. Pengujian dilakukan tanpa memeriksa struktur kode program dan berfokus pada kesesuaian output yang dihasilkan terhadap input yang diberikan.}{Black Box Testing: pengujian fungsionalitas sistem yang mencakup proses input data, prediksi luas serangan OPT, penentuan status endemis, dan tampilan visualisasi GIS. Pengujian dilakukan tanpa memeriksa struktur kode program dan berfokus pada kesesuaian output yang dihasilkan terhadap input yang diberikan.}}\label{black-box-testing-pengujian-fungsionalitas-sistem-yang-mencakup-proses-input-data-prediksi-luas-serangan-opt-penentuan-status-endemis-dan-tampilan-visualisasi-gis.-pengujian-dilakukan-tanpa-memeriksa-struktur-kode-program-dan-berfokus-pada-kesesuaian-output-yang-dihasilkan-terhadap-input-yang-diberikan.}
+
+\paragraph{\texorpdfstring{\emph{User Acceptance Testing} (UAT): pengujian yang melibatkan pengguna terkait, yaitu petugas Dinas Pertanian Kabupaten Bondowoso, untuk menilai kesesuaian sistem dengan kebutuhan pengguna di lapangan. Pengujian dilakukan dengan meminta pengguna mencoba langsung fitur-fitur sistem, kemudian memberikan penilaian melalui kuesioner terkait kemudahan penggunaan, kesesuaian fitur, dan manfaat sistem dalam mendukung kegiatan monitoring dan pengendalian OPT.}{User Acceptance Testing (UAT): pengujian yang melibatkan pengguna terkait, yaitu petugas Dinas Pertanian Kabupaten Bondowoso, untuk menilai kesesuaian sistem dengan kebutuhan pengguna di lapangan. Pengujian dilakukan dengan meminta pengguna mencoba langsung fitur-fitur sistem, kemudian memberikan penilaian melalui kuesioner terkait kemudahan penggunaan, kesesuaian fitur, dan manfaat sistem dalam mendukung kegiatan monitoring dan pengendalian OPT.}}\label{user-acceptance-testing-uat-pengujian-yang-melibatkan-pengguna-terkait-yaitu-petugas-dinas-pertanian-kabupaten-bondowoso-untuk-menilai-kesesuaian-sistem-dengan-kebutuhan-pengguna-di-lapangan.-pengujian-dilakukan-dengan-meminta-pengguna-mencoba-langsung-fitur-fitur-sistem-kemudian-memberikan-penilaian-melalui-kuesioner-terkait-kemudahan-penggunaan-kesesuaian-fitur-dan-manfaat-sistem-dalam-mendukung-kegiatan-monitoring-dan-pengendalian-opt.}
+
+Hasil dari kedua pengujian tersebut digunakan sebagai dasar evaluasi keberhasilan sistem, baik dari sisi fungsional maupun tingkat penerimaan pengguna, serta sebagai bahan pertimbangan perbaikan sistem apabila ditemukan kekurangan selama proses pengujian berlangsung.
+
+\section{DAFTAR PUSTAKA}\label{daftar-pustaka}
+
+Adisti, H. Y., \& Razak, A. (2024). Jenis Organisme Pengganggu Tanaman (OPT) Hasil Intersepsi Tahun 2021-2023 yang ditemukan pada Komoditi Ekspor di Laboratorium Karantina Tumbuhan, Balai Karantina Hewan, Ikan dan Tumbuhan Sumatera Barat. \emph{Prosiding SEMNASBIO 8 2024 Universitas Negeri Padang}, 426--437. https://semnas.biologi.fmipa.unp.ac.id/index.php/prosiding/article/view/1017
+
+Anugraha, Y. S., Yenni, H., Agustin, W., \& Asnal, H. (2026). \emph{MODEL PREDIKSI PRODUKTIVITAS PADI MENGGUNAKAN XGBOOST DAN RANDOM FOREST}. \emph{9}(1), 67--78. https://ejournal.lppm-unbaja.ac.id/index.php/jsii/article/view/4169
+
+Arimawarni, R., Sugiartawan, P., \& Murpratiwi, S. I. (2023). Prediksi Sebaran Hama Tikus Pada Tanaman Padi Menggunakan Metode Backpropagation Neural Network. \emph{Jurnal Sistem Informasi dan Komputer Terapan Indonesia (JSIKTI)}, \emph{5}(1), 33--42. https://infoteks.org/journals/index.php/jsikti/article/view/175
+
+Badan Pusat Statistik. (2025). \emph{Produksi Tanaman Pangan Nasional (Ton)}. Badan Pusat Statistik. https://www.bps.go.id/id/statistics-table/2/MjM0NSMy/produksi-tanaman-
+
+Badan Pusat Statistik Provinsi Jawa Timur. (2025). \emph{Luas Panen Padi Menurut Kabupaten/Kota (Hektar), 2025}. https://jatim.bps.go.id/id/statistics-table/2/NTc4IzI=/luas-panen-padi-jawa-timur-\/-2025.html
+
+BBPOPT. (2025). \emph{PRAKIRAAN SERANGAN OPT UTAMA PADI, JAGUNG, KEDELAI, DAN AKABI DI INDONESIA MT. 2025/2026}. \emph{2}, 306--312. https://siperditan.pertanian.go.id/rekomenpdf/opttp/BUKU PRAKIRAAN OPT PANGAN MT 2025-2026.pdf
+
+Breiman, L. (2001). Random Forests. \emph{Machine Learning}, \emph{45}(1), 5--32. https://doi.org/10.1023/A:1010933404324
+
+De Fretes, P. A., \& Mangaluk, S. R. (2025). Prediksi Produktivitas Padi Menggunakan Algoritma Random Forest di Provinsi Sumatera Tahun 1993--2020. \emph{ALGORITHM: Journal of Computer Science and Computational Intelligence}, \emph{1}(1), 9--20. https://ojs3.unpatti.ac.id/index.php/algorithm/article/view/21018
+
+Direktorat Perlindungan Tanaman Pangan. (2017). \emph{Petunjuk teknis pelaksanaan kegiatan laboratorium pengamatan hama dan penyakit (lphp)}. https://repository.pertanian.go.id/items/59084efc-8ccd-4569-8335-c1abd5f641c9
+
+Esri. (2024). \emph{Equal-Interval Classification}. https://doc.arcgis.com/en/teams/latest/workflows/classification-methods.htm
+
+Hasjim, S., Nurlaelita, K., Arubi, D., Dewi, R. R., \& Karima, N. L. (2025). Sosialisasi Pengendalian OPT untuk Penguatan Kapasitas Petani dalam Mengelola Hama dan Penyakit Padi. \emph{Jurnal Pengabdian Magister Pendidikan IPA}, \emph{2}(4). https://jppipa.unram.ac.id/index.php/jpmpi/article/view/13696
+
+Manurung, D., Zealtiel, B., \& Lubis, A. H. (2025). Prediksi Produksi Tanaman Padi di Indonesia dengan Menggunakan Algoritma Random Forest Regressor. \emph{Journal of Computing and Informatics Research}, \emph{4}(3), 345--345. https://doi.org/10.47065/comforch.v4i3.2125
+
+Negara, I. G. S., Sugiartawan, P., \& Murpratiwi, S. I. (2022). Prediksi Sebaran Hama Padi Dengan Metode LSTM Pada Pertanian Padi Di Buleleng. \emph{Jurnal Sistem Informasi dan Komputer Terapan Indonesia (JSIKTI)}, \emph{5}(1), 43--52. https://infoteks.org/journals/index.php/jsikti/article/view/176
+
+Pricillia, T., \& Zulfachmi. (2021). \emph{Survey Paper: Perbandingan Metode Pengembangan Perangkat Lunak}. \emph{X}(01), 6--12. https://scispace.com/pdf/perbandingan-metode-pengembangan-perangkat-lunak-waterfall-21sszf998k.pdf
+
+Prihandoko, P., Alam, R. G., Gunawan, G., \& Abdullah, D. (2024). \emph{Memahami Konsep dan Implementasi Machine Learning}. https://www.google.co.id/books/edition/Memahami\_Konsep\_dan\_Implem entasi\_Machine/\_831EAAAQBAJ?hl=id\&gbpv=0\&kptab=overview
+
+Salbaqish, A. S., Fadjar, F. N., Akbar, R., Firmansyah, R. C., Firmansyah, M. I. D., \& Budiawati, Y. (2025). \emph{INTERNET OF THINGS (IOT) DALAM MONITORING DINI SERANGAN OPT: "STUDI META-SINTESIS TERHADAP INOVASI SENSOR DAN JARINGAN NIRKABEL''}. \emph{4}(1). https://cibangsa.com/index.php/hybridajournal/article/view/1779
+
+Schlosser, S. (2024). \emph{Data Classification}. https://colorado.pressbooks.pub/makingmaps/chapter/chapter-10-data-classification/
+
+Tyralis, H., \& Papacharalampous, G. (2017). Variable selection in time series forecasting using random forests. \emph{Algorithms}, \emph{10}(4). https://doi.org/10.3390/a10040114
+
+Wahyuni, R. (2025). Implementasi Sistem Informasi Geografis (SIG) untuk Pemetaan dan Pengelolaan Sumber Daya Alam di Kawasan Pertanian. \emph{Journal Of Human And Education (JAHE)}, \emph{5}(1), 545--550. https://doi.org/10.31004/jh.v5i1.2227
+
+Wulandari, S., Sugiartawan, P., \& Setiawan, I. M. D. (2022). Prediksi Luas Sebaran Hama Wareng pada Tanaman Padi dengan RNN Time Series. \emph{Jurnal Sistem Informasi dan Komputer Terapan Indonesia (JSIKTI)}, \emph{5}(1), 21--32. https://infoteks.org/journals/index.php/jsikti/article/view/174
+
+Yasin, F., Firmansyah, M. R., Aldo, D., \& Amrustian, M. A. (2025). Multivariate Forecasting of Paddy Production: A Comparative Study of Machine Learning Models. \emph{Jurnal Teknik Informatika (Jutif)}, \emph{6}(3), 1431--1442. https://jutif.if.unsoed.ac.id/index.php/jurnal/article/view/4681
+
+\section{LAMPIRAN}\label{lampiran}
+
+\begin{figure}
+\centering
+\includegraphics[width=5.50903in,height=3.10208in,alt={D:\textbackslash Skripsi\textbackslash asset\textbackslash WhatsApp Image 2026-06-28 at 7.06.44 PM.jpeg}]{d:/Skripsi/media/image13.jpeg}
+\caption{\protect\phantomsection\label{_Toc235806565}{}Lampiran 1 Dokumentasi Wawancara}
+\end{figure}
+
+\pandocbounded{\includegraphics[keepaspectratio]{d:/Skripsi/media/image14.jpeg}}
+
+\pandocbounded{\includegraphics[keepaspectratio]{d:/Skripsi/media/image15.jpeg}}
+
+\begin{figure}
+\centering
+\includegraphics[width=5.51181in,height=6.44201in,alt={C:\textbackslash Users\textbackslash Muhammad Nor Kholit\textbackslash AppData\textbackslash Local\textbackslash Microsoft\textbackslash Windows\textbackslash INetCache\textbackslash Content.Word\textbackslash Whatsapp Scan June 28, 2026 at 19.08.47-1.jpg}]{d:/Skripsi/media/image16.jpeg}
+\caption{\protect\phantomsection\label{_Toc235806566}{}Lampiran 2 Surat Validasi Pakar}
+\end{figure}
+
+\end{document}

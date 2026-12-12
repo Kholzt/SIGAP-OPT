@@ -1,0 +1,164 @@
+\chapter{PENDAHULUAN}
+
+\section{Latar Belakang}\label{latar-belakang}
+
+Pertanian merupakan sektor strategis yang memegang peranan penting dalam
+mendukung ketahanan pangan dan perekonomian nasional, terutama di
+Indonesia sebagai negara agraris. Di antara berbagai komoditas
+pertanian, padi menjadi komoditas yang sangat penting karena menjadi
+bahan makanan pokok bagi sebagian besar masyarakat Indonesia.
+Berdasarkan data Badan Pusat Statistik (BPS), produksi padi nasional
+pada tahun 2025 mencapai 60.207.101 ton gabah kering giling (Badan Pusat
+Statistik, 2025). Tingginya kebutuhan terhadap komoditas ini menuntut
+keberlanjutan produksi yang terjaga secara optimal agar stabilitas
+pangan nasional tetap terjamin.
+
+Namun, keberlanjutan produksi padi kerap terganggu oleh serangan
+Organisme Pengganggu Tanaman (OPT) yang menjadi salah satu ancaman utama
+dalam sistem budidaya padi. Serangan OPT tidak hanya menurunkan
+kuantitas hasil panen, tetapi juga berdampak pada kualitas gabah yang
+dihasilkan, sehingga OPT seperti Blas, Hawar Daun Bakteri (HDB),
+Penggerek Batang Padi, Tungro, Tikus Sawah, dan Wereng Batang Coklat
+(WBC) ditetapkan sebagai OPT prioritas dalam sistem peramalan tanaman
+pangan nasional (BBPOPT, 2025). Permasalahan ini semakin kompleks karena
+intensitas dan pola serangan OPT dipengaruhi oleh kondisi lingkungan,
+seperti suhu, kelembapan, dan curah hujan, yang turut mendukung
+perkembangan OPT di lapangan (Hasjim dkk., 2025). Variasi karakteristik
+wilayah turut menyebabkan intensitas serangan OPT dapat berbeda secara
+signifikan antar daerah dan periode tertentu, sehingga diperlukan
+pendekatan prediksi yang mampu mempertimbangkan faktor temporal maupun
+spasial (Arimawarni dkk., 2023).
+
+Meskipun sistem peramalan OPT nasional telah dikembangkan oleh Balai
+Besar Peramalan Organisme Pengganggu Tumbuhan (BBPOPT), informasi yang
+dihasilkan masih bersifat agregat pada tingkat regional dan belum
+menyajikan proyeksi spasial hingga tingkat kecamatan secara
+terintegrasi. Sementara itu, pemantauan di tingkat lapangan masih banyak
+dilakukan melalui pengamatan langsung oleh petugas maupun petani, yang
+membutuhkan waktu, tenaga, dan biaya tidak sedikit terutama pada wilayah
+dengan cakupan lahan yang luas. Pendekatan ini cenderung bersifat
+reaktif karena tindakan pengendalian pada umumnya baru dapat dilakukan
+setelah gejala serangan teramati secara langsung, sehingga peningkatan
+serangan sulit diidentifikasi secara dini dan risiko meluasnya kerusakan
+tanaman menjadi lebih besar.
+
+Perkembangan teknologi informasi membuka peluang bagi pengembangan
+sistem prediksi yang lebih andal untuk mendukung pengendalian OPT. Salah
+satu pendekatan yang relevan adalah sistem \emph{forecasting} berbasis
+data historis yang mampu memproyeksikan kondisi serangan di masa
+mendatang, sehingga tindakan pencegahan dapat dilakukan secara lebih
+cepat dan tepat sasaran (Arimawarni dkk., 2023). Berbagai penelitian
+sebelumnya telah menerapkan metode \emph{machine learning} dan
+\emph{deep learning} pada sektor pertanian, seperti \emph{Random
+Forest}, XGBoost, RNN, dan LSTM, untuk melakukan prediksi produksi
+maupun sebaran hama tanaman (Negara dkk., 2022; Wulandari dkk., 2022;
+Yasin dkk., 2025). Penerapan berbagai metode tersebut menunjukkan bahwa
+pendekatan berbasis kecerdasan buatan memiliki potensi yang baik dalam
+mempelajari pola dan hubungan antar variabel pada data pertanian. Selain
+itu, hasil penelitian terdahulu juga menunjukkan bahwa metode
+\emph{machine learning} mampu menghasilkan tingkat akurasi prediksi yang
+baik pada berbagai permasalahan di bidang pertanian. Kemampuan tersebut
+menjadikan machine learning semakin banyak dimanfaatkan sebagai alat
+bantu dalam proses pengambilan keputusan berbasis data pada sektor
+pertanian modern.
+
+Salah satu algoritma machine learning yang banyak digunakan dalam bidang
+prediksi adalah \emph{Random Forest}. Algoritma ini menunjukkan performa
+yang baik pada data pertanian \emph{multivariat} dan menghasilkan
+tingkat akurasi yang tinggi dibandingkan beberapa metode lainnya, dengan
+nilai \emph{koefisien determinasi} (R\textsuperscript{2}) yang dapat mencapai 0,997 pada
+prediksi produksi padi (Yasin dkk., 2025). Selain itu, \emph{Random
+Forest} mampu memodelkan hubungan antar variabel yang kompleks dan
+bersifat non-linear sehingga sesuai untuk permasalahan pertanian yang
+dipengaruhi oleh berbagai faktor lingkungan dan wilayah (De Fretes \&
+Mangaluk, 2025) .
+
+Meskipun penelitian mengenai prediksi di sektor pertanian telah banyak
+dilakukan, sebagian besar masih berfokus pada prediksi produksi
+pertanian secara umum atau skala wilayah yang luas, dan belum ada yang
+secara spesifik mengintegrasikan prediksi luas serangan OPT, penentuan
+status endemis berbasis indikator baku LPHP, dan visualisasi spasial
+berbasis GIS dalam satu sistem terpadu pada tingkat kecamatan.
+Pemanfaatan GIS memungkinkan hasil prediksi disajikan dalam bentuk peta
+persebaran serangan dan status endemis wilayah sehingga pihak terkait
+dapat mengidentifikasi wilayah berisiko tinggi dan menentukan prioritas
+pengendalian secara lebih efektif dan terarah.
+
+Penelitian ini dilaksanakan di Kabupaten Bondowoso dengan memanfaatkan
+data historis serangan OPT tanaman padi yang diperoleh dari Dinas
+Pertanian. Kabupaten Bondowoso dipilih sebagai lokus penelitian karena
+tercatat memiliki luas panen padi sebesar 56.112,32 hektar pada tahun
+2025 (Badan Pusat Statistik Provinsi Jawa Timur, 2025), yang menunjukkan
+bahwa wilayah ini merupakan salah satu sentra produksi padi dengan
+aktivitas pertanian yang cukup luas di Provinsi Jawa Timur, sehingga
+pemantauan terhadap potensi serangan OPT perlu dilakukan secara
+berkelanjutan. Ketersediaan data historis pada tingkat kecamatan
+memungkinkan proses prediksi dan pemetaan wilayah terdampak dilakukan
+secara lebih detail dan sesuai kondisi lapangan.
+
+Berdasarkan latar belakang tersebut, penelitian ini mengembangkan sistem
+prediksi dan pemetaan luas serangan OPT serta pemetaan status endemis
+tanaman padi menggunakan metode \emph{Random Forest} yang terintegrasi
+dengan GIS pada tingkat kecamatan di Kabupaten Bondowoso, sebagai upaya
+mendukung pengendalian OPT yang lebih proaktif, tepat sasaran, dan
+berbasis data spasial.
+
+\section{Rumusan Masalah}\label{rumusan-masalah}
+
+Berdasarkan latar belakang tersebut, maka rumusan masalah dalam
+penelitian ini adalah:
+
+\begin{enumerate}[label=\alph*.]
+\item Bagaimana membangun sistem prediksi luas serangan OPT padi berbasis \emph{Random Forest} dan GIS pada tingkat kecamatan di Kabupaten Bondowoso?
+
+\item Bagaimana menentukan status endemis wilayah berdasarkan data historis serangan OPT dan memetakannya menggunakan GIS?
+
+\item Bagaimana performa model \emph{Random Forest} dalam memprediksi luas serangan OPT, diukur menggunakan MAE, RMSE, dan R\textsuperscript{2}?
+
+\end{enumerate}
+
+\section{Tujuan}\label{tujuan}
+
+Tujuan dari penelitian ini adalah:
+
+\begin{enumerate}[label=\alph*.]
+\item Membangun sistem prediksi luas serangan OPT padi berbasis \emph{Random Forest} dan GIS pada tingkat kecamatan di Kabupaten Bondowoso.
+
+\item Menentukan status endemis wilayah berdasarkan data historis serangan OPT dan memetakannya menggunakan GIS.
+
+\item Mengukur performa model \emph{Random Forest} dalam memprediksi luas serangan OPT menggunakan MAE, RMSE, dan R\textsuperscript{2}.
+
+\end{enumerate}
+
+\section{Manfaat }\label{manfaat}
+
+Penelitian ini diharapkan dapat memberikan manfaat bagi berbagai pihak
+yang terlibat dalam pengelolaan dan pengendalian Organisme Pengganggu
+Tanaman (OPT) tanaman padi, antara lain:
+
+\begin{enumerate}[label=\alph*.]
+\item Bagi Dinas Pertanian Kabupaten Bondowoso, sistem ini dapat digunakan sebagai alat bantu dalam memprediksi luas serangan OPT dan memetakan wilayah kecamatan berdasarkan status endemis sehingga pengendalian OPT dapat dilakukan lebih cepat dan tepat sasaran.
+
+\item Bagi Petani, informasi prediksi serangan OPT yang dihasilkan sistem dapat digunakan sebagai acuan dalam melakukan tindakan pencegahan lebih awal sehingga risiko kerugian hasil panen dapat diminimalkan.
+
+\item Bagi Peneliti, penelitian ini dapat dijadikan referensi dalam pengembangan sistem prediksi serangan OPT berbasis Random Forest dan GIS pada bidang pertanian.
+
+\end{enumerate}
+
+\section{Batasan Masalah}\label{batasan-masalah}
+
+Agar penelitian lebih terarah dan tidak melebar, maka batasan masalah
+dalam penelitian ini adalah sebagai berikut:
+
+\subsubsection{Data yang digunakan adalah data historis serangan OPT tanaman padi Kabupaten Bondowoso.}\label{data-yang-digunakan-adalah-data-historis-serangan-opt-tanaman-padi-kabupaten-bondowoso.}
+
+\begin{enumerate}[label=\alph*.]
+\item Jenis OPT dibatasi pada Blas, HDB, Penggerek Batang Padi (PBP), Tungro, Tikus Sawah, dan WBC.
+
+\item Penelitian berfokus pada prediksi luas serangan menggunakan \emph{Random Forest}, penentuan status endemis berbasis data historis, serta visualisasi GIS tingkat kecamatan.
+
+\item Hasil prediksi luas serangan diklasifikasikan menggunakan \emph{Equal Interval Classification} sebelum divisualisasikan dalam GIS.
+
+\item Tidak dilakukan analisis spasial lanjutan seperti interpolasi dan \emph{geostatistik}.
+
+\end{enumerate}

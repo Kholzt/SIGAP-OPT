@@ -1,0 +1,32 @@
+# LaTeX Auxiliary Files
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+
+# Python
+__pycache__/
+*.py[cod]
+
+# OS & Editor Files
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Temporary & Swap files
+*.tmp
+*~
+*.bak
+~$*

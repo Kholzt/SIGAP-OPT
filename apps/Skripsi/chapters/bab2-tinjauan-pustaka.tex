@@ -1,0 +1,920 @@
+\chapter{TINJAUAN PUSTAKA}
+
+\section{Tanaman Padi}\label{tanaman-padi}
+
+Padi merupakan salah satu komoditas pangan utama di Indonesia karena
+menjadi sumber bahan pangan pokok berupa beras yang dikonsumsi oleh
+sebagian besar masyarakat. Selain berperan dalam ketahanan pangan
+nasional, sektor pertanian padi juga mendukung perekonomian masyarakat,
+terutama petani di wilayah pedesaan. Berdasarkan data Badan Pusat
+Statistik (BPS), produksi padi nasional pada tahun 2025 mencapai lebih
+dari 60.207.101 ton gabah kering giling (Badan Pusat Statistik, 2025).
+
+Produksi padi dipengaruhi oleh berbagai faktor, baik faktor lingkungan
+maupun faktor budidaya, seperti sistem irigasi, penggunaan benih,
+penggunaan pestisida, kondisi cuaca, serta serangan organisme pengganggu
+tanaman (OPT). Tanaman padi memiliki tingkat kerentanan yang cukup
+tinggi terhadap perubahan kondisi lingkungan, di mana faktor iklim
+seperti curah hujan, suhu udara, dan kelembapan dapat memengaruhi
+pertumbuhan tanaman sekaligus meningkatkan potensi penyebaran OPT
+(Hasjim dkk., 2025). Kondisi tersebut menyebabkan produktivitas padi
+pada setiap wilayah dapat berbeda-beda, sehingga diperlukan pengelolaan
+pertanian yang baik serta pemanfaatan teknologi untuk membantu menjaga
+stabilitas produksi dan ketahanan pangan nasional.
+
+\section{Organisme Pengganggu Tanaman
+(OPT)}\label{organisme-pengganggu-tanaman-opt}
+
+Organisme Pengganggu Tanaman (OPT) merupakan organisme yang menyebabkan
+gangguan pada tanaman budidaya sehingga menurunkan kuantitas dan
+kualitas hasil produksi. Secara umum, OPT dikelompokkan menjadi tiga
+kelompok utama, yaitu hama, penyakit tanaman, dan gulma. Hama merupakan
+organisme yang merusak bagian tanaman secara langsung, penyakit tanaman
+disebabkan oleh patogen seperti jamur, bakteri, dan virus, sedangkan
+gulma merupakan tumbuhan pengganggu yang bersaing dengan tanaman utama
+dalam memperoleh unsur hara, air, dan cahaya (Adisti \& Razak, 2024).
+
+Pada tanaman padi, serangan OPT menjadi salah satu faktor penghambat
+utama produktivitas karena dapat merusak tanaman pada berbagai fase
+pertumbuhan, mulai dari persemaian hingga panen, sehingga berdampak pada
+penurunan kuantitas maupun kualitas gabah yang dihasilkan (Salbaqish
+dkk., 2025). Intensitas serangannya dipengaruhi oleh berbagai faktor
+lingkungan seperti suhu, kelembapan, curah hujan, dan perubahan iklim
+yang mendukung perkembangan OPT di lapangan (Hasjim dkk., 2025). Dalam
+penelitian ini, OPT yang menjadi objek prediksi dan pemetaan dibatasi
+pada enam jenis utama yang paling sering menyebabkan penurunan
+produktivitas padi, yaitu Blas, Hawar Daun Bakteri (HDB), Penggerek
+Batang Padi (PBP), Tungro, Tikus Sawah, dan Wereng Batang Coklat (WBC),
+yang merupakan OPT prioritas dalam sistem peramalan tanaman pangan
+nasional (BBPOPT, 2025).
+
+\section{Peramalan
+(\emph{Forecasting})}\label{peramalan-forecasting}
+
+Peramalan (\emph{forecasting}) merupakan suatu proses untuk
+memperkirakan kondisi atau kejadian yang akan terjadi pada masa
+mendatang berdasarkan data historis, pola yang terbentuk, serta
+informasi yang relevan. Tujuan utama peramalan adalah menyediakan
+informasi yang dapat digunakan sebagai dasar dalam perencanaan dan
+pengambilan keputusan sehingga ketidakpastian di masa depan dapat
+diminimalkan. Secara umum, metode peramalan dapat dikelompokkan menjadi
+dua pendekatan, yaitu pendekatan kualitatif dan pendekatan kuantitatif.
+Pendekatan kualitatif didasarkan pada pengetahuan, pengalaman, serta
+penilaian para ahli, sedangkan pendekatan kuantitatif memanfaatkan data
+historis dan teknik statistik maupun \emph{machine learning} untuk
+menghasilkan prediksi. Peramalan banyak diterapkan pada berbagai bidang,
+seperti ekonomi, bisnis, pertanian, kesehatan, dan teknologi informasi,
+karena mampu membantu dalam memperkirakan tren, kebutuhan, maupun
+kondisi yang akan terjadi pada periode mendatang. Oleh karena itu,
+peramalan menjadi salah satu alat penting dalam mendukung penyusunan
+strategi, pengalokasian sumber daya, serta pengambilan keputusan yang
+lebih efektif dan efisien (Arimawarni dkk., 2023).
+
+\subsection{\emph{Recursive
+forecasting}}\label{recursive-forecasting}
+
+\emph{Recursive forecasting} merupakan salah satu strategi yang
+digunakan dalam prediksi multi-langkah (\emph{multi-step ahead
+forecasting}) pada model \emph{machine learning}. Strategi ini bekerja
+dengan menerapkan model one-step ahead secara berulang, di mana pada
+setiap langkah nilai hasil prediksi dari langkah sebelumnya digunakan
+sebagai input tambahan untuk memprediksi langkah berikutnya tanpa
+mengubah model yang telah dilatih (Tyralis \& Papacharalampous, 2017).
+Dengan cara ini, prediksi untuk beberapa periode ke depan dapat
+dihasilkan secara berurutan hanya menggunakan satu model tunggal,
+sehingga strategi ini lebih efisien secara komputasi dibandingkan
+strategi direct yang membutuhkan model terpisah untuk setiap
+\emph{horizon} prediksi.
+
+Dalam penerapannya menggunakan algoritma \emph{Random Forest, recursive
+forecasting} memanfaatkan variabel \emph{lag} yaitu nilai historis dari
+variabel target pada periode-periode sebelumnya sebagai prediktor model.
+Tyralis \& Papacharalampous (2017) membuktikan bahwa performa prediksi
+tertinggi \emph{Random Forest} diperoleh ketika menggunakan sejumlah
+kecil variabel \emph{lag} terbaru, karena penambahan jumlah variabel
+\emph{lag} secara langsung menyebabkan berkurangnya ukuran data latih
+sehingga informasi yang dapat dipelajari model dari data historis
+menjadi lebih terbatas. Oleh karena itu, penentuan jumlah variabel
+\emph{lag} yang optimal merupakan langkah penting dalam membangun model
+\emph{recursive forecasting} berbasis \emph{Random Forest} yang andal
+dan akurat.
+
+\section{\emph{Random
+Forest}}\label{random-forest}
+
+\emph{Random Forest} merupakan algoritma \emph{machine learning}
+berbasis \emph{ensemble learning} yang bekerja dengan membangun sejumlah
+besar \emph{Decision Tree} secara bersamaan untuk menghasilkan prediksi
+yang lebih akurat dan stabil. \emph{Random forest} adalah kombinasi dari
+beberapa \emph{tree predictor}, di mana setiap pohon bergantung pada
+nilai vektor acak yang disampel secara independen dengan distribusi yang
+sama untuk seluruh pohon dalam \emph{forest} tersebut, dan
+\emph{generalization error} dari \emph{forest} akan konvergen seiring
+bertambahnya jumlah pohon yang dibentuk (Breiman, 2001).
+
+\emph{Decision Tree} merupakan komponen dasar pembentuk \emph{Random
+Forest} yang bekerja dengan membagi data secara rekursif berdasarkan
+atribut paling berpengaruh hingga membentuk struktur pohon yang terdiri
+atas \emph{root node} sebagai simpul awal, \emph{internal node} sebagai
+percabangan atribut, dan \emph{leaf node} sebagai hasil akhir prediksi.
+Meski demikian, penggunaan satu \emph{Decision Tree} tunggal cenderung
+tidak stabil dan rentan \emph{overfitting} karena perubahan kecil pada
+data pelatihan dapat menghasilkan struktur pohon yang sangat berbeda.
+
+\emph{Random Forest} mengatasi kelemahan tersebut melalui dua mekanisme
+utama yaitu \emph{bootstrap sampling} dan pemilihan atribut secara acak
+pada setiap percabangan. \emph{Bootstrap} \emph{sampling} mengambil
+sampel data secara acak dengan pengembalian dari dataset pelatihan untuk
+membentuk setiap pohon secara \emph{independen}, sehingga setiap pohon
+memiliki keragaman yang cukup untuk saling melengkapi dan model lebih
+kuat terhadap \emph{noise} dan \emph{outlier}, sebagaimana dijelaskan
+dalam konsep dasar \emph{Random Forest} (Breiman, 2001). Dalam
+penelitian ini, \emph{Random Forest} digunakan untuk tugas
+\emph{regresi} yaitu memprediksi nilai numerik berupa luas serangan OPT
+dalam satuan hektar, dan hasil prediksi akhir diperoleh dengan
+menghitung rata-rata dari seluruh pohon yang terbentuk (Manurung dkk.,
+2025).
+
+\emph{Random Forest} memiliki beberapa keunggulan yang menjadikannya
+pilihan tepat untuk penelitian ini, antara lain kemampuannya menangani
+data \emph{multivariat} dan hubungan \emph{non-linear} antar variabel,
+risiko \emph{overfitting} yang lebih rendah, serta kemampuannya
+menghasilkan akurasi tinggi pada data pertanian yang kompleks (Yasin
+dkk., 2025). Hal ini diperkuat oleh Manurung dkk. (2025) yang
+membuktikan bahwa \emph{Random Forest Regressor} menghasilkan nilai MSE
+sebesar 0,0004 dan R\textsuperscript{2} sebesar 0,9918 dalam memprediksi produksi padi
+menggunakan 200 \emph{Decision Tree}, menunjukkan kemampuan \emph{Random
+Forest} memodelkan hubungan antar variabel pertanian dengan sangat baik.
+
+\section{Status Endemis Organisme Pengganggu Tanaman
+(OPT)}\label{status-endemis-organisme-pengganggu-tanaman-opt}
+
+Status endemis merupakan tingkat pengelompokan suatu wilayah berdasarkan
+frekuensi dan intensitas serangan Organisme Pengganggu Tanaman (OPT)
+dalam periode tertentu. Penentuan status endemis pada penelitian ini
+mengacu pada metode yang ditetapkan dalam Petunjuk Teknis Pelaksanaan
+Kegiatan Laboratorium Pengamatan Hama dan Penyakit (LPHP) yang
+diterbitkan oleh Direktorat Perlindungan Tanaman Pangan pada tahun 2017
+dan digunakan sebagai standar operasional oleh petugas Pengamat Hama dan
+Penyakit (PHP) di lapangan (Direktorat Perlindungan Tanaman Pangan,
+2017).
+
+Data dasar yang digunakan dalam penentuan status endemis adalah data
+historis serangan OPT yang terdiri atas dua variabel utama, yaitu Luas
+Terkena (T) dan Luas Puso (P) dalam satuan hektar. Luas Terkena (T)
+merupakan luas area tanaman padi yang mengalami serangan OPT, sedangkan
+Luas Puso (P) merupakan luas area tanaman padi yang mengalami gagal
+panen akibat serangan OPT.
+
+Karena pola tanam padi di Kabupaten Bondowoso umumnya terdiri atas dua
+musim tanam dalam satu tahun, yaitu Musim Hujan (MH) dan Musim Kemarau
+(MK), maka data serangan OPT dianalisis berdasarkan musim tanam
+menggunakan pendekatan analisis untuk tanaman musiman.
+
+Penentuan status endemis dilakukan menggunakan empat indikator utama,
+yaitu:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Rata-rata luas serangan terkena (T).
+\item
+  Rata-rata luas serangan puso (P).
+\item
+  Rasio puso (Rp).
+\item
+  Frekuensi serangan (F).
+\end{enumerate}
+
+Keempat indikator tersebut kemudian diklasifikasikan menggunakan metode
+klasifikasi kisaran sama (\emph{equal range}). Metode ini membagi
+rentang nilai indikator yang lebih besar dari nol menjadi tiga interval
+dengan panjang kelas yang sama sehingga menghasilkan kategori rendah,
+menengah, dan tinggi. Sementara itu, nilai indikator yang sama dengan
+nol diklasifikasikan sebagai kategori tidak ada serangan. Oleh karena
+itu, hasil klasifikasi terdiri atas empat kategori, yaitu tidak ada
+serangan, rendah, menengah, dan tinggi.
+
+Metode \emph{equal range} dipilih karena mampu memberikan interval
+klasifikasi yang seragam sehingga memudahkan interpretasi tingkat
+intensitas serangan antar wilayah serta sesuai dengan pendekatan
+klasifikasi yang digunakan dalam pedoman LPHP.
+
+\subsection{Rata-rata Luas Serangan Terkena
+(T)}\label{rata-rata-luas-serangan-terkena-t}
+
+Rata-rata luas serangan terkena pada masing-masing kecamatan dihitung
+menggunakan persamaan berikut:
+
+\(t_{j} = \ \frac{1}{m}\sum_{i = 1}^{m}T_{ij}\)..............................................
+
+2. 1
+
+Keterangan:
+
+tj = rata-rata luas serangan terkena pada kecamatan ke-j.
+
+m = jumlah musim tanam yang digunakan dalam analisis.
+
+Tij = luas serangan terkena pada kecamatan ke-j pada musim tanam ke-i.
+
+i = 1,2,3,...,m.
+
+j = 1,2,3,...,k.
+
+k = jumlah kecamatan yang dianalisis.
+
+Selang klasifikasi rata-rata luas serangan terkena ditentukan
+menggunakan metode \emph{equal range} dengan persamaan:
+
+\(S_{t}\  = \frac{1}{3}Maks(T)\)
+...............................................
+
+2. 2
+
+Keterangan:
+
+St = interval kelas rata-rata luas serangan terkena.
+
+Maks(T) = nilai rata-rata luas serangan terkena tertinggi dari seluruh
+kecamatan yang dianalisis.
+
+Nilai 3 = jumlah kelas aktif, yaitu rendah, menengah, dan tinggi.
+
+Berdasarkan nilai interval tersebut, klasifikasi rata-rata luas serangan
+terkena dibagi menjadi empat kelas, yaitu tidak ada serangan, rendah,
+menengah, dan tinggi sebagaimana disajikan pada
+\hyperref[_Ref233900307]{Tabel 2. 1}.
+
+\protect\phantomsection\label{_Ref233900307}{}Tabel 2. 1 Klasifikasi
+Rata-rata Luas Serangan Terkena (Kt)
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1783}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3756}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4462}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Kelas Kt\textsubscript{j}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Kisaran Nilai t\textsubscript{j}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Kriteria
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & 0 & Tidak pernah mengalami serangan \\
+1 & 0 \textless{} t\textsubscript{j} $\le$ St & Luas serangan rendah \\
+2 & St \textless{} t\textsubscript{j} $\le$ 2St & Luas serangan menengah \\
+3 & 2St \textless{} t\textsubscript{j} $\le$ 3St & Luas serangan tinggi \\
+\end{longtable}
+}
+
+\subsection{Rata-rata Luas Serangan Puso
+(P)}\label{rata-rata-luas-serangan-puso-p}
+
+Rata-rata luas serangan puso pada masing-masing kecamatan dihitung
+menggunakan persamaan berikut:
+
+\(p_{j} = \ \frac{1}{m}\sum_{i = 1}^{m}P_{ij}\)
+..........................................
+
+2. 3
+
+Keterangan:
+
+p\textsubscript{j} = rata-rata luas serangan puso pada kecamatan ke-j.
+
+m = jumlah musim tanam yang digunakan dalam analisis.
+
+P\textsubscript{ij} = luas serangan puso pada kecamatan ke-j pada musim
+tanam ke-i.
+
+i = 1,2,3,...,m.
+
+j = 1,2,3,...,k.
+
+k = jumlah kecamatan yang dianalisis.
+
+Selang klasifikasi rata-rata luas serangan puso ditentukan menggunakan
+metode \emph{equal range} menggunakan persamaan:
+
+\(S_{p}\  = \frac{1}{3}Maks(P)\)
+......................................................
+
+2. 4
+
+Keterangan:
+
+S\textsubscript{p} = interval kelas rata-rata luas serangan puso.
+
+Maks(P) = nilai rata-rata luas serangan puso tertinggi dari seluruh
+kecamatan yang dianalisis.
+
+Nilai 3 = jumlah kelas aktif, yaitu rendah, menengah, dan tinggi.
+
+Berdasarkan nilai interval tersebut, klasifikasi rata-rata luas puso
+dibagi menjadi empat kelas, yaitu tidak ada serangan, rendah, menengah,
+dan tinggi sebagaimana disajikan pada \hyperref[_Ref234003259]{Tabel 2.
+2}.
+
+\protect\phantomsection\label{_Ref234003259}{}Tabel 2. 2 Klasifikasi
+Rata-rata Luas Serangan Puso (Kp)
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1783}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3756}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4462}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Kelas Kp\textsubscript{j}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Kisaran Nilai p\textsubscript{j}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Kriteria
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & 0 & Tidak pernah mengalami puso \\
+1 & 0 \textless{} p\textsubscript{j} $\le$ Sp & Luas puso rendah \\
+2 & Sp \textless{} p\textsubscript{j} $\le$ 2Sp & Luas puso menengah \\
+3 & 2Sp \textless{} p\textsubscript{j} $\le$ 3Sp & Luas puso tinggi \\
+\end{longtable}
+}
+
+\subsection{Rasio Puso (Rp)}\label{rasio-puso-rp}
+
+Rasio puso menunjukkan proporsi luas puso terhadap luas serangan pada
+masing-masing kecamatan. Nilai rasio puso dihitung menggunakan persamaan
+berikut:
+
+\({Rp}_{j}\  = \frac{p_{j}}{t_{j}}\)
+..................................................
+
+2. 5
+
+Keterangan:
+
+Rp\textsubscript{j} = rasio puso pada kecamatan ke-j.
+
+p\textsubscript{j} = rata-rata luas serangan puso pada kecamatan ke-j.
+
+t\textsubscript{j} = rata-rata luas serangan terkena pada kecamatan
+ke-j.
+
+Apabila nilai t\textsubscript{j} sama dengan 0, maka nilai
+Rp\textsubscript{j} ditetapkan sebesar 0 karena wilayah tersebut tidak
+mengalami serangan sehingga tidak terdapat proporsi luas puso terhadap
+luas serangan.
+
+Selang klasifikasi rasio puso ditentukan menggunakan metode \emph{equal
+range} dengan persamaan:
+
+\(SRp\  = \frac{1}{3}Maks(Rp)\)
+..........................................
+
+2. 6
+
+Keterangan:
+
+SRp = interval kelas rasio puso.
+
+Maks(Rp) = nilai rasio puso tertinggi dari seluruh kecamatan yang
+dianalisis.
+
+Nilai 3 = jumlah kelas aktif, yaitu rendah, menengah, dan tinggi.
+
+Berdasarkan nilai interval tersebut, klasifikasi rasio puso dibagi
+menjadi empat kelas, yaitu tidak ada serangan, rendah, menengah, dan
+tinggi sebagaimana disajikan pada \hyperref[_Ref234003394]{Tabel 2. 3}.
+
+\protect\phantomsection\label{_Ref234003394}{}Tabel 2. 3 Klasifikasi
+Rasio Puso (KRp)
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2140}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3756}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4105}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Kelas KRp\textsubscript{j}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Kisaran Nilai Rp\textsubscript{j}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Kriteria
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & 0 & Tidak terdapat kejadian puso \\
+1 & 0 \textless{} Rp\textsubscript{j} $\le$ SRp & Rasio puso rendah \\
+2 & SRp \textless{} Rp\textsubscript{j} $\le$ 2SRp & Rasio puso menengah \\
+3 & 2SRp \textless{} Rp\textsubscript{j} $\le$ 3SRp & Rasio puso tinggi \\
+\end{longtable}
+}
+
+\subsection{Frekuensi Serangan (F)}\label{frekuensi-serangan-f}
+
+Frekuensi serangan menunjukkan jumlah musim tanam yang mengalami
+serangan pada suatu kecamatan selama periode pengamatan. Frekuensi
+serangan dihitung berdasarkan jumlah musim tanam yang memiliki nilai
+luas serangan lebih besar dari nol. Persamaan frekuensi serangan
+dituliskan sebagai berikut:
+
+\(\ Fj\  = \ \sum_{i = 1}^{m}\ I(Tij\  > \ 0)\)
+.........................................
+
+2. 7
+
+Keterangan:
+
+F\textsubscript{j} = frekuensi serangan pada kecamatan ke-j.
+
+m = jumlah musim tanam yang dianalisis.
+
+T\textsubscript{ij} = luas terkena pada kecamatan ke-j pada musim tanam
+ke-i.
+
+I(T\textsubscript{ij} \textgreater{} 0)= fungsi indikator yang bernilai
+1 apabila T\textsubscript{ij} \textgreater{} 0 dan bernilai 0 apabila
+T\textsubscript{ij} = 0.
+
+Selang klasifikasi frekuensi serangan ditentukan menggunakan metode
+\emph{equal range} dengan persamaan:
+
+\(SF\  = \frac{1}{3}Maks(F)\)
+.................................................
+
+2. 8
+
+Keterangan:
+
+SF = interval kelas frekuensi serangan.
+
+Maks(F) = nilai frekuensi serangan tertinggi dari seluruh kecamatan yang
+dianalisis.
+
+Nilai 3 = jumlah kelas aktif, yaitu rendah, menengah, dan tinggi.
+
+Berdasarkan nilai interval tersebut, klasifikasi frekuensi serangan
+dibagi menjadi empat kelas, yaitu tidak ada serangan, rendah, menengah,
+dan tinggi sebagaimana disajikan pada \hyperref[_Ref234003425]{Tabel 2.
+4}.
+
+\protect\phantomsection\label{_Ref234003425}{}Tabel 2. 4 Klasifikasi
+Frekuensi Serangan (KF)
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1783}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3576}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4641}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Kelas KF\textsubscript{j}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Kisaran Nilai F\textsubscript{j}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Kriteria
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & 0 & Tidak pernah mengalami serangan \\
+1 & 0 \textless{} F\textsubscript{j} $\le$ SF & Frekuensi serangan rendah \\
+2 & SF \textless{} F\textsubscript{j} $\le$ 2SF & Frekuensi serangan
+menengah \\
+3 & 2SF \textless{} F\textsubscript{j} $\le$ 3SF & Frekuensi serangan
+tinggi \\
+\end{longtable}
+}
+
+\subsection{Penentuan Kategori Daerah Serangan (Status
+Endemis)}\label{penentuan-kategori-daerah-serangan-status-endemis}
+
+Tahap akhir penentuan status endemis dilakukan dengan menggabungkan
+keempat kelas indikator, yaitu kelas rata-rata luas serangan terkena
+(Kt), kelas rata-rata luas serangan puso (Kp), kelas rasio puso (KRp),
+dan kelas frekuensi serangan (KF).
+
+Nilai gabungan dihitung menggunakan persamaan berikut:
+
+\({KtpRpF}_{j}\  = \ {Kt}_{j}\  + \ {Kp}_{j}\  + \ {KRp}_{j}\  + \ {KF}_{j}\)
+...........................
+
+2. 9
+
+Keterangan:
+
+Kt\textsubscript{j} = kelas rata-rata luas serangan terkena pada
+kecamatan ke-j.
+
+Kp\textsubscript{j} = kelas rata-rata luas serangan puso pada kecamatan
+ke-j.
+
+KRp\textsubscript{j} = kelas rasio puso pada kecamatan ke-j.
+
+KF\textsubscript{j} = kelas frekuensi serangan pada kecamatan ke-j.
+
+j = 1,2,3,...,k.
+
+k = jumlah kecamatan yang dianalisis.
+
+Nilai KtpRpF\textsubscript{j} memiliki rentang antara 0 sampai dengan 12
+karena masing-masing indikator memiliki nilai kelas maksimum sebesar 3.
+
+Selang klasifikasi kategori daerah serangan ditentukan menggunakan
+metode \emph{equal range} dengan persamaan berikut:
+
+\(SKtpRpF\  = \frac{1}{3}\ 12\) ...........................
+
+2. 10
+
+Keterangan:
+
+SKtpRpF = interval kelas kategori daerah serangan.
+
+Nilai 12 = nilai maksimal tertinggi dari seluruh kecamatan yang
+dianalisis.
+
+Nilai 3 = jumlah kategori daerah serangan, yaitu potensial, sporadis,
+dan endemis.
+
+Berdasarkan nilai interval tersebut, klasifikasi status endemis dibagi
+menjadi empat kelas, yaitu aman, potensial, sporadis, dan endemis
+sebagaimana disajikan pada \hyperref[_Ref234003512]{Tabel 2. 5}.
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2498}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3933}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3569}}@{}}
+\caption{\protect\phantomsection\label{_Ref234003512}{}Tabel 2. 5
+Klasifikasi Kategori Daerah Serangan (Status Endemis)}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Kelas KKtpRpF\textsubscript{j}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Kisaran Nilai KtpRpF\textsubscript{j}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Kategori Daerah Serangan
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Kelas KKtpRpF\textsubscript{j}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Kisaran Nilai KtpRpF\textsubscript{j}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Kategori Daerah Serangan
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & 0 & Aman \\
+1 & 0 \textless{} KtpRpF\textsubscript{j} $\le$ SKtpRpF & Potensial \\
+2 & SKtpRpF \textless{} KtpRpF\textsubscript{j} $\le$ 2SKtpRpF & Sporadis \\
+3 & 2SKtpRpF \textless{} KtpRpF\textsubscript{j} $\le$ 3SKtpRpF & Endemis \\
+\end{longtable}
+
+Kategori aman menunjukkan wilayah yang tidak memiliki riwayat serangan
+selama periode pengamatan. Kategori potensial menunjukkan wilayah yang
+memiliki tingkat serangan rendah sehingga memerlukan pemantauan secara
+berkala. Kategori sporadis menunjukkan wilayah yang mengalami serangan
+secara berulang dengan tingkat keparahan menengah. Sementara itu,
+kategori endemis menunjukkan wilayah yang mengalami serangan dengan
+frekuensi dan intensitas tinggi secara terus-menerus sehingga memerlukan
+prioritas pengendalian dan pengawasan yang lebih intensif.
+
+Hasil klasifikasi status endemis selanjutnya digunakan untuk menyusun
+peta sebaran daerah serangan OPT berbasis Sistem Informasi Geografis
+(SIG) pada tingkat kecamatan di Kabupaten Bondowoso. Setiap kategori
+wilayah, yaitu aman, potensial, sporadis, dan endemis, direpresentasikan
+menggunakan simbol warna yang berbeda sehingga memudahkan proses
+interpretasi dan pengambilan keputusan oleh pengguna maupun pemangku
+kepentingan terkait.
+
+\section{\emph{Geographic Information System}
+(GIS)}\label{geographic-information-system-gis}
+
+\emph{Geographic Information System} (GIS) atau Sistem Informasi
+Geografis merupakan suatu sistem yang dapat melakukan pengumpulan,
+penyimpanan, analisis, dan penyajian suatu objek dan fenomena di mana
+lokasi geografi merupakan karakteristik yang penting dalam melakukan
+analisis (Esri, 2024). Dalam bidang pertanian, GIS memungkinkan pemetaan
+dan pengelolaan sumber daya alam secara lebih efektif, di mana data
+geografis terkait lahan pertanian, distribusi sumber daya alam, serta
+potensi dan kendala yang dihadapi dapat dianalisis secara lebih akurat
+(Wahyuni, 2025). Pada penelitian ini, GIS digunakan untuk
+memvisualisasikan hasil prediksi luas serangan OPT dan status endemis
+pada tingkat kecamatan di Kabupaten Bondowoso dalam bentuk peta digital
+interaktif.
+
+\section{\emph{Equal range Classification} (Kisaran
+Sama)}\label{equal-range-classification-kisaran-sama}
+
+\emph{Equal range} atau klasifikasi kisaran sama merupakan metode yang
+membagi rentang nilai ke dalam beberapa kelas dengan lebar interval yang
+sama. Panjang interval kelas dihitung berdasarkan nilai maksimum yang
+dimiliki oleh masing-masing indikator yang digunakan dalam proses
+klasifikasi. Metode ini umum diterapkan pada data yang memiliki batas
+nilai maksimum yang telah ditetapkan secara baku, sehingga pembagian
+kelas tidak dipengaruhi oleh distribusi data aktual di lapangan,
+melainkan mengikuti skala konseptual yang berlaku. Dalam penelitian ini,
+metode \emph{equal range} digunakan untuk menentukan status endemis OPT
+dengan mengacu pada Petunjuk Teknis LPHP (Direktorat Perlindungan
+Tanaman Pangan, 2017). Perhitungan panjang interval kelas dilakukan
+berdasarkan nilai maksimum teoritis dari setiap indikator, yaitu T, P,
+Rp, dan F, sebagaimana ditunjukkan pada Persamaan 2.5, bukan berdasarkan
+nilai maksimum aktual yang diperoleh dari data historis serangan OPT.
+
+\section{Equal Interval
+Classification}\label{equal-interval-classification}
+
+\emph{Equal Interval Classification} merupakan metode klasifikasi data
+spasial yang membagi rentang nilai atribut ke dalam beberapa kelompok
+atau interval kelas untuk memperoleh rentang nilai yang sama besar,
+serta menekankan besaran nilai suatu atribut relatif terhadap nilai
+lainnya (Esri, 2024).
+
+Lebar \emph{interval} pada metode ini dihitung dengan mengambil nilai
+maksimum dari kumpulan data, mengurangkannya dengan nilai minimum,
+kemudian membaginya dengan jumlah kelas yang ditentukan (Schlosser,
+2024). Persamaan \emph{Equal Interval Classification} ditunjukkan pada
+persamaan \hyperref[_Ref233497887]{2. 11}.
+
+\(Interval\  = \ \frac{(max\  - \ min)}{n}\ \)\ldots\ldots\ldots\ldots\ldots\ldots\ldots\ldots....
+
+\protect\phantomsection\label{_Ref233497887}{}2. 11
+
+Keterangan:\\
+Interval = lebar/rentang tiap kelas\\
+max = nilai tertinggi dalam data\\
+min= nilai terendah dalam data\\
+n = banyaknya kategori/kelas yang ditentukan
+
+Metode ini banyak digunakan dalam pemetaan tematik karena sederhana,
+mudah dipahami, dan menghasilkan legenda peta yang informatif bagi
+pengguna \emph{non-teknis}. Pada penelitian ini, \emph{Equal Interval
+Classification} digunakan untuk mengklasifikasikan hasil prediksi luas
+serangan OPT ke dalam beberapa kategori tingkat keparahan sebelum
+divisualisasikan dalam bentuk peta GIS.
+
+\section{\emph{Mean Absolute Error}
+(MAE)}\label{mean-absolute-error-mae}
+
+MAE bekerja dengan mengukur besar rata-rata error dan nilai aktual tanpa
+pertimbangan mengenai arahnya (Prihandoko dkk., 2024). MAE sangat tepat
+untuk diterapkan pada aplikasi yang bertujuan untuk meminimalkan
+rata-rata error dan tidak terlalu sensitif terhadap outlier dibanding
+metrik lain. MAE diterapkan dengan memberikan kumpulan data (n), dimana
+y\textsubscript{i} merupakan nilai sebenarnya dan $\hat{y}$\textsubscript{i}
+adalah nilai prediksi data ke-I pada dataset. MAE dapat dihitung
+menggunakan persamaan \hyperref[_Ref233497791]{2. 12}:
+
+\begin{quote}
+\(MAE\  = \ \frac{\sum_{i = 1}^{n}{\ |y_{i} - \ \hat{y}_{i}|\ \ }}{n}\)\ldots\ldots\ldots\ldots\ldots\ldots\ldots\ldots\ldots\ldots{}
+
+\protect\phantomsection\label{_Ref233497791}{}2. 12
+\end{quote}
+
+Keterangan:
+
+n = jumlah data
+
+\emph{y}\textsubscript{i} = nilai sebenarnya
+
+$\hat{y}$\textsubscript{i} = hasil peramalan
+
+\section{\emph{Root Mean Squared Error}
+(RMSE)}\label{root-mean-squared-error-rmse}
+
+RMSE bekerja dengan mengukur akar kuadrat rata-rata prediksi dan nilai
+aktual. Metrik ini kerap digunakan dalam mengukur selisih antara nilai
+dari data sebenarnya dan nilai hasil dari prediksi model (Prihandoko
+dkk., 2024). Memiliki satuan yang sama dengan variabel target memudahkan
+metrik ini dalam menginterpretasikan dan menghubungkan dengan konteks
+masalah. RMSE dapat dihitung menggunakan persamaan
+\hyperref[_Ref233497733]{2. 13}:
+
+\begin{quote}
+\(RMSE\  = \ \sqrt{\frac{\sum_{i = 1}^{n}\ (y_{i} - \hat{y}_{i}\ )^{2}}{n}}\)
+\ldots\ldots\ldots\ldots\ldots\ldots..\ldots..
+
+\protect\phantomsection\label{_Ref233497733}{}2. 13
+\end{quote}
+
+Keterangan persamaan RMSE:
+
+n = jumlah data
+
+y = nilai aktual pada observasi ke-i
+
+$\hat{y}$\textsubscript{i} = nilai yang di prediksi pada observasi ke-i
+
+\section{Koefisien determinasi
+R\textsuperscript{2}}\label{koefisien-determinasi-r2}
+
+Koefisien determinasi atau \emph{R-Squared} (R\textsuperscript{2}) merupakan metrik
+evaluasi yang digunakan untuk mengukur kemampuan model regresi dalam
+menjelaskan variasi nilai target berdasarkan variabel-variabel prediktor
+yang digunakan. Nilai R\textsuperscript{2} menunjukkan proporsi variasi data aktual yang
+dapat dijelaskan oleh model. Semakin tinggi nilai R\textsuperscript{2}, maka semakin besar
+kemampuan model dalam mempelajari hubungan antara variabel input dan
+variabel target sehingga hasil prediksi yang dihasilkan semakin baik
+(Manurung dkk., 2025).
+
+Nilai R\textsuperscript{2} berada pada rentang 0 hingga 1. Nilai yang mendekati 1
+menunjukkan bahwa model mampu menjelaskan sebagian besar variasi data
+aktual, sedangkan nilai yang mendekati 0 menunjukkan bahwa kemampuan
+model dalam menjelaskan variasi data masih rendah. Oleh karena itu, R\textsuperscript{2}
+sering digunakan sebagai indikator untuk menilai kualitas model regresi
+dalam melakukan prediksi.
+
+Persamaan koefisien determinasi ditunjukkan pada Persamaan
+\hyperref[_Ref233497641]{2. 14}.
+
+\begin{quote}
+\(R^{2} = \ 1\  - \ \frac{\sum_{i = 1}^{n}\ (yi - \hat{y}_{i})^{2}}{\sum_{i = 1}^{n}\ (yi - \bar{y})^{2}}\)\ldots\ldots\ldots\ldots\ldots\ldots\ldots\ldots\ldots\ldots{}
+
+\protect\phantomsection\label{_Ref233497641}{}2. 14
+\end{quote}
+
+Keterangan:
+
+R\textsuperscript{2} = koefisien determinasi
+
+\emph{y\textsubscript{i}}\textsubscript{\hspace{0pt}} = nilai aktual
+
+\hspace{0pt}\(\hat{y}\) = nilai prediksi
+
+\(\overline{y}\) = rata-rata nilai aktual
+
+\emph{n} = jumlah data pengamatan
+
+Dalam penelitian ini, nilai R\textsuperscript{2} digunakan untuk mengetahui kemampuan
+model \emph{Random Forest} dalam menjelaskan hubungan antara
+variabel-variabel yang digunakan terhadap luas serangan Organisme
+Pengganggu Tanaman (OPT). Nilai R\textsuperscript{2} yang tinggi menunjukkan bahwa model
+mampu mempelajari pola data historis dengan baik sehingga hasil prediksi
+yang dihasilkan lebih representatif terhadap kondisi sebenarnya.
+
+\section{Flowchart}\label{flowchart}
+
+Flowchart atau bagan alir merupakan diagram yang digunakan untuk
+menggambarkan alur proses secara sistematis menggunakan simbol-simbol
+tertentu. Flowchart digunakan untuk menjelaskan urutan kegiatan,
+hubungan antarproses, serta arah aliran proses dalam suatu sistem.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.75\linewidth]{gambar/simbol-flowchart.png}
+\caption{\protect\phantomsection\label{_Toc236202797}{}Gambar 2. 1
+Simbol Flowchart}
+\end{figure}
+
+\section{\emph{State of the
+Art}}\label{state-of-the-art}
+
+\emph{State of the art} berasal dari penelitian-penelitian terdahulu
+yang menjadi bahan panduan bagi peneliti dalam melakukan analisis pada
+penelitian yang akan dilakukan. \hyperref[_Ref233500430]{Tabel 2.6}
+memuat daftar \emph{state of the art} dengan beberapa persamaan yang
+menjadi landasan pada proses penelitian ini.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0660}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1710}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1841}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1487}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1826}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2475}}@{}}
+\caption{\protect\phantomsection\label{_Ref233500430}{}Tabel 2.6 State
+of the Art}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\textbf{No.}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Penulis}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Judul / Tahun}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Metode}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Hasil}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Pembeda}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\textbf{No.}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Penulis}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Judul / Tahun}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Metode}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Hasil}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Pembeda}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & Anugraha, Yoga Safitra
+
+Yenni, Helda
+
+Agustin, Wirta
+
+Asnal, Hadi (2026) & Model Prediksi Produktivitas Padi Menggunakan
+XGBoost dan \emph{Random Forest} & XGBoost dan \emph{Random Forest} &
+Metode ensemble menunjukkan performa terbaik pada data pertanian yang
+kompleks dan non-linear. & Belum mengintegrasikan hasil prediksi dengan
+GIS dan tidak melakukan klasifikasi status endemis.. \\
+2 & Yasin, Feri
+
+Firmansyah, Muhammad Raafi\textquotesingle u
+
+Aldo, Dasril
+
+Amrustian, Muhammad Afrizal (2025) & Multivariate \emph{Forecasting} of
+Paddy Production: A Comparative Study of \emph{Machine learning} Models
+& \emph{Random Forest}, XGBoost, SVR, Linear Regression & Random Forest
+dan XGBoost unggul dibanding SVR dan Linear Regression pada data
+multivariat. & Menggunakan data produksi agregat, belum mempertimbangkan
+karakteristik spasial per kecamatan. \\
+3 & Manurung, Dionikxon
+
+Zealtiel, Billiam
+
+Lubis, Andre Hasudungan (2025) & Prediksi Produksi Tanaman Padi di
+Indonesia dengan Menggunakan Algoritma \emph{Random Forest} Regressor &
+\emph{Random Forest} Regressor & Menghasilkan MSE 0,0004 dan R\textsuperscript{2} 0,9918,
+akurasi sangat tinggi pada data pertanian. & Berfokus pada produksi
+padi, belum ada identifikasi status endemis atau pemetaan wilayah. \\
+4 & Wulandari, Selvi;
+
+Sugiartawan, Putu;
+
+Setiawan, I Made Dedy (2022) & Prediksi Luas Sebaran Hama Wereng dengan
+RNN \emph{Time series} & RNN & Memprediksi sebaran hama wereng dengan
+RMSE 10,05 dan MAPE 16,64\%. & Hanya satu jenis OPT (wereng), belum ada
+klasifikasi status endemis atau visualisasi GIS. \\
+5 & Negara, I Gede Sunia
+
+Sugiartawan, Putu
+
+Murpratiwi, Santi Ika (2022) & Prediksi Sebaran Hama Padi Dengan Metode
+LSTM Pada Pertanian Padi Di Buleleng & LSTM & Menghasilkan error rendah
+karena efektif menangkap pola temporal. & Terbatas pada analisis
+temporal, belum mengintegrasikan analisis spasial dan multi-OPT. \\
+\end{longtable}
+
+Berdasarkan hasil analisis \emph{state of the art}, penelitian terdahulu
+menunjukkan bahwa metode ensemble seperti \emph{Random Forest} dan
+XGBoost memiliki kemampuan yang baik dalam menangani data pertanian yang
+bersifat kompleks, multivariat, dan non-linear (Anugraha dkk., 2026;
+Manurung dkk., 2025; Yasin dkk., 2025). Di sisi lain, metode berbasis
+\emph{deep learning} seperti RNN dan LSTM juga telah digunakan untuk
+memprediksi sebaran hama tanaman dan terbukti mampu menangkap pola
+temporal pada data \emph{time series} dengan baik (Negara dkk., 2022;
+Wulandari dkk., 2022).
+
+Namun demikian, sebagian besar penelitian sebelumnya masih berfokus pada
+prediksi produksi padi secara umum atau prediksi sebaran satu jenis hama
+tertentu secara terpisah. Penelitian terdahulu juga umumnya hanya
+menghasilkan model prediksi tanpa mengintegrasikan informasi tingkat
+kerawanan wilayah maupun visualisasi spasial sebagai pendukung
+pengambilan keputusan.
+
+Berdasarkan hasil penelusuran literatur yang dilakukan penulis,
+penelitian yang mengintegrasikan prediksi luas serangan OPT multi-jenis,
+penentuan status endemis berdasarkan pedoman LPHP, serta visualisasi
+berbasis Geographic Information System (GIS) pada tingkat kecamatan
+dalam satu sistem terpadu masih sangat terbatas.
+
+Berdasarkan kesenjangan tersebut, penelitian ini menawarkan kontribusi
+berupa pengembangan sistem yang mampu melakukan prediksi luas serangan
+enam jenis OPT menggunakan Random Forest, menentukan status endemis
+wilayah berdasarkan metode LPHP, serta memvisualisasikan hasil analisis
+dalam bentuk peta GIS interaktif pada tingkat kecamatan di Kabupaten
+Bondowoso. Dengan demikian, novelty penelitian ini terletak pada
+integrasi prediksi luas serangan OPT multi-jenis, analisis status
+endemis berbasis LPHP, dan visualisasi GIS dalam satu sistem pendukung
+pengambilan keputusan pengendalian OPT berbasis wilayah.
+

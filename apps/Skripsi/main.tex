@@ -1,0 +1,73 @@
+%==================================================================
+% Ini adalah file utama dari dokumen LaTeX ini
+%==================================================================
+
+%% DILARANG EDIT BAGIAN INI
+\documentclass[12pt, a4paper, onecolumn, oneside, final]{report}
+
+\input{config/macros}
+\input{config/preamble}
+\input{config/hyphenate}
+
+\newcommand{\Jenis}{Proposal} %Pilih salah satu antara Proposal atau Laporan
+
+\begin{document}
+\ifthenelse{\equal{\Jenis}{Proposal}}{
+	\include{frontmatter/01-sampul-proposal}
+	\pagenumbering{roman}
+	\pagestyle{plain}
+	\include{frontmatter/02-sampuldalam-proposal}
+	\include{frontmatter/03-persetujuan-proposal}
+
+	\begin{spacing}{1.2}
+		\include{frontmatter/10-daftar}
+	\end{spacing}
+
+	\pagenumbering{arabic}
+	\pagestyle{fancypolije}
+
+	\begin{spacing}{1.5}
+		\include{chapters/bab1-pendahuluan}
+		\include{chapters/bab2-tinjauan-pustaka}
+		\include{chapters/bab3-metodologi}
+	\end{spacing}
+}{
+
+	\include{frontmatter/01-sampul-laporan}
+	\pagenumbering{roman}
+	\pagestyle{plain}
+	\include{frontmatter/02-sampuldalam-laporan}
+
+	\begin{spacing}{1.2}
+		\include{frontmatter/06-abstrak}
+		\include{frontmatter/07-abstract}
+	\end{spacing}
+
+	\begin{spacing}{1.5}
+		\include{frontmatter/05-pernyataan}
+	\end{spacing}
+
+	\include{frontmatter/03-persetujuan-ujian}
+	\include{frontmatter/04-pengesahan}
+
+	\begin{spacing}{1.2}
+		\include{frontmatter/08-persembahan}
+		\include{frontmatter/09-katapengantar}
+		\include{frontmatter/10-daftar}
+	\end{spacing}
+
+	\pagenumbering{arabic}
+	\pagestyle{fancypolije}
+
+	\begin{spacing}{1.5}
+		\include{chapters/bab1-pendahuluan}
+		\include{chapters/bab2-tinjauan-pustaka}
+		\include{chapters/bab3-metodologi}
+		\include{chapters/bab4-hasil-dan-pembahasan}
+		\include{chapters/bab5-kesimpulan-dan-saran}
+	\end{spacing}
+}
+\input{backmatter/daftar-pustaka}
+\input{backmatter/lampiran}
+\end{document}
+%% DILARANG EDIT BAGIAN INI
