@@ -89,12 +89,20 @@ Jika membutuhkan detail operasional lebih mendalam, rujuk berkas-berkas berikut:
 - **Rencana Adopsi Setup Penuh WMS (`biblatex/biber`, `scripts/`, `.vscode/`):** [2026-12-12-2115-adopsi-setup-full-wms.md](../../docs/superpowers/plans/2026-12-12-2115-adopsi-setup-full-wms.md)
 - **Rencana Migrasi Isi Skripsi Aktif, Arsip Konsep, & Bahasa WMS:** [2026-12-12-2200-migrasi-skripsi-aktif-dan-pembersihan-docs.md](../../docs/superpowers/plans/2026-12-12-2200-migrasi-skripsi-aktif-dan-pembersihan-docs.md)
 - **Rencana Pembersihan File & Penamaan Ulang Gambar:** [2026-12-12-2215-pembersihan-file-tidak-perlu.md](../../docs/superpowers/plans/2026-12-12-2215-pembersihan-file-tidak-perlu.md)
+- **Rencana Perbaikan Struktur Format & Caption:** [2026-12-13-1248-perbaikan-struktur-format-dan-caption.md](../../docs/superpowers/plans/2026-12-13-1248-perbaikan-struktur-format-dan-caption.md)
+- **Rencana Perbaikan Latar Belakang (Bahasa WMS & Sitasi):** [2026-12-13-1325-perbaikan-latar-belakang-bahasa-wms-dan-sitasi.md](../../docs/superpowers/plans/2026-12-13-1325-perbaikan-latar-belakang-bahasa-wms-dan-sitasi.md)
+- **Rencana Penambahan Fakta Data Bondowoso Bab 1:** [2026-12-13-1418-penambahan-fakta-data-bondowoso-bab1.md](../../docs/superpowers/plans/2026-12-13-1418-penambahan-fakta-data-bondowoso-bab1.md)
+- **Rencana Perbaikan Bab 2 (Bahasa, Sitasi, Alur, & Format):** [2026-12-14-1708-perbaikan-bab2-bahasa-sitasi-alur-dan-format.md](../../docs/superpowers/plans/2026-12-14-1708-perbaikan-bab2-bahasa-sitasi-alur-dan-format.md)
 - **Laporan Walkthrough Eliminasi Longtable & Penataan Layout Bab 2:** [2026-11-19-eliminasi-longtable-dan-penataan-layout-bab2-walkthrough.md](../../docs/superpowers/walkthroughs/2026-11-19-eliminasi-longtable-dan-penataan-layout-bab2-walkthrough.md)
 - **Laporan Walkthrough Standardisasi Tabel Full Width & Caption:** [2026-11-19-standardisasi-tabel-dan-caption-walkthrough.md](../../docs/superpowers/walkthroughs/2026-11-19-standardisasi-tabel-dan-caption-walkthrough.md)
 - **Laporan Walkthrough Refactoring Struktur Folder Skripsi:** [2026-12-12-refactoring-struktur-folder-skripsi-walkthrough.md](../../docs/superpowers/walkthroughs/2026-12-12-refactoring-struktur-folder-skripsi-walkthrough.md)
 - **Laporan Walkthrough Penyesuaian Struktur ala WMS (`report-latex`):** [2026-12-12-1957-penyesuaian-struktur-latex-ala-wms-walkthrough.md](../../docs/superpowers/walkthroughs/2026-12-12-1957-penyesuaian-struktur-latex-ala-wms-walkthrough.md)
 - **Laporan Walkthrough Migrasi Skripsi Aktif & Adopsi Setup WMS:** [2026-12-12-2200-migrasi-skripsi-aktif-dan-adopsi-wms-walkthrough.md](../../docs/superpowers/walkthroughs/2026-12-12-2200-migrasi-skripsi-aktif-dan-adopsi-wms-walkthrough.md)
 - **Laporan Walkthrough Pembersihan File & Rename Gambar:** [2026-12-12-2218-pembersihan-file-dan-rename-gambar-walkthrough.md](../../docs/superpowers/walkthroughs/2026-12-12-2218-pembersihan-file-dan-rename-gambar-walkthrough.md)
+- **Laporan Walkthrough Perbaikan Struktur Format & Caption:** [2026-12-13-1248-perbaikan-struktur-format-dan-caption-walkthrough.md](../../docs/superpowers/walkthroughs/2026-12-13-1248-perbaikan-struktur-format-dan-caption-walkthrough.md)
+- **Laporan Walkthrough Perbaikan Latar Belakang (Bahasa WMS & Sitasi):** [2026-12-13-1325-perbaikan-latar-belakang-bahasa-wms-dan-sitasi-walkthrough.md](../../docs/superpowers/walkthroughs/2026-12-13-1325-perbaikan-latar-belakang-bahasa-wms-dan-sitasi-walkthrough.md)
+- **Laporan Walkthrough Penambahan Fakta Data Bondowoso Bab 1:** [2026-12-13-1418-penambahan-fakta-data-bondowoso-bab1-walkthrough.md](../../docs/superpowers/walkthroughs/2026-12-13-1418-penambahan-fakta-data-bondowoso-bab1-walkthrough.md)
+- **Laporan Walkthrough Perbaikan Bab 2 (Bahasa, Sitasi, Alur, & Format):** [2026-12-14-1708-perbaikan-bab2-bahasa-sitasi-alur-dan-format-walkthrough.md](../../docs/superpowers/walkthroughs/2026-12-14-1708-perbaikan-bab2-bahasa-sitasi-alur-dan-format-walkthrough.md)
 
 ---
 
@@ -200,5 +208,32 @@ Jika membutuhkan detail operasional lebih mendalam, rujuk berkas-berkas berikut:
   1. Menghapus 29 gambar tidak terpakai di `gambar/` (10.846.621 bytes) serta berkas template/tutorial tak terpakai (`chapters/bab6-tutorial.tex`, `kode/`, `gambar/gambar-kucing.jpg`, `gambar/logo-uny.png`, `frontmatter/11-daftarsingkatan.tex`).
   2. Mengganti nama 15 file gambar (`image2`–`image16`) ke nama deskriptif singkat dan memperbarui path `\includegraphics` di berkas `.tex` terkait.
   3. Verifikasi build (`build-and-clean.ps1` + `build-docx.py`) sukses `exit code 0`: `main.pdf` (57 halaman) dan `main.docx` (3.762.096 bytes).
+
+### [2026-12-13] (Sesi 13) - Perbaikan Struktur Hierarki (1.5.0.1), Penomoran List, & Pembersihan Caption Pandoc
+- **Dokumen Terkait:** Rencana di [`2026-12-13-1248-perbaikan-struktur-format-dan-caption.md`](../../docs/superpowers/plans/2026-12-13-1248-perbaikan-struktur-format-dan-caption.md) dan walkthrough di [`2026-12-13-1248-perbaikan-struktur-format-dan-caption-walkthrough.md`](../../docs/superpowers/walkthroughs/2026-12-13-1248-perbaikan-struktur-format-dan-caption-walkthrough.md).
+- **Pekerjaan Selesai:**
+  1. Memperbaiki anomali `1.5.0.1` pada Batasan Masalah (`chapters/bab1-pendahuluan.tex`) menjadi `\item a.` di dalam `enumerate`.
+  2. Merapikan Subbab `3.3.6` (`chapters/bab3-metodologi.tex`), menghapus baris `.` nyasar, membersihkan 19 caption Pandoc, menyeragamkan `enumerate`, dan menerapkan `[H]` pada seluruh `figure`.
+  3. Verifikasi audit struktur (`0` anomali) serta build `main.pdf` (58 halaman) dan `main.docx` (3.761.352 bytes) sukses `exit code 0`.
+
+### [2026-12-13] (Sesi 14) - Perbaikan Latar Belakang (Bahasa WMS, Validitas Data, & Sitasi `my referensi.bib`)
+- **Dokumen Terkait:** Rencana di [`2026-12-13-1325-perbaikan-latar-belakang-bahasa-wms-dan-sitasi.md`](../../docs/superpowers/plans/2026-12-13-1325-perbaikan-latar-belakang-bahasa-wms-dan-sitasi.md) dan walkthrough di [`2026-12-13-1325-perbaikan-latar-belakang-bahasa-wms-dan-sitasi-walkthrough.md`](../../docs/superpowers/walkthroughs/2026-12-13-1325-perbaikan-latar-belakang-bahasa-wms-dan-sitasi-walkthrough.md).
+- **Pekerjaan Selesai:**
+  1. Memigrasikan 37 entri `my referensi.bib` ke `referensi.bib`, memperbarui `BadanPusatStatistik2025` (1 Des 2026, diakses 13 Des 2026, `60.207.101 ton`), serta membersihkan 23 kolom `abstract` agar `biber` berjalan bersih.
+  2. Mengaktifkan `\citep{...}` di seluruh Latar Belakang (`chapters/bab1-pendahuluan.tex`), menyelaraskan klaim 5 OPT BBPOPT vs Tungro Bondowoso, menambahkan cakupan data `2016--2025` (`23 kecamatan`), dan menerapkan bahasa vokasi WMS.
+  3. Verifikasi build (`build-and-clean.ps1` + `build-docx.py`) sukses `exit code 0`: `main.pdf` (59 halaman) dan `main.docx` (3.763.920 bytes).
+
+### [2026-12-13] (Sesi 15) - Penambahan Fakta Data Serangan OPT Bondowoso pada Latar Belakang Bab 1
+- **Dokumen Terkait:** Rencana di [`2026-12-13-1418-penambahan-fakta-data-bondowoso-bab1.md`](../../docs/superpowers/plans/2026-12-13-1418-penambahan-fakta-data-bondowoso-bab1.md) dan walkthrough di [`2026-12-13-1418-penambahan-fakta-data-bondowoso-bab1-walkthrough.md`](../../docs/superpowers/walkthroughs/2026-12-13-1418-penambahan-fakta-data-bondowoso-bab1-walkthrough.md).
+- **Pekerjaan Selesai:**
+  1. Menyisipkan fakta kuantitatif dari sheet `Data Serangan Rekap` (`data/Data Serangan.xlsx`) ke Paragraf 7 `chapters/bab1-pendahuluan.tex`: akumulasi 8.665,14 ha dari 5.266 kejadian pada 22 kecamatan terdampak (2016–2025), puncak 1.440,83 ha (2020), dominasi PBP/HDB/Blas, serta akumulasi tertinggi di Kecamatan Tenggarang (952,51 ha).
+  2. Verifikasi build (`build-and-clean.ps1` + `build-docx.py`) sukses `exit code 0`: `main.pdf` (59 halaman) dan `main.docx` (3.764.082 bytes).
+
+### [2026-12-14] (Sesi 16) - Perbaikan Bab 2 (Bahasa WMS, Sitasi BibLaTeX, Kejelasan Alur, & Format Tabel/Rumus)
+- **Dokumen Terkait:** Rencana di [`2026-12-14-1708-perbaikan-bab2-bahasa-sitasi-alur-dan-format.md`](../../docs/superpowers/plans/2026-12-14-1708-perbaikan-bab2-bahasa-sitasi-alur-dan-format.md) dan walkthrough di [`2026-12-14-1708-perbaikan-bab2-bahasa-sitasi-alur-dan-format-walkthrough.md`](../../docs/superpowers/walkthroughs/2026-12-14-1708-perbaikan-bab2-bahasa-sitasi-alur-dan-format-walkthrough.md).
+- **Pekerjaan Selesai:**
+  1. Menyatukan Subbab 2.7 & 2.8 menjadi satu subbab `\emph{Equal Interval Classification} (Kisaran Sama)` dan menambahkan paragraf penegas alur 2 output paralel di akhir Bab 2.
+  2. Mengaktifkan 27 sitasi `\citep`/`\citet` ke `referensi.bib`, mengonversi Tabel 2.1–2.5 ke `tabularx`, Tabel 2.6 ke `xltabular`, serta persamaan `2.11`–`2.14` ke `\begin{equation}`.
+  3. Memperbaiki sintaksis & diksi sesuai `humanizer-id-sintaksis` dan gaya vokasi WMS, lalu memverifikasi `build-and-clean.ps1` + `build-docx.py` sukses `exit code 0` (`main.pdf` 54 halaman, `main.docx` 3.765.234 bytes).
 
 ---

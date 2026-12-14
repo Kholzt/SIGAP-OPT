@@ -6,12 +6,29 @@ from sklearn.ensemble import RandomForestRegressor
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from app.core.climatology import ClimatologyEngine
-from app.core.forecaster import RecursiveForecaster
+from src.forecaster import ClimatologyEngine, RecursiveForecaster
+
+
+def test_climatology_baseline_save_load(tmp_path):
+    clim_path = str(tmp_path / "climatology.json")
+    df_cuaca = pd.DataFrame(
+        [
+            {"tahun": 2020, "bulan": 1, "kecamatan_id": 1, "curah_hujan": 100.0, "hari_hujan": 10},
+            {"tahun": 2021, "bulan": 1, "kecamatan_id": 1, "curah_hujan": 200.0, "hari_hujan": 20},
+        ]
+    )
+    engine = ClimatologyEngine(path=clim_path)
+    engine.fit(df_cuaca)
+    engine.save()
+
+    loaded = ClimatologyEngine(path=clim_path)
+    assert loaded.load() is True
+    ch, hh = loaded.get_weather_for(kecamatan_id=1, bulan=1)
+    assert ch == 150.0
+    assert hh == 15.0
 
 
 def test_recursive_forecasting_generates_six_months(tmp_path):
-    # Buat dummy model
     model = RandomForestRegressor(n_estimators=5, random_state=42)
     X = pd.DataFrame(
         [
@@ -41,7 +58,7 @@ def test_recursive_forecasting_generates_six_months(tmp_path):
     model_path = str(tmp_path / "model.joblib")
     joblib.dump(model, model_path)
 
-    climatology = ClimatologyEngine()
+    climatology = ClimatologyEngine(path=str(tmp_path / "clim.json"))
     climatology.fit(
         pd.DataFrame([{"kecamatan_id": 1, "bulan": m, "curah_hujan": 100.0, "hari_hujan": 10} for m in range(1, 13)])
     )
@@ -63,3 +80,8 @@ def test_recursive_forecasting_generates_six_months(tmp_path):
         assert "predicted_luas" in p
         assert "risk_category" in p
         assert p["risk_category"] in ["Aman", "Ringan", "Sedang", "Berat"]
+
+
+def test_equal_interval_classification():
+    cats = RecursiveForecaster.classify_equal_interval([0.0, 4.0, 8.0, 12.0])
+    assert cats == ["Aman", "Ringan", "Sedang", "Berat"]

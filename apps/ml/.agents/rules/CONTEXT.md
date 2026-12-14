@@ -37,32 +37,24 @@ trigger: always_on
 
 ```text
 apps/ml/
-├── app/
-│   ├── config/
-│   │   └── db.py               # Engine SQLAlchemy, SessionLocal, get_db()
-│   ├── core/                   # ENGINE KOMPUTASI INTI ML (Sesuai Bab 3)
-│   │   ├── __init__.py
-│   │   ├── preprocessor.py     # DataPreprocessor (agregasi, zero-clamping, 3 lag t-1, split temporal)
-│   │   ├── climatology.py      # ClimatologyEngine (baseline rata-rata cuaca historis WMO)
-│   │   ├── trainer.py          # ModelTrainer (RF training, GridSearch, evaluasi MAE/RMSE/R2, Joblib dump)
-│   │   └── forecaster.py       # RecursiveForecaster (inferensi 1-6 bulan + Equal Interval Classification)
-│   └── src/
-│       ├── models/
-│       │   └── opt_models.py   # SQLAlchemy ORM (Kecamatan, Opt, HistoriSerangan, CurahHujan, StatusEndemis, ModelMetadata)
-│       ├── services/
-│       │   └── opt_service.py  # Abstraksi query DB untuk histori serangan, curah hujan, & master data
-│       └── notebook/           # Notebook eksplorasi (formatdata.ipynb, testing.ipynb)
-├── saved_models/               # Lokasi file model terkompilasi (.joblib & model_metadata.json)
-├── tests/                      # Pytest automated test suite
-│   ├── test_api.py             # Pengujian endpoint REST API FastAPI
-│   ├── test_climatology.py     # Pengujian baseline klimatologis
-│   ├── test_forecaster.py      # Pengujian peramalan rekursif 6 bulan
-│   ├── test_opt_service.py     # Pengujian ORM CurahHujan & query service
-│   ├── test_preprocessor.py    # Pengujian feature matrix & lag features
-│   └── test_trainer.py         # Pengujian training & evaluasi metrik
-├── main.py                     # REST API FastAPI entrypoint
-├── Dockerfile                  # Containerization Python 3.12-slim
-└── requirements.txt            # Dependensi Python
+├── src/
+│   ├── __init__.py
+│   ├── db.py               # Koneksi MySQL & pd.read_sql (serangan, cuaca, lag awal)
+│   ├── preprocessor.py     # DataPreprocessor (agregasi, 7 fitur + lag t-1, TimeSeriesSplit)
+│   ├── trainer.py          # ModelTrainer (RF training, GridSearch, evaluasi MAE/RMSE/R2, Joblib dump)
+│   └── forecaster.py       # ClimatologyEngine (WMO baseline) + RecursiveForecaster (1-6 bulan + Equal Interval)
+├── notebooks/
+│   └── experiment.ipynb    # Notebook percobaan end-to-end menggunakan modul src/
+├── saved_models/           # random_forest.joblib, model_metadata.json, climatology.json
+├── tests/                  # Pytest automated test suite
+│   ├── test_api.py         # Pengujian endpoint REST API FastAPI
+│   ├── test_db.py          # Pengujian helper koneksi & query pd.read_sql
+│   ├── test_forecaster.py  # Pengujian klimatologi, peramalan rekursif 6 bulan, & Equal Interval
+│   ├── test_preprocessor.py# Pengujian feature matrix & lag features
+│   └── test_trainer.py     # Pengujian training & evaluasi metrik
+├── main.py                 # REST API FastAPI entrypoint
+├── Dockerfile              # Containerization Python 3.12-slim
+└── requirements.txt        # Dependensi Python
 ```
 
 ---
@@ -87,10 +79,9 @@ apps/ml/
    - **Cuaca Eksogen Masa Depan:** Menggunakan rata-rata klimatologis bulanan historis per kecamatan (*monthly climatological mean baseline*) yang dihitung oleh `ClimatologyEngine`.
 
 4. **Klasifikasi Risiko (*Equal Interval Classification*):**
-   - $\le 0.05$ ha $\rightarrow$ **Aman**
-   - $\le 5.0$ ha $\rightarrow$ **Ringan**
-   - $\le 15.0$ ha $\rightarrow$ **Sedang**
-   - $> 15.0$ ha $\rightarrow$ **Berat**
+   - Dinamis sesuai Persamaan 2.11 (`bab2-tinjauan-pustaka.tex`): $\text{Interval} = (\max - \min) / 4$ untuk 4 kelas (`Aman`, `Ringan`, `Sedang`, `Berat`).
+   - Fallback ambang batas tetap apabila $\max == \min$: $\le 0.05$ (**Aman**), $\le 5.0$ (**Ringan**), $\le 15.0$ (**Sedang**), $> 15.0$ (**Berat**).
+   - *Zero-threshold clamping*: nilai prediksi $< 0.01$ ha dibulatkan menjadi `0.0`.
 
 5. **Metrik Evaluasi Model:**
    - *Mean Absolute Error* (MAE)
@@ -104,26 +95,49 @@ apps/ml/
 | Method | Endpoint | Fungsi | Payload / Response |
 |---|---|---|---|
 | `GET` | `/` | Status API & koneksi DB | `{ status, database_connected }` |
-| `GET` | `/health` | Healthcheck monitoring | `{ status: healthy/degraded }` |
-| `GET` | `/api/histori` | Filter histori serangan dinamis | Query param: bulan, tahun, kecamatan, opt, limit, offset |
-| `GET` | `/api/master/kecamatan` | List master kecamatan | List ID & nama kecamatan |
-| `GET` | `/api/master/opt` | List master OPT | List ID & nama jenis OPT |
+| `GET` | `/health` | Healthcheck monitoring | `{ status: healthy }` (503 jika DB gagal) |
 | `POST` | `/api/ml/train` | Retraining model Random Forest | `{ tune_hyperparameters: bool, split_year: int }` |
 | `POST` | `/api/ml/forecast` | Eksekusi recursive forecasting 1-6 bulan | `{ kecamatan_id, opt_id, start_year, start_month, steps, initial_lag_serangan }` |
 | `GET` | `/api/ml/evaluation` | Ambil metrik performa model aktif | `{ trained: bool, data: { mae, rmse, r2, ... } }` |
-| `GET` | `/api/ml/climatology` | Ambil baseline cuaca klimatologis | `{ data: { [kec_bulan]: { curah_hujan, hari_hujan } } }` |
 
 ---
 
 ## 📑 6. Referensi Terkait
 
 - **PRD Modul ML:** [`PRD.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/ml/PRD.md)
-- **Implementation Plan Pipeline:** [`docs/superpowers/plans/2026-11-19-ml-forecasting-pipeline.md`](file:///d:/Projek/2026-07/SIGAP-TANI/docs/superpowers/plans/2026-11-19-ml-forecasting-pipeline.md)
-- **Naskah Metode Skripsi:** [`apps/Skripsi/naskah_latex/b3-bab3.tex`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/Skripsi/naskah_latex/b3-bab3.tex)
+- **Plan Penyederhanaan Struktur:** [`docs/superpowers/plans/2026-12-14-1745-simplify-ml-structure.md`](file:///d:/Projek/2026-07/SIGAP-TANI/docs/superpowers/plans/2026-12-14-1745-simplify-ml-structure.md)
+- **Plan Penyelarasan Riset Bab 3:** [`docs/superpowers/plans/2026-12-14-1920-ml-research-alignment.md`](file:///d:/Projek/2026-07/SIGAP-TANI/docs/superpowers/plans/2026-12-14-1920-ml-research-alignment.md)
+- **Walkthrough Penyederhanaan:** [`docs/superpowers/walkthroughs/2026-12-14-1745-simplify-ml-structure-walkthrough.md`](file:///d:/Projek/2026-07/SIGAP-TANI/docs/superpowers/walkthroughs/2026-12-14-1745-simplify-ml-structure-walkthrough.md)
+- **Naskah Tinjauan Pustaka Skripsi:** [`apps/Skripsi/chapters/bab2-tinjauan-pustaka.tex`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/Skripsi/chapters/bab2-tinjauan-pustaka.tex)
+- **Naskah Metode Skripsi:** [`apps/Skripsi/chapters/bab3-metodologi.tex`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/Skripsi/chapters/bab3-metodologi.tex)
 
 ---
 
 ## 📅 7. Log Aktivitas & Keputusan Teknis (Modul ML)
+
+### [2026-12-14] (Sesi 2) - Zero-Filling Kontinyu, Split 80:20 Otomatis, & Filter Opsional Forecast
+**Konteks Pekerjaan:**
+Menyelaraskan alur data preprocessing dan forecasting di `apps/ml` dengan tahapan penelitian Bab 3 (`bab3-metodologi.tex`) serta mendukung pemetaan GIS seluruh kecamatan.
+
+**Pekerjaan yang Telah Diselesaikan:**
+1. **Zero-Filling In-Memory Kontinyu (`src/preprocessor.py`):** Membuat grid `pd.period_range(min, max, freq='M')` × semua kecamatan × semua OPT, mengisi periode kosong dengan `0.0` sebelum join cuaca & `shift(1)`, serta fallback rata-rata historis per `(kecamatan_id, bulan)` jika ada bulan cuaca yang kosong.
+2. **Time Series Split 80:20 Otomatis (`src/preprocessor.py`):** Split berdasarkan urutan kronologis periode `(tahun, bulan)` unik (dengan opsi `split_year` manual).
+3. **Forecast Step-1 Cuaca Aktual & Filter Opsional (`src/db.py`, `src/forecaster.py`, `main.py`):** `kecamatan_id` dan `opt_id` bersifat opsional pada `/api/ml/forecast`; step 1 memakai cuaca aktual `t-1` dari DB (fallback klimatologi), step 2–6 memakai rata-rata klimatologis bulanan, dan hasil diklasifikasikan dengan Equal Interval $(\max - \min)/4$.
+
+---
+
+### [2026-12-14] - Penyederhanaan Struktur `apps/ml` & Sinkronisasi Knowledge Skripsi
+**Konteks Pekerjaan:**
+Menyederhanakan struktur folder bertumpuk (`app/core/` & `app/src/`) menjadi struktur datar 1-level (`src/`), mengalihkan pembacaan data langsung via `pd.read_sql()`, memfokuskan API hanya pada endpoint ML, serta menyelaraskan rumus Equal Interval, GridSearch, dan zero-threshold clamping sesuai `apps/Skripsi`.
+
+**Pekerjaan yang Telah Diselesaikan:**
+1. **Struktur Datar `src/`:** Membuat `src/db.py`, `src/preprocessor.py`, `src/trainer.py`, dan `src/forecaster.py` (gabungan `ClimatologyEngine` + `RecursiveForecaster` + `climatology.json`).
+2. **Penyelarasan Skripsi:** Memperbarui `param_grid` GridSearch (`[100, 200, 300]`, `[10, 20, None]`, `[2, 5, 10]`), *zero-threshold clamping* (`< 0.01 -> 0.0`), dan Equal Interval dinamis $(\max - \min)/4$.
+3. **API Minimalis (`main.py`):** Menghapus `/api/histori` dan `/api/master/*` (ditangani Laravel); menyisakan `/`, `/health`, `/api/ml/train`, `/api/ml/forecast`, `/api/ml/evaluation`.
+4. **Notebook & Cleanup:** Membuat `notebooks/experiment.ipynb` serta menghapus folder/file usang (`app/`, `test.py`, `data/`).
+5. **Verifikasi:** Seluruh test suite di `apps/ml/tests/` lulus 100%.
+
+---
 
 ### [2026-11-19] - Pembangunan Pipeline End-to-End Random Forest & REST API
 **Konteks Pekerjaan:**

@@ -12,7 +12,7 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import GridSearchCV, TimeSeriesSplit
 
-from app.core.preprocessor import DataPreprocessor
+from src.preprocessor import DataPreprocessor
 
 
 class ModelTrainer:
@@ -40,9 +40,9 @@ class ModelTrainer:
         if tune_hyperparameters:
             tscv = TimeSeriesSplit(n_splits=3)
             param_grid = {
-                "n_estimators": [100, 200],
+                "n_estimators": [100, 200, 300],
                 "max_depth": [10, 20, None],
-                "min_samples_split": [2, 5],
+                "min_samples_split": [2, 5, 10],
             }
             grid_search = GridSearchCV(
                 estimator=RandomForestRegressor(random_state=42, n_jobs=-1),
@@ -64,7 +64,6 @@ class ModelTrainer:
             model.fit(X_train, y_train)
             best_params = model.get_params()
 
-        # Evaluasi pada data uji
         if not test_df.empty:
             X_test = test_df[feature_cols]
             y_test = test_df[target_col]
@@ -75,7 +74,6 @@ class ModelTrainer:
         else:
             mae, rmse, r2 = 0.0, 0.0, 0.0
 
-        # Serialisasi model
         joblib.dump(model, self.model_path)
 
         metadata = {

@@ -4,7 +4,7 @@
 1.1 Entri Sitasi LaTeX: \cite{BPS_2025}
 1.2 Judul Lengkap: Produksi Tanaman Pangan Nasional (Ton)
 1.3 Penulis: Badan Pusat Statistik Republik Indonesia
-1.4 Publikasi / Penerbit: Publikasi Statistik Resmi BPS RI (2025)
+1.4 Publikasi / Penerbit: Publikasi Statistik Resmi BPS RI (1 Desember 2026, diakses 13 Desember 2026)
 1.5 Tautan Resmi / DOI: https://www.bps.go.id/id/statistics-table/2/MjM0NSMy/produksi-tanaman-pangan-nasional.html
 1.6 Berkas Sumber / Fisik: [Portal Resmi Badan Pusat Statistik RI (Tabel Statistik Produksi Tanaman Pangan)](https://www.bps.go.id/id/statistics-table/2/MjM0NSMy/produksi-tanaman-pangan-nasional.html)
 
@@ -33,8 +33,8 @@ Kutipan resmi dokumen statistik BPS RI.
 4.1 Lokasi Sitasi pada Bab Skripsi:
 a. Bab 1 Subbab 1.1 (Latar Belakang Penelitian, Paragraf 1).
 4.2 Kalimat Persis yang Tertulis pada Naskah Skripsi:
-1) "Pertanian merupakan sektor strategis yang memegang peranan penting dalam mendukung ketahanan pangan dan perekonomian nasional... di mana produksi padi nasional tercatat mencapai 53.980.101 ton gabah kering giling pada tahun 2024 (Badan Pusat Statistik, 2025)."
+1) "Berdasarkan data Badan Pusat Statistik (BPS), produksi padi nasional pada tahun 2025 mencapai 60.207.101 ton gabah kering giling \citep{BadanPusatStatistik2025}."
 4.3 Bagian Spesifik / Angka / Konsep yang Diambil dari Referensi:
-Angka riil produksi padi nasional tahun 2024 sebesar 53.980.101 ton gabah kering giling (GKG) yang dicantumkan persis pada paragraf pertama Latar Belakang.
+Angka riil produksi padi nasional tahun 2025 sebesar 60.207.101 ton gabah kering giling (GKG) sesuai rilis 1 Desember 2026 (diakses 13 Desember 2026) yang dicantumkan pada paragraf pertama Latar Belakang.
 4.4 Justifikasi Metodologis dan Kontribusi Konseptual bagi Skripsi:
 Dasar rujukan resmi angka makro ketahanan pangan nasional di Bab 1 untuk mempertegas urgensi pengamanan produksi padi dari ancaman ledakan OPT.

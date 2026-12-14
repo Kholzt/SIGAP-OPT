@@ -4,13 +4,12 @@ import pandas as pd
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from app.core.trainer import ModelTrainer
+from src.trainer import ModelTrainer
 
 
 def test_model_trainer_training_and_evaluation(tmp_path):
     trainer = ModelTrainer(model_dir=str(tmp_path))
 
-    # Mock dataset kecil (40 baris dengan 7 kolom prediktor + target)
     rows = []
     for i in range(40):
         rows.append(
