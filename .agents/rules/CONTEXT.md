@@ -8,18 +8,21 @@ Dokumen ini adalah **Single Source of Truth (SSOT)** mengenai arsitektur sistem,
 
 > [!IMPORTANT]
 > **FOKUS PENGEMBANGAN AKTIF (LOCKED FOCUS):**
-> Saat ini seluruh sesi dan setiap prompt **DIKUNCI DAN DIFOKUSKAN PENUH PADA DIREKTORI `apps/skripsi`** (Modul Naskah Skripsi Polije: LaTeX/XeLaTeX, Word DOCX via Pandoc, Manajemen Sitasi BibTeX APA 7th, dan Kepatuhan Buku Pedoman KTI Polije).
+> Saat ini seluruh sesi dan setiap prompt **DIKUNCI DAN DIFOKUSKAN PENUH PADA DIREKTORI `apps/ml`** (Machine Learning Service: Python FastAPI, Scikit-learn Random Forest, Recursive Forecasting 1–6 bulan).
+>
+> **ATURAN LOKASI KERJA & DOKUMEN ML (WAJIB):**
+> - Seluruh pembuatan file **plan** (`apps/ml/docs/superpowers/plans/`), **tech spec** (`apps/ml/docs/specs/`), **walkthrough** (`apps/ml/docs/superpowers/walkthroughs/`), file kode/notebook, serta **pencarian informasi** terkait ML **WAJIB** dilakukan dan disimpan **di dalam modul `apps/ml`** (bukan di root `docs/`).
+> - Rujukan metodologi penelitian diperbolehkan membaca dari `apps/Skripsi/chapters/` sebagai sumber kebenaran akademik.
 >
 > **PRINSIP ISOLASI KONTEKS MANDIRI (STRICT CONTEXT ISOLATION):**
 > Setiap sub-proyek dalam repositori ini memiliki file konteks terisolasi masing-masing (*Single Source of Truth* / SSOT) agar tidak saling tumpang tindih:
-> - **Naskah Skripsi Polije:** [`apps/skripsi/.agents/rules/CONTEXT.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/skripsi/.agents/rules/CONTEXT.md)
-> - **Aplikasi Web (Laravel/React):** [`apps/web/.agents/rules/CONTEXT.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/web/.agents/rules/CONTEXT.md)
 > - **Machine Learning Service (FastAPI):** [`apps/ml/.agents/rules/CONTEXT.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/ml/.agents/rules/CONTEXT.md)
+> - **Aplikasi Web (Laravel/React):** [`apps/web/.agents/rules/CONTEXT.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/web/.agents/rules/CONTEXT.md)
+> - **Naskah Skripsi Polije:** [`apps/skripsi/.agents/rules/CONTEXT.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/skripsi/.agents/rules/CONTEXT.md)
 >
 > **ATURAN WAJIB SETIAP SESI:**
-> 1. Saat bekerja di `apps/skripsi`, agen **HANYA** merujuk, mematuhi, dan memperbarui log di [`apps/skripsi/.agents/rules/CONTEXT.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/skripsi/.agents/rules/CONTEXT.md).
-> 2. **DILARANG KERAS** mencampuradukkan riwayat pengembangan web (`apps/web`) atau machine learning (`apps/ml`) ke dalam naskah skripsi selain sebagai objek/metode yang diteliti.
-> 3. Dokumen root ini hanya berfungsi sebagai indeks (*Hub Router*) dan tidak boleh mengaburkan aturan baku akademik yang berlaku di `apps/skripsi`.
+> 1. Saat bekerja di `apps/ml`, agen **HANYA** merujuk, mematuhi, dan memperbarui log di [`apps/ml/.agents/rules/CONTEXT.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/ml/.agents/rules/CONTEXT.md).
+> 2. Dokumen root ini hanya berfungsi sebagai indeks (*Hub Router*) dan penyimpan aturan lintas-modul.
 
 ---
 
@@ -103,27 +106,46 @@ Dokumen ini adalah **Single Source of Truth (SSOT)** mengenai arsitektur sistem,
   - Model Prediksi (`/model-prediksi`): Halaman UI analisis prediksi (saat ini masih mock-up/placeholder).
 
 ### 2. Machine Learning Service (`apps/ml`)
-- **Fokus & Konteks Khusus:** Seluruh dokumentasi teknis, aturan pemodelan 7 prediktor, pipeline recursive forecasting 6 bulan, spesifikasi REST API, dan log aktivitas ML diisolasi secara mandiri pada [`apps/ml/.agents/rules/CONTEXT.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/ml/.agents/rules/CONTEXT.md).
-- **Spesifikasi & Konsep:** Terdokumentasi lengkap di [`apps/ml/PRD.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/ml/PRD.md) dan rencana implementasi di [`docs/superpowers/plans/2026-11-19-ml-forecasting-pipeline.md`](file:///d:/Projek/2026-07/SIGAP-TANI/docs/superpowers/plans/2026-11-19-ml-forecasting-pipeline.md).
-- **Infrastruktur API:** FastAPI (`main.py`) dengan endpoint `/health`, `/api/histori`, `/api/master/kecamatan`, `/api/master/opt`, `/api/master/summary`, `/api/ml/train`, `/api/ml/forecast`, `/api/ml/evaluation`, dan `/api/ml/climatology`.
-- **Database & ORM:** SQLAlchemy (`opt_models.py` & `db.py`) terhubung ke tabel MySQL (`kecamatan`, `opt`, `histori_serangan`, `curah_hujan`, `status_endemis`, `model_metadata`).
-- **Core Engine:** Preprocessing gabungan OPT + cuaca (`preprocessor.py`), baseline klimatologis bulanan WMO (`climatology.py`), Random Forest training & evaluasi (`trainer.py`), serta recursive forecaster 6 bulan & Equal Interval Classification (`forecaster.py`).
-- **Test Suite:** 12 unit & integration test di `apps/ml/tests/` (100% lulus).
+- **Fokus & Konteks Khusus:** Seluruh dokumentasi teknis, aturan pemodelan 7 prediktor, pipeline recursive forecasting 6 bulan, spesifikasi REST API, status progress, dan log aktivitas ML diisolasi secara mandiri pada [`apps/ml/.agents/rules/CONTEXT.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/ml/.agents/rules/CONTEXT.md).
+- **Infrastruktur API:** FastAPI (`main.py`) dengan endpoint `/`, `/health`, `/api/ml/train`, `/api/ml/forecast` (filter opsional `kecamatan_id` & `opt_id`), dan `/api/ml/evaluation`.
+- **Database Access (`src/db.py`):** Pembacaan langsung ke MySQL via `pd.read_sql()` (`histori_serangan`, `curah_hujan`, `kecamatan`, `opt`).
+- **Core Engine (`src/`):** `preprocessor.py` (*in-memory zero-filling* `pd.period_range`, join cuaca + fallback historis, split 80:20 otomatis), `trainer.py` (Random Forest + GridSearch + MAE/RMSE/$R^2$), `forecaster.py` (`ClimatologyEngine` + recursive 1–6 bulan + *zero-threshold clamping* + Equal Interval $(\max - \min)/4$).
+- **Notebook & Test Suite:** `notebooks/experiment.ipynb` dan 12 unit/API test di `apps/ml/tests/` (100% lulus).
 
 ### 3. Automated Testing (`apps/auto-testing`)
 - E2E Testing suite menggunakan Playwright menargetkan `http://localhost:8000`.
 - Skenario pengujian stabil: Autentikasi (`auth.spec.ts`) dan Master Data Kecamatan (`kecamatan.spec.ts`).
 
-### 4. Modul Naskah Skripsi LaTeX Polije (`apps/skripsi`)
-- **Fokus & Konteks Khusus:** Dokumentasi, aturan baku, dan log aktivitas lengkap diisolasi pada [`apps/skripsi/.agents/rules/CONTEXT.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/skripsi/.agents/rules/CONTEXT.md) dan panduan operasional di [`apps/skripsi/WALKTHROUGH.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/skripsi/WALKTHROUGH.md).
-- **Format & Tipografi:** Berbasis XeLaTeX (Times New Roman 12pt, margin 4-4-3-3 cm, spasi 1.5, penomoran berjenjang tanpa tanda titik/bullet/dash sesuai standar Buku Pedoman KTI Polije).
-- **Otomatisasi Kompilasi:** Script `scripts/build_docs.py` / `build_docs.ps1` menghasilkan `laporan.pdf` (XeLaTeX) dan dokumen Word `arsip_word/[1] Revisi Aktif.docx` (Pandoc + template resmi Polije + sitasi APA 7th ed. dengan internal hyperlink).
-- **Struktur Modular:** Bab 1 s.d. Bab 5 dipisah menjadi `b1-bab1.tex` s.d. `b5-bab5.tex` dengan master file `laporan.tex` dan parameter terpusat di `a0-identitas.tex`.
-- **Rencana & Walkthrough Aktif:** Rencana revisi KTI dan pemetaan 27 referensi jurnal tersimpan di `apps/skripsi/docs/superpowers/plans/`.
+### 4. Modul Naskah Skripsi LaTeX Polije (`apps/Skripsi`)
+- **Fokus & Konteks Khusus:** Dokumentasi, aturan baku, dan log aktivitas lengkap diisolasi pada [`apps/Skripsi/.agents/rules/CONTEXT.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/Skripsi/.agents/rules/CONTEXT.md) dan panduan operasional di [`apps/Skripsi/WALKTHROUGH.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/Skripsi/WALKTHROUGH.md).
+- **Format & Tipografi (Adopsi Setup WMS + KTI Polije):** Berbasis XeLaTeX (`fontspec`, Times New Roman 12pt, margin 4-4-3-3 cm, spasi 1.5, penomoran berjenjang tanpa bullet/dash, `tabularx` / `xltabular`, `biblatex + biber` `authoryear` dengan `natbib=true`, gaya bahasa vokasi WMS + `humanizer-id-sintaksis`).
+- **Otomatisasi Kompilasi:** `scripts/build-and-clean.ps1` (`xelatex` + `biber` + auto-clean $\to$ `main.pdf` & `arsip_word/[1] Revisi Aktif.pdf`), `scripts/build-docx.py` (Pandoc + `TEMPLATE.docx` $\to$ `main.docx` & `arsip_word/[1] Revisi Aktif.docx`), dan `scripts/watch-clean.js` (terintegrasi `.vscode/tasks.json` & `settings.json`).
+- **Struktur Modular:** `main.tex`, `referensi.bib` (37 entri Mendeley bersih tanpa `abstract`), `config/` (`macros.tex`, `preamble.tex`, `hyphenate.tex`), `frontmatter/` (`01` s.d. `10`), `chapters/` (`bab1-pendahuluan.tex` s.d. `bab5-kesimpulan-dan-saran.tex`), `backmatter/` (`daftar-pustaka.tex`, `lampiran.tex`), `gambar/` (bernama deskriptif), dan `referensi/`.
+- **Rencana & Walkthrough Aktif:** Tersimpan dengan stempel waktu `YYYY-MM-DD-HHMM-*` di `apps/Skripsi/docs/superpowers/` (khusus dokumen performatan, struktur, dan perbaikan terkini Bab 1 & Bab 2).
 
 ---
 
 ## 📅 Log Aktivitas & Keputusan Teknis
+
+### [2026-12-14] (Sesi 17) - Penyederhanaan Struktur `apps/ml`, Penyelarasan Riset Skripsi, & Tech Spec Modular
+- **Ringkasan Pekerjaan:**
+  1. Menyederhanakan struktur `apps/ml` ke 1-level `src/` (`db.py`, `preprocessor.py`, `trainer.py`, `forecaster.py`), `notebooks/experiment.ipynb`, dan API minimalis (`main.py`).
+  2. Menyelaraskan preprocessing & forecasting dengan Bab 3 skripsi (*in-memory zero-filling* `pd.period_range`, join cuaca + fallback historis, split 80:20 otomatis, filter opsional `kecamatan_id`/`opt_id`, step-1 cuaca aktual `t-1`, dan Equal Interval $(\max - \min)/4$).
+  3. Menyusun tech spec modular di `apps/ml/docs/specs/` (`00-overview` s.d. `04-api-dan-pengujian`) serta memindahkan plan & walkthrough ML ke `apps/ml/docs/superpowers/`.
+  4. Mengunci aturan di `CONTEXT.md` utama bahwa seluruh plan, spec, file, dan pencarian informasi ML wajib berada di dalam `apps/ml`.
+  5. Verifikasi: `pytest apps/ml/tests/ -v` lulus 12/12.
+
+---
+
+### [2026-12-12 s.d. 2026-12-14] (Sesi 11–16) - Refactoring ala WMS, Migrasi `Skripsi Aktif`, Merge Git Monorepo, & Refaktor Bab 1–2
+- **Ringkasan Pekerjaan:**
+  1. Menyelaraskan struktur `apps/Skripsi` dengan `report-latex` WMS (`main.tex`, `config/`, `frontmatter/`, `chapters/`, `backmatter/`, `gambar/`, `referensi.bib`), mengadopsi `biblatex + biber`, `build-and-clean.ps1`, `build-docx.py`, `watch-clean.js`, serta `.vscode/settings.json` & `tasks.json`.
+  2. Mengganti isi Bab 1–3 dari `Skripsi Aktif - Prediksi  6 Bulan.docx`, membersihkan 29 gambar tak terpakai + berkas template lama, dan menamai ulang 15 gambar secara deskriptif.
+  3. Menggabungkan `apps/Skripsi` ke monorepo `SIGAP-OPT.git` pada branch baru `feat/monorepo-web-ml-skripsi` (`0e0724f`).
+  4. Memigrasikan 37 entri `my referensi.bib` ke `referensi.bib`, memperbarui `BadanPusatStatistik2025` (`60.207.101 ton`), menyisipkan fakta `Data Serangan Rekap` (2016–2025, `8.665,14 ha`, `5.266 kejadian`, `22 kecamatan`, `Tenggarang 952,51 ha`) ke Bab 1, serta merefaktor penuh Bab 2 (Subbab 2.7–2.8, 27 sitasi `\citep`/`\citet`, `tabularx` & `xltabular`, `\tag{2.11}`–`\tag{2.14}`, `humanizer-id-sintaksis`).
+  5. Menyimpan template & aturan WMS secara global sebagai skill [`polije-latex-template`](file:///C:/Users/Muhammad%20Nor%20Kholit/.gemini/config/skills/polije-latex-template/SKILL.md) dan knowledge di Obsidian Vault (`Projects/SIGAP-TANI/Skripsi-Module-Knowledge.md`).
+
+---
 
 ### [2026-11-19] (Sesi 10) - Standardisasi Tabel Full Width, Caption Rata Kiri, Eliminasi Caption Ganda, dan Penataan Bebas Ruang Kosong
 **Konteks Pekerjaan:**

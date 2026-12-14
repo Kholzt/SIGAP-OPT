@@ -96,8 +96,8 @@ apps/ml/
 |---|---|---|---|
 | `GET` | `/` | Status API & koneksi DB | `{ status, database_connected }` |
 | `GET` | `/health` | Healthcheck monitoring | `{ status: healthy }` (503 jika DB gagal) |
-| `POST` | `/api/ml/train` | Retraining model Random Forest | `{ tune_hyperparameters: bool, split_year: int }` |
-| `POST` | `/api/ml/forecast` | Eksekusi recursive forecasting 1-6 bulan | `{ kecamatan_id, opt_id, start_year, start_month, steps, initial_lag_serangan }` |
+| `POST` | `/api/ml/train` | Retraining model Random Forest | `{ tune_hyperparameters: bool, split_year: Optional[int] }` |
+| `POST` | `/api/ml/forecast` | Eksekusi recursive forecasting 1-6 bulan | `{ kecamatan_id?: int, opt_id?: int, start_year, start_month, steps, initial_lag_serangan? }` |
 | `GET` | `/api/ml/evaluation` | Ambil metrik performa model aktif | `{ trained: bool, data: { mae, rmse, r2, ... } }` |
 
 ---
@@ -105,11 +105,22 @@ apps/ml/
 ## 📑 6. Referensi Terkait
 
 - **PRD Modul ML:** [`PRD.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/ml/PRD.md)
-- **Plan Penyederhanaan Struktur:** [`docs/superpowers/plans/2026-12-14-1745-simplify-ml-structure.md`](file:///d:/Projek/2026-07/SIGAP-TANI/docs/superpowers/plans/2026-12-14-1745-simplify-ml-structure.md)
-- **Plan Penyelarasan Riset Bab 3:** [`docs/superpowers/plans/2026-12-14-1920-ml-research-alignment.md`](file:///d:/Projek/2026-07/SIGAP-TANI/docs/superpowers/plans/2026-12-14-1920-ml-research-alignment.md)
-- **Walkthrough Penyederhanaan:** [`docs/superpowers/walkthroughs/2026-12-14-1745-simplify-ml-structure-walkthrough.md`](file:///d:/Projek/2026-07/SIGAP-TANI/docs/superpowers/walkthroughs/2026-12-14-1745-simplify-ml-structure-walkthrough.md)
+- **Tech Spec Modular ML (`apps/ml/docs/specs/`):** [`00-overview.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/ml/docs/specs/00-overview.md) (dipecah menjadi `01-data-dan-preprocessing`, `02-training-dan-evaluasi`, `03-forecasting-dan-klasifikasi`, `04-api-dan-pengujian`)
+- **Plan Penyederhanaan Struktur:** [`apps/ml/docs/superpowers/plans/2026-12-14-1745-simplify-ml-structure.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/ml/docs/superpowers/plans/2026-12-14-1745-simplify-ml-structure.md)
+- **Plan Penyelarasan Riset Bab 3:** [`apps/ml/docs/superpowers/plans/2026-12-14-1920-ml-research-alignment.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/ml/docs/superpowers/plans/2026-12-14-1920-ml-research-alignment.md)
+- **Walkthrough Penyederhanaan:** [`apps/ml/docs/superpowers/walkthroughs/2026-12-14-1745-simplify-ml-structure-walkthrough.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/ml/docs/superpowers/walkthroughs/2026-12-14-1745-simplify-ml-structure-walkthrough.md)
 - **Naskah Tinjauan Pustaka Skripsi:** [`apps/Skripsi/chapters/bab2-tinjauan-pustaka.tex`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/Skripsi/chapters/bab2-tinjauan-pustaka.tex)
 - **Naskah Metode Skripsi:** [`apps/Skripsi/chapters/bab3-metodologi.tex`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/Skripsi/chapters/bab3-metodologi.tex)
+
+---
+
+## 📊 Status Progress Terkini (`apps/ml`)
+
+- **Selesai (Kode & Unit Test):** Struktur datar `src/` (`db.py`, `preprocessor.py`, `trainer.py`, `forecaster.py`), API FastAPI (`main.py`), notebook `notebooks/experiment.ipynb`, dan **12/12 unit & API test** lulus (`pytest apps/ml/tests/ -v` dengan mock DB untuk endpoint API).
+- **Belum Dijalankan:**
+  1. Training model terhadap data asli MySQL (`saved_models/random_forest.joblib`, `model_metadata.json`, dan `climatology.json` belum digenerate).
+  2. Pengambilan metrik evaluasi nyata (`MAE`, `RMSE`, `R²`) untuk Bab 4 skripsi.
+  3. Integrasi HTTP dari `apps/web` (`ModelPrediksiController.php` & `ModelPrediksi.jsx`) ke `http://ml:8001/api/ml/forecast`.
 
 ---
 
