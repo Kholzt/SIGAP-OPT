@@ -14,8 +14,9 @@ Python membaca langsung dari MySQL bersama menggunakan SQLAlchemy `engine` + `pd
 
 1. **Agregasi:** `SUM(jumlah_serangan)` per `(tahun, bulan, kecamatan_id, opt_id)`.
 2. **Zero-Filling In-Memory:**
-   - Bentuk grid kontinyu `pd.period_range(min_ym, max_ym, freq='M')` × semua `kecamatan_id` × semua `opt_id`.
+   - Bentuk grid kontinyu `pd.period_range(min_ym, max_ym, freq='M')` × `kecamatan_id` unik × `opt_id` unik yang ada di `df_opt`.
    - Isi bulan tanpa serangan dengan `0.0` (tanpa menulis data dummy ke MySQL).
+   - *Catatan batas (`ponytail:`):* Grid memakai ID unik dari `df_opt`; jika nanti ada kecamatan/OPT baru yang 0 baris di `histori_serangan`, kirim daftar dari `load_master_ids()` ke `build_feature_matrix`.
 3. **Join Cuaca:**
    - `LEFT JOIN` dengan `curah_hujan` berdasarkan `(tahun, bulan, kecamatan_id)`.
    - Jika ada bulan cuaca kosong (`NaN`), fallback ke rata-rata historis `(kecamatan_id, bulan)` (lalu `0.0` bila belum ada).

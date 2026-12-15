@@ -7,6 +7,12 @@ trigger: always_on
 > [!IMPORTANT]
 > **FOKUS AKTIF MODUL ML (LOCKED SCOPE):**
 > Dokumen ini adalah **Single Source of Truth (SSOT)** yang terisolasi khusus untuk modul **Machine Learning Forecasting Service (`apps/ml`)**. Seluruh perancangan fitur ML, pemrosesan data, pemodelan Random Forest, recursive forecasting 1–6 bulan, kalkulasi cuaca klimatologis, pengujian pytest, dan endpoint REST API FastAPI wajib berpusat dan mematuhi dokumen ini.
+>
+> **ATURAN PENJELASAN TRAINING (WAJIB):**
+> Setiap kali membuat atau memodifikasi proses/konfigurasi *training* model, agen **WAJIB** memberikan penjelasan detail mengenai:
+> 1. **Fungsi** setiap komponen, parameter, atau transformasi yang dipakai.
+> 2. **Pengaruhnya** terhadap hasil/metrik model.
+> 3. **Akibat jika tidak digunakan** (beserta perbandingan dampak nyatanya).
 
 ---
 
@@ -104,7 +110,7 @@ apps/ml/
 
 ## 📑 6. Referensi Terkait
 
-- **PRD Modul ML:** [`PRD.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/ml/PRD.md)
+- **Hasil Evaluasi Nyata (Bahan Bab 4):** [`apps/ml/docs/hasil-evaluasi-bab4.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/ml/docs/hasil-evaluasi-bab4.md)
 - **Tech Spec Modular ML (`apps/ml/docs/specs/`):** [`00-overview.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/ml/docs/specs/00-overview.md) (dipecah menjadi `01-data-dan-preprocessing`, `02-training-dan-evaluasi`, `03-forecasting-dan-klasifikasi`, `04-api-dan-pengujian`)
 - **Plan Penyederhanaan Struktur:** [`apps/ml/docs/superpowers/plans/2026-12-14-1745-simplify-ml-structure.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/ml/docs/superpowers/plans/2026-12-14-1745-simplify-ml-structure.md)
 - **Plan Penyelarasan Riset Bab 3:** [`apps/ml/docs/superpowers/plans/2026-12-14-1920-ml-research-alignment.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/ml/docs/superpowers/plans/2026-12-14-1920-ml-research-alignment.md)
@@ -116,11 +122,9 @@ apps/ml/
 
 ## 📊 Status Progress Terkini (`apps/ml`)
 
-- **Selesai (Kode & Unit Test):** Struktur datar `src/` (`db.py`, `preprocessor.py`, `trainer.py`, `forecaster.py`), API FastAPI (`main.py`), notebook `notebooks/experiment.ipynb`, dan **12/12 unit & API test** lulus (`pytest apps/ml/tests/ -v` dengan mock DB untuk endpoint API).
+- **Selesai (Kode, Unit Test, & Training Data Asli):** Struktur datar `src/` (`db.py`, `preprocessor.py`, `trainer.py`, `forecaster.py`), API FastAPI (`main.py`), notebook `notebooks/experiment.ipynb`, **16/16 unit & API test** lulus (`pytest apps/ml/tests/ -v`), model terlatih di `saved_models/`, dan hasil metrik Bab 4 (`MAE=0.3228`, `RMSE=0.5825`, `R²=0.1400`) tercatat di [`hasil-evaluasi-bab4.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/ml/docs/hasil-evaluasi-bab4.md).
 - **Belum Dijalankan:**
-  1. Training model terhadap data asli MySQL (`saved_models/random_forest.joblib`, `model_metadata.json`, dan `climatology.json` belum digenerate).
-  2. Pengambilan metrik evaluasi nyata (`MAE`, `RMSE`, `R²`) untuk Bab 4 skripsi.
-  3. Integrasi HTTP dari `apps/web` (`ModelPrediksiController.php` & `ModelPrediksi.jsx`) ke `http://ml:8001/api/ml/forecast`.
+  1. Integrasi HTTP dari `apps/web` (`ModelPrediksiController.php` & `ModelPrediksi.jsx`) ke `http://ml:8001/api/ml/forecast`.
 
 ---
 

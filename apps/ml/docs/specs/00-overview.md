@@ -27,3 +27,9 @@
 2. [`02-training-dan-evaluasi.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/ml/docs/specs/02-training-dan-evaluasi.md) — `src/trainer.py`
 3. [`03-forecasting-dan-klasifikasi.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/ml/docs/specs/03-forecasting-dan-klasifikasi.md) — `src/forecaster.py`
 4. [`04-api-dan-pengujian.md`](file:///d:/Projek/2026-07/SIGAP-TANI/apps/ml/docs/specs/04-api-dan-pengujian.md) — `main.py` & `tests/`
+
+## Batasan YAGNI (Sengaja Dilewati)
+- **Tanpa antrean async (Celery/Redis):** `/api/ml/train` & `/api/ml/forecast` sinkron; cukup untuk skala 23 kecamatan × 6 OPT.
+- **Tanpa auth internal:** Port `8001` diakses lokal oleh Laravel (`apps/web`) di jaringan Docker `sigap-tani`.
+- **Tanpa tulis balik DB:** ML hanya *read-only* ke MySQL (`histori_serangan`, `curah_hujan`, `kecamatan`, `opt`); hasil prediksi dikembalikan via JSON.
+- **Tanpa fitur tambahan:** Hanya 7 prediktor (`lag` $t-1$ saja, tanpa *rolling mean* atau *sin/cos* bulan) sesuai Bab 3 skripsi.

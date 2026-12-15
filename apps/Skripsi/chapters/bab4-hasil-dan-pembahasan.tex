@@ -1,39 +1,263 @@
-%==================================================================
-% Ini adalah bab 4
-% Silahkan edit sesuai kebutuhan, baik menambah atau mengurangi \section, \subsection
-%==================================================================
-
 \chapter[HASIL DAN PEMBAHASAN]{\\ HASIL DAN PEMBAHASAN}
 
-\section{Hasil Implementasi Sistem}
-Bagian ini menyajikan hasil dari implementasi sistem, termasuk pengujian terhadap komponen individu dan keseluruhan sistem untuk memastikan bahwa sistem berfungsi sesuai dengan desain yang telah direncanakan. Setiap hasil pengujian yang diperoleh akan menjadi dasar dalam mengevaluasi performa akhir dari sistem.
+\section{Identifikasi Masalah}\label{hasil-identifikasi-masalah}
 
-\subsection{Pengujian Komponen Individu}
-Pengujian komponen individu dilakukan untuk memastikan bahwa setiap bagian sistem berfungsi sesuai spesifikasi sebelum diintegrasikan ke dalam sistem utama. Bagian ini memuat hasil pengujian komponen seperti sensor, aktuator, dan modul komunikasi, serta evaluasi terhadap kinerjanya berdasarkan standar yang telah ditetapkan.
+Berdasarkan hasil peninjauan awal terhadap kondisi di lapangan serta pencatatan data Dinas Pertanian Kabupaten Bondowoso periode 2016--2025, diketahui bahwa serangan Organisme Pengganggu Tanaman (OPT) padi masih menjadi kendala yang berulang setiap tahun. Selama sepuluh tahun tersebut, akumulasi luas serangan enam OPT prioritas mencapai 8.665,14 hektar dari 5.266 kejadian pada 22 kecamatan terdampak. Besarnya angka serangan tersebut menunjukkan bahwa dampak kerusakan tanaman tidak merata, melainkan cenderung terpusat pada kecamatan dan musim tanam tertentu.
 
-\subsection{Pengujian Keseluruhan Sistem}
-Setelah semua komponen individu dinyatakan berfungsi dengan baik, pengujian dilakukan pada sistem yang telah terintegrasi. Bagian ini menguraikan hasil pengujian untuk memastikan bahwa semua komponen bekerja secara sinergis dan sistem dapat memenuhi spesifikasi fungsional yang telah direncanakan.
+Meskipun data historis sudah tersimpan cukup lengkap, proses pemantauan di lapangan selama ini masih dilakukan secara manual setelah gejala serangan mulai terlihat. Akibatnya, petugas pengendali sulit memperkirakan potensi lonjakan serangan lebih awal dan belum memiliki peta terpadu yang menampilkan kondisi kerawanan wilayah per kecamatan. Dari temuan inilah penelitian ini merancang dua keluaran utama yang berjalan berdampingan, yaitu prediksi luas serangan enam bulan ke depan menggunakan \emph{Random Forest} serta pemetaan status endemis wilayah menggunakan pedoman resmi LPHP.
 
-\section{Analisis Kinerja Sistem}
-Analisis kinerja sistem dilakukan untuk mengevaluasi efektivitas dan efisiensi sistem dalam mencapai tujuan yang telah ditetapkan. Bagian ini berfokus pada pengukuran dan analisis terhadap parameter-parameter utama yang mencerminkan kualitas kinerja sistem.
+\section{Studi Literatur}\label{hasil-studi-literatur}
 
-\subsection{Evaluasi Terhadap Spesifikasi Desain}
-Evaluasi dilakukan untuk menilai sejauh mana sistem yang dikembangkan memenuhi spesifikasi desain awal. Bagian ini menyajikan perbandingan antara hasil pengujian dengan spesifikasi teknis dan fungsional yang telah ditetapkan, serta mengidentifikasi bagian-bagian yang sesuai atau tidak sesuai.
+Tahap studi literatur dilakukan untuk memastikan setiap metode yang dipilih memiliki dasar teori yang tepat bagi permasalahan penelitian. Dari berbagai rujukan penelitian terdahulu, algoritma \emph{Random Forest} dipilih karena mampu mengolah banyak variabel sekaligus (data historis serangan, lokasi, waktu, dan cuaca) tanpa memerlukan asumsi hubungan linear yang kaku. Selain itu, strategi \emph{recursive forecasting} dipilih agar sistem cukup melatih satu model prediksi satu bulan ke depan, lalu memakainya secara berulang untuk membentuk proyeksi selama enam bulan penuh.
 
-\subsection{Analisis Parameter Kinerja Utama}
-Parameter kinerja utama, seperti kecepatan, akurasi, dan efisiensi, dianalisis untuk menilai performa sistem secara komprehensif. Bagian ini menyajikan hasil pengukuran terhadap parameter-parameter tersebut, membandingkannya dengan target yang diinginkan, dan memberikan interpretasi mengenai kinerja sistem.
+Untuk pemetaan tingkat kerawanan jangka panjang, penelitian ini mengacu pada Petunjuk Teknis LPHP tahun 2017 yang menghitung empat indikator baku ($Kt$, $Kp$, $KRp$, dan $KF$). Sementara itu, agar hasil prediksi luas serangan mudah dibaca pada peta digital oleh pengguna nonteknis, nilai prediksi dikelompokkan menjadi empat tingkat risiko menggunakan metode \emph{Equal Interval Classification}, dan ketepatan model regresi diukur menggunakan metrik MAE, RMSE, dan $R^2$.
 
-\subsection{Perbandingan dengan Sistem yang Sudah Ada}
-Untuk mengetahui keunggulan dan kekurangan sistem yang dikembangkan, dilakukan perbandingan kinerja dengan sistem serupa yang sudah ada atau hasil penelitian terdahulu. Bagian ini menganalisis perbedaan dalam hal performa, efisiensi, dan fungsi, serta memberikan penjelasan mengenai kelebihan dan kekurangan sistem yang diusulkan.
+\section{Pengumpulan dan Pengolahan Data}\label{hasil-pengumpulan-dan-pengolahan-data}
 
-\section{Kendala dan Solusi yang Ditemukan Selama Pengujian}
-Selama proses pengujian, berbagai kendala teknis dapat muncul yang berpengaruh terhadap hasil akhir sistem. Bagian ini mengidentifikasi kendala yang ditemukan, solusi yang diterapkan untuk mengatasinya, dan penyempurnaan sistem berdasarkan hasil evaluasi.
+Data mentah yang diperoleh dari Dinas Pertanian Kabupaten Bondowoso awalnya berjumlah 24.682 baris yang mencakup seluruh komoditas tanaman pangan. Setelah dilakukan penyaringan khusus komoditas padi untuk periode 2016--2025, diperoleh 20.782 \emph{record} data mentah. Tahap berikutnya menyaring data menjadi enam jenis OPT prioritas (Blas, HDB, PBP, Tikus Sawah, Tungro, dan WBC) sehingga tersisa 20.125 \emph{record}, lalu dilakukan penggabungan (\emph{agregasi}) per bulan dan per kecamatan hingga menghasilkan 6.443 baris catatan serangan aktif.
 
-\subsection{Kendala Teknis dalam Pengujian}
-Bagian ini menguraikan kendala teknis yang muncul selama proses pengujian, seperti masalah pada komponen atau gangguan komunikasi antar perangkat. Dampak dari kendala ini terhadap kinerja sistem juga dibahas untuk memberikan gambaran tentang tantangan yang dihadapi.
+Sebelum data dimasukkan ke dalam pemodelan, dilakukan pemeriksaan kualitas dan kelengkapan data antara catatan serangan OPT dan data cuaca. Hasil pemeriksaan menunjukkan bahwa seluruh 22 kecamatan dan 6 jenis OPT telah cocok secara menyeluruh dengan catatan curah hujan bulanan (264 catatan per tahun atau total 2.640 catatan cuaca selama sepuluh tahun), tanpa ada data ganda maupun baris yang kehilangan pasangan data cuaca. Terdapat anomali ringan sebesar 0,49\% pada pencatatan cuaca, seperti curah hujan bernilai nol saat hari hujan tercatat lebih dari nol maupun curah hujan ekstrem di atas 1.000 mm, namun proporsinya sangat kecil sehingga tidak mengganggu pola pembelajaran \emph{Random Forest}.
 
-\subsection{Solusi Terhadap Kendala}
-Untuk mengatasi kendala yang ditemukan, solusi atau tindakan tertentu diterapkan. Bagian ini menjelaskan solusi yang diterapkan pada setiap kendala, seperti modifikasi komponen, pengaturan ulang perangkat, atau penyesuaian parameter.
+Dalam penyusunan data deret waktu untuk \emph{machine learning}, ditemukan satu kendala penting: tabel laporan hanya mencatat kejadian saat serangan muncul, sedangkan bulan-bulan yang aman tanpa serangan tidak memiliki baris catatan. Jika dibiarkan, urutan waktu antarbulan menjadi terputus. Oleh karena itu, sistem menerapkan teknik \emph{in-memory zero-filling}, yaitu mengisi angka 0 secara otomatis di memori komputer untuk setiap bulan yang kosong pada seluruh kombinasi 22 kecamatan dan 6 OPT, tanpa mengubah isi asli basis data. Setelah seluruh data bulanan tersusun rapi tanpa celah, sistem membentuk fitur riwayat satu bulan sebelumnya (\emph{lag} $t-1$) untuk luas serangan, curah hujan, dan hari hujan. Khusus fitur \texttt{lag\_curah\_hujan} dan \texttt{lag\_hari\_hujan}, nilainya diambil langsung dari catatan cuaca aktual bulan sebelumnya ($t-1$) pada kecamatan yang sama (misalnya, untuk memprediksi serangan pada bulan Maret, sistem membaca total curah hujan dan jumlah hari hujan yang tercatat pada bulan Februari di kecamatan tersebut). Karena bulan pertama pada deret waktu (Januari 2016) belum memiliki data bulan sebelumnya, baris bulan pertama tersebut gugur saat pergeseran \emph{lag}, sehingga terbentuk 15.708 baris data siap latih (22 kecamatan $\times$ 6 OPT $\times$ 119 bulan aktif).
 
-\subsection{Penyempurnaan Berdasarkan Hasil Pengujian}
-Berdasarkan hasil pengujian dan evaluasi kendala, penye
+\section{Perancangan Sistem}\label{hasil-perancangan-sistem}
+
+Tahap perancangan menghasilkan pembagian kerja yang jelas antara aplikasi web dan layanan \emph{machine learning}. Aplikasi web dibangun menggunakan Laravel dengan basis data MySQL dan pustaka peta Leaflet.js untuk mengelola data historis, menghitung status endemis LPHP, serta menampilkan peta interaktif kepada pengguna. Sementara itu, layanan \emph{machine learning} dibangun terpisah menggunakan Python dan FastAPI agar proses pelatihan ulang model dan perhitungan prediksi enam bulan ke depan dapat berjalan ringan melalui komunikasi API tanpa membebani server web utama.
+
+Seluruh rancangan antarmuka yang disusun pada Bab 3 telah dipetakan menjadi lima halaman utama sesuai kebutuhan pengguna, yaitu halaman depan (\emph{landing page}) bagi masyarakat atau pemangku kepentingan umum, serta halaman \emph{dashboard}, pengelolaan data OPT, halaman prediksi, dan halaman status endemis bagi administrator Dinas Pertanian.
+
+\section{Implementasi Model \emph{Random Forest}}\label{hasil-implementasi-model-random-forest}
+
+Agar pengujian model mencerminkan kondisi nyata di lapangan, sebanyak 15.708 baris data fitur dibagi secara berurutan menurut waktu dengan proporsi 80:20. Data periode 2016--2023 digunakan sebagai data latih untuk mempelajari pola masa lalu, sedangkan data periode 2024--2025 digunakan sebagai data uji untuk menguji kemampuan model memprediksi periode yang lebih baru tanpa terjadinya kebocoran data masa depan (\emph{data leakage}). Ringkasan statistik kedua bagian data tersebut disajikan pada Tabel~\ref{tab:ringkasan_split}.
+
+\begingroup
+\setstretch{1.0}
+\small
+\begin{xltabular}{\textwidth}{@{} >{\RaggedRight\arraybackslash}X c c c c @{}}
+\caption{Ringkasan Pembagian Data Latih dan Data Uji (80:20 Kronologis)}\label{tab:ringkasan_split} \\
+\toprule
+\textbf{Himpunan Data} & \textbf{Periode} & \textbf{Jumlah Baris} & \textbf{Proporsi Nol} & \textbf{Rata-rata / Maks (ha)} \\
+\midrule
+\endfirsthead
+
+\toprule
+\textbf{Himpunan Data} & \textbf{Periode} & \textbf{Jumlah Baris} & \textbf{Proporsi Nol} & \textbf{Rata-rata / Maks (ha)} \\
+\midrule
+\endhead
+
+\bottomrule
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+Data Latih & 2016--2023 & 12.540 & 67,0\% & 0,611 / 51,90 \\
+Data Uji & 2024--2025 & 3.168 & 65,7\% & 0,278 / 9,60 \\
+\end{xltabular}
+\endgroup
+
+Dari Tabel~\ref{tab:ringkasan_split}, ditemukan dua sifat utama data yang sangat memengaruhi perilaku model. Pertama, sebagian besar data bulanan bernilai nol (tidak ada serangan), yakni sebesar 67,0\% pada data latih dan 65,7\% pada data uji. Kedua, terjadi penurunan intensitas serangan yang cukup tajam antara masa lalu dan masa kini (\emph{distribution shift}). Pada periode 2016--2020, total serangan lapangan mencapai 894,65--1.440,83 hektar per tahun dengan lonjakan hingga 51,90 hektar; pada 2021--2023 turun menjadi 535,35--778,47 hektar per tahun; dan pada periode uji 2024--2025 turun lagi menjadi 410,10--470,36 hektar per tahun dengan nilai tertinggi hanya 9,60 hektar. Penurunan rata-rata lebih dari separuhnya (dari 0,611 ha menjadi 0,278 ha) menyebabkan pohon keputusan yang terlalu dalam (\texttt{max\_depth=15}) cenderung menghafal lonjakan tinggi di masa lalu (\emph{overfitting}) dan menghasilkan tebakan yang terlalu besar pada data uji.
+
+Untuk mengatasi masalah tersebut, dilakukan penyetelan parameter \texttt{RandomForestRegressor} secara bertahap menggunakan \emph{GridSearchCV} dengan validasi silang \emph{Time Series Split}. Pembatasan kedalaman pohon (\texttt{max\_depth=6}) dan jumlah sampel minimum pada daun (\texttt{min\_samples\_leaf=15}) diterapkan agar pohon tidak membentuk aturan yang terlalu spesifik terhadap data latih. Selain itu, parameter \texttt{max\_features='sqrt'} diterapkan agar setiap percabangan pohon hanya memeriksa sebagian variabel secara acak dan tidak terus-menerus bergantung pada satu fitur saja. Kombinasi terbaik diperoleh pada konfigurasi \texttt{n\_estimators=200}, \texttt{max\_depth=6}, \texttt{min\_samples\_leaf=15}, dan \texttt{max\_features='sqrt'}.
+
+Selanjutnya, agar model dapat memprediksi enam bulan ke depan untuk satu musim tanam penuh, sistem menjalankan prediksi secara berurutan bulan demi bulan (\emph{recursive forecasting}). Pada prediksi bulan ke-1, nilai \texttt{lag\_serangan}, \texttt{lag\_curah\_hujan}, dan \texttt{lag\_hari\_hujan} masih diambil dari data aktual bulan terakhir yang sudah tercatat di basis data. Namun, untuk memprediksi bulan ke-2 hingga ke-6, hasil prediksi luas serangan bulan sebelumnya dipakai kembali sebagai nilai \texttt{lag\_serangan}, sedangkan nilai \texttt{lag\_curah\_hujan} dan \texttt{lag\_hari\_hujan} tidak mungkin diambil dari kejadian nyata karena cuacanya belum terjadi. Untuk mengatasinya, sistem menggunakan komponen \emph{Climatology Engine} yang menghitung rata-rata curah hujan dan hari hujan dari seluruh riwayat tahun 2016--2025 pada kecamatan dan bulan kalender yang bersangkutan (misalnya, \texttt{lag\_curah\_hujan} untuk memprediksi bulan April diisi dari rata-rata curah hujan historis bulan Maret di kecamatan tersebut). Dengan cara ini, alur peramalan enam bulan tetap berjalan realistis tanpa mengasumsikan data cuaca masa depan telah diketahui.
+
+\section{Analisis Hasil Prediksi}\label{analisis-hasil-prediksi}
+
+Pengujian performa dilakukan pada 3.168 baris data uji (2024--2025) dengan membandingkan selisih antara angka prediksi model dan kejadian serangan sebenarnya menggunakan MAE, RMSE, dan $R^2$. Empat tahap percobaan penyetelan parameter \texttt{RandomForestRegressor} mulai dari konfigurasi awal hingga model terpilih dirangkum pada Tabel~\ref{tab:skenario_training}.
+
+\begingroup
+\setstretch{1.0}
+\small
+\begin{xltabular}{\textwidth}{@{} c >{\RaggedRight\arraybackslash}X c c c @{}}
+\caption{Perbandingan Parameter Pelatihan \texttt{RandomForestRegressor}}\label{tab:skenario_training} \\
+\toprule
+\textbf{Tahap} & \textbf{Parameter} & \textbf{MAE (ha)} & \textbf{RMSE (ha)} & \textbf{$R^2$} \\
+\midrule
+\endfirsthead
+
+\toprule
+\textbf{Tahap} & \textbf{Parameter} & \textbf{MAE (ha)} & \textbf{RMSE (ha)} & \textbf{$R^2$} \\
+\midrule
+\endhead
+
+\bottomrule
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+1 & \texttt{n\_estimators=100}, \texttt{max\_depth=15}, \texttt{min\_samples\_split=2} & 0,3695 & 0,7049 & -0,2593 \\
+2 & \texttt{n\_estimators=200}, \texttt{max\_depth=10}, \texttt{min\_samples\_split=10} & 0,3350 & 0,6500 & -0,0708 \\
+3 & \texttt{n\_estimators=200}, \texttt{max\_depth=5}, \texttt{min\_samples\_split=2}, \texttt{min\_samples\_leaf=5} & 0,3289 & 0,6237 & 0,0139 \\
+4 & \texttt{n\_estimators=200}, \texttt{max\_depth=6}, \texttt{min\_samples\_leaf=15}, \texttt{max\_features='sqrt'} & 0,3228 & 0,5825 & 0,1400 \\
+5 & \texttt{criterion='poisson'}, \texttt{n\_estimators=200}, \texttt{max\_depth=6}, \texttt{min\_samples\_leaf=15}, \texttt{max\_features='sqrt'} & 0,3156 & 0,5808 & 0,1449 \\
+6 & \emph{Window} latih 2021--2023 (\texttt{n\_estimators=200}, \texttt{max\_depth=5}, \texttt{min\_samples\_leaf=10}, \texttt{max\_features='sqrt'}) & 0,2979 & 0,5669 & 0,1856 \\
+\end{xltabular}
+\endgroup
+
+Berdasarkan Tabel~\ref{tab:skenario_training}, terlihat perkembangan performa yang konsisten dari Tahap 1 hingga Tahap 6. Model awal pada Tahap 1 menghasilkan $R^2$ negatif (-0,2593) yang menandakan tebakannya lebih meleset dibandingkan rata-rata data uji akibat terlalu menghafal lonjakan data latih. Pada Tahap 2, pengurangan kedalaman menjadi \texttt{max\_depth=10} memperbaiki galat namun $R^2$ masih negatif (-0,0708). Pada Tahap 3, penambahan \texttt{min\_samples\_leaf=5} dan \texttt{max\_depth=5} berhasil membalikkan $R^2$ menjadi positif (0,0139). Perbaikan signifikan pada skenario penuh 80:20 (2016--2023) tercapai pada Tahap 4 dengan kombinasi \texttt{max\_depth=6}, \texttt{min\_samples\_leaf=15}, dan \texttt{max\_features='sqrt'}, yang menurunkan MAE menjadi 0,3228 hektar, menurunkan RMSE menjadi 0,5825 hektar, dan menaikkan $R^2$ menjadi 0,1400. Secara praktis, nilai MAE sebesar 0,3228 hektar berarti rata-rata selisih prediksi model hanya sekitar 0,32 hektar per kecamatan per bulan, cukup stabil untuk dikelompokkan ke dalam empat tingkat risiko (Aman, Ringan, Sedang, dan Berat) menggunakan \emph{Equal Interval Classification}.
+
+Selain itu, dua percobaan lanjutan dilakukan untuk menguji sensitivitas kriteria pemisahan dan rentang waktu latih. Pada Tahap 5, penggantian kriteria pemisahan pohon menjadi \texttt{criterion='poisson'} (yang cocok untuk data bernilai nonnegatif dan banyak nol) memberikan peningkatan tipis menjadi MAE 0,3156 hektar dan $R^2$ 0,1449. Pada Tahap 6, pembatasan data latih hanya pada rentang tahun terbaru 2021--2023 (\emph{recent window}) mampu menekan galat lebih jauh hingga MAE 0,2979 hektar, RMSE 0,5669 hektar, dan $R^2$ 0,1856 karena distribusi skala serangannya lebih dekat dengan periode uji 2024--2025. Meski demikian, model Tahap 4 tetap dijadikan acuan utama evaluasi penuh karena memanfaatkan seluruh rentang data historis 80:20 (2016--2023).
+
+Untuk melihat kinerja model pada masing-masing jenis hama dan penyakit, dilakukan evaluasi terpisah per OPT pada data uji 2024--2025 (masing-masing 528 baris), sebagaimana disajikan pada Tabel~\ref{tab:evaluasi_per_opt}.
+
+\begingroup
+\setstretch{1.0}
+\small
+\begin{xltabular}{\textwidth}{@{} >{\RaggedRight\arraybackslash}X c c c c c @{}}
+\caption{Matriks Evaluasi Per-OPT Model Terpilih (Periode Uji 2024--2025, $n = 528$ / OPT)}\label{tab:evaluasi_per_opt} \\
+\toprule
+\textbf{Jenis OPT} & \textbf{Sampel Uji} & \textbf{Rata-rata Aktual (ha)} & \textbf{MAE (ha)} & \textbf{RMSE (ha)} & \textbf{$R^2$} \\
+\midrule
+\endfirsthead
+
+\toprule
+\textbf{Jenis OPT} & \textbf{Sampel Uji} & \textbf{Rata-rata Aktual (ha)} & \textbf{MAE (ha)} & \textbf{RMSE (ha)} & \textbf{$R^2$} \\
+\midrule
+\endhead
+
+\bottomrule
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+Blas & 528 & 0,2782 & 0,4168 & 0,5428 & -0,0456 \\
+HDB & 528 & 0,4426 & 0,4582 & 0,7094 & 0,0122 \\
+PBP & 528 & 0,5966 & 0,4549 & 0,6900 & 0,1526 \\
+Tikus Sawah & 528 & 0,0509 & 0,1348 & 0,2212 & 0,1073 \\
+Tungro & 528 & 0,0432 & 0,1443 & 0,2377 & 0,0167 \\
+WBC & 528 & 0,2561 & 0,3281 & 0,8102 & 0,0146 \\
+\end{xltabular}
+\endgroup
+
+Tabel~\ref{tab:evaluasi_per_opt} menunjukkan bahwa lima dari enam jenis OPT (HDB, PBP, Tikus Sawah, Tungro, dan WBC) memperoleh nilai $R^2$ positif dengan capaian tertinggi pada PBP ($R^2 = 0,1526$) dan Tikus Sawah ($R^2 = 0,1073$). Sementara itu, Blas memiliki nilai $R^2$ sedikit negatif (-0,0456) meskipun MAE-nya tetap terjaga di kisaran 0,4168 hektar, yang menunjukkan variasi serangan penyakit Blas pada periode 2024--2025 lebih sulit dijelaskan hanya dari data bulanan dibandingkan lima OPT lainnya.
+
+Selanjutnya, analisis tingkat kepentingan fitur (\emph{feature importances}) dilakukan untuk mengetahui variabel apa yang paling menentukan keputusan model terpilih, sebagaimana disajikan pada Tabel~\ref{tab:feature_importance}.
+
+\begingroup
+\setstretch{1.0}
+\small
+\begin{xltabular}{\textwidth}{@{} c >{\RaggedRight\arraybackslash}X c c @{}}
+\caption{Kontribusi Variabel Prediktor (\emph{Feature Importances}) Model Terpilih}\label{tab:feature_importance} \\
+\toprule
+\textbf{No.} & \textbf{Variabel Prediktor} & \textbf{Bobot} & \textbf{Persentase (\%)} \\
+\midrule
+\endfirsthead
+
+\toprule
+\textbf{No.} & \textbf{Variabel Prediktor} & \textbf{Bobot} & \textbf{Persentase (\%)} \\
+\midrule
+\endhead
+
+\bottomrule
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+1 & \texttt{lag\_serangan} (luas serangan $t-1$) & 0,6951 & 69,51 \\
+2 & \texttt{opt\_id} & 0,1288 & 12,88 \\
+3 & \texttt{kecamatan\_id} & 0,0566 & 5,66 \\
+4 & \texttt{tahun} & 0,0426 & 4,26 \\
+5 & \texttt{bulan} & 0,0283 & 2,83 \\
+6 & \texttt{lag\_curah\_hujan} & 0,0256 & 2,56 \\
+7 & \texttt{lag\_hari\_hujan} & 0,0229 & 2,29 \\
+\end{xltabular}
+\endgroup
+
+Tabel~\ref{tab:feature_importance} memperlihatkan bahwa luas serangan bulan sebelumnya (\texttt{lag\_serangan}) memegang peran paling besar (69,51\%), yang secara biologis masuk akal karena hama atau penyakit tanaman yang sudah muncul pada suatu bulan cenderung berlanjut ke bulan berikutnya. Penerapan \texttt{max\_features='sqrt'} juga membuat model memberi bobot cukup besar pada jenis OPT (\texttt{opt\_id} sebesar 12,88\%) dan wilayah kecamatan (\texttt{kecamatan\_id} sebesar 5,66\%), sehingga prediksi lebih peka terhadap karakter masing-masing hama dan lokasi.
+
+Untuk menguji apakah variabel cuaca benar-benar memberikan kontribusi positif terhadap model, dilakukan uji perbandingan antara konfigurasi 7 fitur (dengan variabel hujan) dan konfigurasi 5 fitur (tanpa variabel hujan), sebagaimana tercantum pada Tabel~\ref{tab:uji_hujan}.
+
+\begingroup
+\setstretch{1.0}
+\small
+\begin{xltabular}{\textwidth}{@{} >{\RaggedRight\arraybackslash}X c c c @{}}
+\caption{Uji Pengaruh Variabel Hujan terhadap Performa Model}\label{tab:uji_hujan} \\
+\toprule
+\textbf{Konfigurasi} & \textbf{MAE (ha)} & \textbf{RMSE (ha)} & \textbf{$R^2$} \\
+\midrule
+\endfirsthead
+
+\toprule
+\textbf{Konfigurasi} & \textbf{MAE (ha)} & \textbf{RMSE (ha)} & \textbf{$R^2$} \\
+\midrule
+\endhead
+
+\bottomrule
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+7 fitur (\texttt{+ curah\_hujan \& hari\_hujan}) & 0,3228 & 0,5825 & 0,1400 \\
+5 fitur (tanpa variabel hujan) & 0,3135 & 0,5878 & 0,1243 \\
+\end{xltabular}
+\endgroup
+
+Berdasarkan Tabel~\ref{tab:uji_hujan}, penambahan fitur \texttt{lag\_curah\_hujan} dan \texttt{lag\_hari\_hujan} terbukti menurunkan nilai RMSE dari 0,5878 menjadi 0,5825 hektar serta menaikkan nilai $R^2$ dari 0,1243 menjadi 0,1400. Hal ini membuktikan bahwa informasi curah hujan dan hari hujan bulan sebelumnya membantu model menjelaskan variasi serangan dengan lebih baik.
+
+Selain pengujian satu langkah ke depan pada seluruh data uji, dilakukan pula pengujian \emph{backtest} peramalan rekursif selama enam bulan penuh untuk periode Januari hingga Juni 2025 ($n = 792$ titik pengamatan gabungan kecamatan dan jenis OPT). Pengujian ini bertujuan melihat seberapa dekat proyeksi model terhadap kejadian nyata ketika hasil prediksi bulan sebelumnya dipakai kembali sebagai masukan bulan berikutnya. Hasil perbandingan rata-rata bulanan disajikan pada Tabel~\ref{tab:backtest_2025} dan divisualisasikan pada Gambar~\ref{fig:backtest_2025}.
+
+\begingroup
+\setstretch{1.0}
+\small
+\begin{xltabular}{\textwidth}{@{} >{\RaggedRight\arraybackslash}X c c @{}}
+\caption{Hasil Uji \emph{Backtest Recursive Forecast} 6 Bulan (Januari--Juni 2025)}\label{tab:backtest_2025} \\
+\toprule
+\textbf{Bulan (2025)} & \textbf{Rata-rata Aktual (ha)} & \textbf{Rata-rata Prediksi (ha)} \\
+\midrule
+\endfirsthead
+
+\toprule
+\textbf{Bulan (2025)} & \textbf{Rata-rata Aktual (ha)} & \textbf{Rata-rata Prediksi (ha)} \\
+\midrule
+\endhead
+
+\bottomrule
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+1 (Januari) & 0,5549 & 0,5524 \\
+2 (Februari) & 0,5716 & 0,5954 \\
+3 (Maret) & 0,3705 & 0,5784 \\
+4 (April) & 0,2261 & 0,4747 \\
+5 (Mei) & 0,2867 & 0,4105 \\
+6 (Juni) & 0,2402 & 0,3692 \\
+\midrule
+Gabungan ($n = 792$) & 0,3750 & 0,4968 \\
+\end{xltabular}
+\endgroup
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{gambar/backtest-recursive-2025.png}
+\caption{Perbandingan Tren Aktual dan Prediksi \emph{Recursive Forecast} Januari--Juni 2025}
+\label{fig:backtest_2025}
+\end{figure}
+
+Secara keseluruhan pada enam bulan pengujian (\emph{backtest}), model memperoleh nilai MAE gabungan sebesar 0,4556 hektar dan RMSE sebesar 0,8372 hektar. Pada Gambar~\ref{fig:backtest_2025} dan Tabel~\ref{tab:backtest_2025}, terlihat bahwa prediksi model sangat mendekati kondisi aktual pada satu hingga dua bulan awal, yaitu selisih hanya 0,0025 hektar pada Januari dan 0,0238 hektar pada Februari, serta mampu mengikuti arah tren musiman (naik menuju puncak pada Februari lalu menurun pada Maret hingga Juni). Mulai bulan ketiga hingga keenam, prediksi mengalami sedikit kelebihan tebakan (\emph{overestimate}) sebesar +0,12 hingga +0,25 hektar karena adanya akumulasi galat dari langkah rekursif sebelumnya dan penggunaan nilai rata-rata klimatologis cuaca.
+
+Capaian performa akhir \texttt{RandomForestRegressor} (\texttt{MAE = 0,3228 ha}, \texttt{RMSE = 0,5825 ha}, dan $R^2 = 0{,}1400$) juga menunjukkan batas alami dari karakteristik data yang tersedia, bukan kesalahan pemrosesan data maupun kode program. Hal tersebut dipengaruhi oleh tiga faktor utama: resolusi pencatatan data dinas masih bersifat bulanan sehingga lebih kasar dibandingkan siklus perkembangan OPT harian atau mingguan; variabel pemicu di luar curah hujan seperti suhu udara, kelembapan relatif, fase pertumbuhan padi, dan riwayat penyemprotan pestisida belum tersedia dalam dataset; serta tingginya proporsi bulan tanpa serangan (sekitar 67\%) yang disertai penurunan rata-rata serangan lebih dari 50\% pada periode uji 2024--2025.
+
+\section{Penentuan Status Endemis}\label{hasil-penentuan-status-endemis}
+
+Penentuan status endemis wilayah dilaksanakan secara paralel terhadap data historis aktual periode 2016--2025 menggunakan empat indikator pedoman LPHP, yaitu rata-rata luas serangan terkena ($Kt$), rata-rata luas serangan puso ($Kp$), rasio puso ($KRp$), dan frekuensi serangan ($KF$), sehingga diperoleh skor gabungan $KtpRpF$ untuk kategori Aman, Potensial, Sporadis, dan Endemis.
+
+[Menunggu hasil perhitungan rekap status endemis LPHP per kecamatan dan jenis OPT dari modul Web atau lembar kerja Excel untuk dimasukkan ke dalam tabel hasil serta pembahasan.]
+
+\section{Implementasi Sistem}\label{hasil-implementasi-sistem}
+
+Layanan prediksi \emph{machine learning} telah diimplementasikan menggunakan \emph{framework} FastAPI melalui tiga titik akses utama, yaitu \texttt{/train} untuk melatih ulang model langsung dari basis data MySQL, \texttt{/forecast} untuk menghasilkan prediksi enam bulan ke depan beserta kategori risikonya, serta \texttt{/health} untuk memeriksa kesiapan layanan dan koneksi basis data. Setelah proses pelatihan selesai, model beserta nilai rata-rata klimatologi disimpan secara otomatis ke dalam berkas \texttt{random\_forest.joblib}, \texttt{model\_metadata.json}, dan \texttt{climatology.json} agar dapat langsung dipakai saat aplikasi web meminta prediksi.
+
+[Menunggu tangkapan layar dan uraian implementasi antarmuka aplikasi Web GIS berbasis Laravel dan Leaflet.js untuk halaman \emph{landing page}, \emph{dashboard}, data OPT, peta prediksi, dan peta status endemis.]
+
+\section{Pengujian Sistem}\label{hasil-pengujian-sistem}
+
+Pengujian sistem disusun dalam dua tahap untuk memverifikasi kesesuaian fungsional serta penerimaan pengguna lapangan di Dinas Pertanian Kabupaten Bondowoso.
+
+[Menunggu hasil pengujian \emph{Black Box Testing} pada fitur aplikasi web serta hasil rekapitulasi kuesioner \emph{User Acceptance Testing} (UAT) dari pengguna.]

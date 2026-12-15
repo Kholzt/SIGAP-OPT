@@ -1,28 +1,24 @@
 %==================================================================
-% Ini adalah abstrak dalam bahasa inggris 
+% Ini adalah abstrak dalam bahasa inggris
 %==================================================================
 
-%% DILARANG EDIT BAGIAN INI
 \clearpage
 \phantomsection
 \addcontentsline{toc}{chapter}{ABSTRACT}
 \begin{center}
-    \textbf{\large{\judulen}}\\[0.5cm]
-    by:\\
+    \setstretch{1.2}
+    \textbf{\large{\MakeUppercase{\judulen}}}\\[0.5cm]
+    \pembimbing\ as a chief counselor\\
     \penulis\\
-    NIM: \nim\\[2em]
+    Study Program of Informatics Engineering\\
+    Majoring in Information Technology\\[1.0cm]
     \textbf{ABSTRACT}\\[0.5cm]
 \end{center}
-%% DILARANG EDIT BAGIAN INI
 
-%% edit bagian ini
-The abstract is a short summary that explains in general the contents of the final assignment report. The abstract is written in three (3) paragraphs containing several sentences stating the objectives, methods, results and conclusions of the final assignment report. The first paragraph contains the background and objectives of the final assignment. The second paragraph contains the method and discussion. The third paragraph contains the results and conclusions of the final assignment carried out.
+Rice production in Bondowoso Regency faces recurring threats from Plant Disrupting Organisms (OPT), with total historical attacks reaching 8,665.14 hectares across 22 districts during 2016--2025. Field monitoring remains largely reactive and lacks an integrated district-level system capable of forecasting upcoming attack areas while mapping long-term endemic vulnerability. This study develops a web-based Geographic Information System (GIS) integrating a \emph{Random Forest} regressor and the LPHP endemic status method to support proactive pest control planning.
 
-The abstract must explain clearly and concisely what is discussed in the final project report, why this research is important and what was found from the research. The abstract must be written in language that is easy to understand and must include important information discussed in the final project report.
+Historical attack records from the Bondowoso Department of Agriculture (20,782 raw rice records filtered to 20,125 records for six priority pests and aggregated into 6,443 monthly records) were combined with district rainfall data and processed using \emph{in-memory zero-filling} and lag ($t-1$) feature engineering, yielding 15,708 training and testing samples split chronologically (80:20). Six-month predictions were generated using a \emph{recursive forecasting} strategy with a historical monthly \emph{Climatology Engine}, implemented via a FastAPI service connected to a Laravel and Leaflet.js GIS application, alongside parallel LPHP endemic status classification.
 
-The abstract must contain words that are relevant to the final project report and be written in formal and academic language. The abstract is an important part of a final assignment report because it is the part that is first read by the reader and must be able to provide a clear picture of the contents of the final assignment report. Therefore, the abstract must be written well and as well as possible in order to provide a clear picture of the final project report being written. The length of the abstract should be limited to one page, including keywords. Three keywords are considered sufficient, each of which contains a combination of main words, which can represent the contents of the Abstract.\\[0.6cm]
-%% edit sampai sini
+Experimental evaluation on the 2024--2025 test set shows that tree regularization (\texttt{max\_depth=6}, \texttt{min\_samples\_leaf=15}) and \texttt{max\_features='sqrt'} effectively mitigate \emph{overfitting} caused by temporal distribution shifts, reducing MAE from 0.3695 to 0.3228 hectares, reducing RMSE from 0.7049 to 0.5825 hectares, and improving $R^2$ from $-0.2593$ to $+0.1400$. [Pending final LPHP endemic recap and Black Box/UAT evaluation summary.]\\[0.6cm]
 
-%% DILARANG EDIT BAGIAN INI
-\noindent Key words: Abstract Concepts, Abstract Components, Key Words.
-%% DILARANG EDIT BAGIAN INI
+\noindent Keywords : Random Forest, Recursive Forecasting, Endemic Status, GIS, Rice Pests.

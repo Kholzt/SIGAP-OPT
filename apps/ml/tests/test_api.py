@@ -79,3 +79,27 @@ def test_api_forecast_optional_all_kecamatan():
         assert len(data) == 2
         assert data[0]["risk_category"] == "Aman"
         assert data[1]["risk_category"] == "Berat"
+
+
+def test_api_error_contracts_and_train_endpoint():
+    with patch("main.test_db_connection", return_value=False):
+        assert client.get("/health").status_code == 503
+
+    with patch("main.load_serangan_df", return_value=__import__("pandas").DataFrame()):
+        assert client.post("/api/ml/train", json={}).status_code == 400
+
+    with patch("main.load_master_ids", return_value=([], [])):
+        assert client.post("/api/ml/forecast", json={"start_year": 2025, "start_month": 1}).status_code == 400
+
+    with patch("main.load_latest_serangan_map", return_value={}), patch(
+        "main.load_latest_cuaca_map", return_value={}
+    ), patch("src.forecaster.ClimatologyEngine.load", return_value=True), patch(
+        "src.forecaster.RecursiveForecaster.forecast", side_effect=FileNotFoundError("Model not found")
+    ):
+        assert (
+            client.post(
+                "/api/ml/forecast",
+                json={"kecamatan_id": 1, "opt_id": 1, "start_year": 2025, "start_month": 1},
+            ).status_code
+            == 404
+        )

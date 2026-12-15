@@ -18,7 +18,13 @@ class DataPreprocessor:
     ]
     TARGET_COLUMN = "jumlah_serangan"
 
-    def merge_and_clean(self, df_opt: pd.DataFrame, df_cuaca: pd.DataFrame) -> pd.DataFrame:
+    def merge_and_clean(
+        self,
+        df_opt: pd.DataFrame,
+        df_cuaca: pd.DataFrame,
+        kec_ids: Optional[list[int]] = None,
+        opt_ids: Optional[list[int]] = None,
+    ) -> pd.DataFrame:
         """Mengisi periode kosong dengan 0 (in-memory) lalu menggabungkan data cuaca berdasarkan tahun, bulan, kecamatan_id."""
         if df_opt.empty:
             return pd.DataFrame()
@@ -46,8 +52,8 @@ class DataPreprocessor:
         periods = pd.period_range(start=start_period, end=end_period, freq="M")
 
         period_df = pd.DataFrame({"tahun": periods.year.astype(int), "bulan": periods.month.astype(int)})
-        kec_ids = sorted(opt_agg["kecamatan_id"].unique().tolist())
-        opt_ids = sorted(opt_agg["opt_id"].unique().tolist())
+        kec_ids = sorted(kec_ids) if kec_ids else sorted(opt_agg["kecamatan_id"].unique().tolist())
+        opt_ids = sorted(opt_ids) if opt_ids else sorted(opt_agg["opt_id"].unique().tolist())
 
         grid = (
             period_df.merge(pd.DataFrame({"kecamatan_id": kec_ids}), how="cross")
@@ -98,9 +104,15 @@ class DataPreprocessor:
         merged["hari_hujan"] = merged["hari_hujan"].fillna(0.0)
         return merged
 
-    def build_feature_matrix(self, df_opt: pd.DataFrame, df_cuaca: pd.DataFrame) -> pd.DataFrame:
-        """Membentuk matriks fitur lengkap dengan 3 variabel lag (t-1)."""
-        df = self.merge_and_clean(df_opt, df_cuaca)
+    def build_feature_matrix(
+        self,
+        df_opt: pd.DataFrame,
+        df_cuaca: pd.DataFrame,
+        kec_ids: Optional[list[int]] = None,
+        opt_ids: Optional[list[int]] = None,
+    ) -> pd.DataFrame:
+        """Membentuk matriks fitur lengkap (7 prediktor: 4 identitas + 3 variabel lag t-1)."""
+        df = self.merge_and_clean(df_opt, df_cuaca, kec_ids=kec_ids, opt_ids=opt_ids)
         if df.empty:
             return pd.DataFrame()
 
@@ -131,6 +143,8 @@ class DataPreprocessor:
 
         ym_series = df_features["tahun"] * 100 + df_features["bulan"]
         unique_ym = sorted(ym_series.unique().tolist())
+        if len(unique_ym) < 2:
+            return df_features.copy().reset_index(drop=True), df_features.iloc[0:0].copy()
         split_idx = max(1, min(len(unique_ym) - 1, int(round(len(unique_ym) * train_ratio))))
         cutoff_ym = unique_ym[split_idx]
 

@@ -1,28 +1,23 @@
 %==================================================================
-% Ini adalah abstrak dalam bahasa indonesia 
+% Ini adalah abstrak dalam bahasa indonesia
 %==================================================================
 
-%% DILARANG EDIT BAGIAN INI
 \clearpage
 \phantomsection
 \addcontentsline{toc}{chapter}{ABSTRAK}
 \begin{center}
-    \textbf{\large{\judulid}}\\[0.5cm]
-    Oleh\\
+    \setstretch{1.2}
+    \textbf{\large{\MakeUppercase{\judulid}}}\\[0.5cm]
     \penulis\\
-    NIM: \nim\\[2em]
+    Program Studi Teknik Informatika\\
+    Jurusan Teknologi Informasi\\[1.0cm]
     \textbf{ABSTRAK}\\[0.5cm]
 \end{center}
-%% DILARANG EDIT BAGIAN INI
 
-%% edit bagian ini
-Abstrak adalah sebuah ringkasan singkat yang menjelaskan secara umum tentang isi dari laporan tugas akhir. Abstrak ditulis dalam tiga (3) paragraf yang berisi beberapa kalimat yang menyatakan tujuan, metode, hasil, dan kesimpulan dari laporan tugas akhir. Paragraf pertama berisi latar belakang dan tujuan tugas akhir. Paragraf kedua berisi metode dan pembahasannya. Paragraf ketiga berisi hasil dan simpulan dari tugas akhir yang dikerjakan.
+Produksi padi di Kabupaten Bondowoso menghadapi ancaman berulang dari Organisme Pengganggu Tanaman (OPT), dengan total akumulasi serangan historis mencapai 8.665,14 hektar pada 22 kecamatan selama periode 2016--2025. Pemantauan di lapangan masih cenderung reaktif dan belum memiliki sistem terpadu tingkat kecamatan yang mampu memproyeksikan luas serangan mendatang sekaligus memetakan tingkat kerawanan endemis jangka panjang. Penelitian ini mengembangkan sistem informasi geografis berbasis web (\emph{Geographic Information System}/GIS) yang memadukan algoritma \emph{Random Forest} dan metode penetapan status endemis LPHP untuk mendukung pengendalian OPT secara proaktif.
 
-Abstrak harus menjelaskan secara jelas dan singkat apa yang dibahas dalam laporan tugas akhir, mengapa penelitian ini penting dan apa yang ditemukan dari penelitian tersebut. Abstrak harus ditulis dengan bahasa yang mudah dipahami dan harus mencakup informasi penting yang dibahas dalam laporan tugas akhir. 
+Data historis serangan dari Dinas Pertanian Kabupaten Bondowoso (20.782 \emph{record} mentah padi yang diseleksi menjadi 20.125 \emph{record} untuk enam OPT prioritas dan diagregasi menjadi 6.443 \emph{record} bulanan) digabungkan dengan data curah hujan kecamatan serta diproses melalui \emph{in-memory zero-filling} dan pembentukan fitur \emph{lag} ($t-1$), sehingga menghasilkan 15.708 sampel latih dan uji dengan pembagian kronologis 80:20. Prediksi enam bulan ke depan dijalankan menggunakan strategi \emph{recursive forecasting} dengan \emph{Climatology Engine} melalui layanan API FastAPI yang terintegrasi dengan aplikasi web GIS Laravel dan Leaflet.js secara paralel dengan klasifikasi status endemis LPHP.
 
-Abstrak harus mengandung kata-kata yang relevan dengan laporan tugas akhir dan ditulis dengan bahasa yang formal dan akademik. Abstrak merupakan bagian penting dari sebuah laporan tugas akhir karena merupakan bagian yang pertama kali dibaca oleh pembaca dan harus dapat memberikan gambaran yang jelas tentang isi dari laporan tugas akhir. Oleh karena itu, abstrak harus ditulis dengan baik dan sebaik mungkin agar dapat memberikan gambaran yang jelas tentang laporan tugas akhir yang ditulis. Panjang abstrak sebaiknya dicukupkan dalam satu halaman, termasuk kata kunci. Tiga kata kunci dipandang cukup, yang masing-masingnya memuat paduan kata utama, yang dapat merepresentasikan isi Abstrak.\\[0.6cm]
-%% edit sampai sini
+Hasil evaluasi pada data uji periode 2024--2025 menunjukkan bahwa pengaturan regularisasi pohon (\texttt{max\_depth=6}, \texttt{min\_samples\_leaf=15}) dan \texttt{max\_features='sqrt'} mampu menekan \emph{overfitting} akibat pergeseran distribusi intensitas serangan, menurunkan MAE dari 0,3695 menjadi 0,3228 hektar, menurunkan RMSE dari 0,7049 menjadi 0,5825 hektar, serta meningkatkan $R^2$ dari -0,2593 menjadi +0,1400. [Menunggu ringkasan hasil akhir LPHP dan pengujian Black Box/UAT.]\\[0.6cm]
 
-%% DILARANG EDIT BAGIAN INI
-\noindent Kata kunci: Konsep Abstrak, Komponen Abstrak, Kata Kunci.
-%% DILARANG EDIT BAGIAN INI
+\noindent Kata Kunci : Random Forest, Recursive Forecasting, Status Endemis, GIS, OPT Padi.

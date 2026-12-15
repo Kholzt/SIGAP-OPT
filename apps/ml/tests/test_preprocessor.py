@@ -68,3 +68,22 @@ def test_time_series_split_by_year():
     assert (train["tahun"] < 2024).all()
     assert len(test) == 2
     assert (test["tahun"] >= 2024).all()
+
+
+def test_sum_aggregation_optional_master_ids_and_single_period_split():
+    preprocessor = DataPreprocessor()
+    df_opt = pd.DataFrame(
+        [
+            {"tahun": 2023, "bulan": 1, "kecamatan_id": 1, "opt_id": 1, "jumlah_serangan": 4.0},
+            {"tahun": 2023, "bulan": 1, "kecamatan_id": 1, "opt_id": 1, "jumlah_serangan": 6.0},
+            {"tahun": 2023, "bulan": 2, "kecamatan_id": 1, "opt_id": 1, "jumlah_serangan": 5.0},
+        ]
+    )
+    result = preprocessor.build_feature_matrix(df_opt, pd.DataFrame(), kec_ids=[1, 2], opt_ids=[1])
+    row_k1 = result[result["kecamatan_id"] == 1].iloc[0]
+    row_k2 = result[result["kecamatan_id"] == 2].iloc[0]
+    assert row_k1["lag_serangan"] == 10.0  # 4.0 + 6.0
+    assert row_k2["jumlah_serangan"] == 0.0
+
+    train, test = preprocessor.split_train_test(result)
+    assert len(train) == 2 and len(test) == 0

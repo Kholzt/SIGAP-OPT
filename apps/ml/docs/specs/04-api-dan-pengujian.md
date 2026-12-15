@@ -8,9 +8,9 @@
 |---|---|---|---|
 | `/` | `GET` | — | `{ status, app, version, database_connected }` |
 | `/health` | `GET` | — | `{ status: "healthy", database: true }` (`503` jika DB gagal) |
-| `/api/ml/train` | `POST` | `{ tune_hyperparameters?: bool, split_year?: int }` | `{ success, message, metadata }` |
-| `/api/ml/forecast` | `POST` | `{ kecamatan_id?: int, opt_id?: int, start_year, start_month, steps?: int, initial_lag_serangan?: float }` | `{ success, count, data: [...] }` |
-| `/api/ml/evaluation` | `GET` | — | `{ success, trained: bool, data?: metadata }` |
+| `/api/ml/train` | `POST` | `{ tune_hyperparameters?: bool, split_year?: int }` | `{ success, message, metadata }` (`400` jika `histori_serangan` kosong) |
+| `/api/ml/forecast` | `POST` | `{ kecamatan_id?: int, opt_id?: int, start_year, start_month, steps?: int, initial_lag_serangan?: float }` | `{ success, count, data: [...] }` (`400` master kosong, `404` model belum dilatih) |
+| `/api/ml/evaluation` | `GET` | — | `{ success: true, trained: true, data: metadata }` atau `{ success: true, trained: false, message }` |
 
 - Filter `kecamatan_id` dan `opt_id` pada `/api/ml/forecast` bersifat opsional (`None` = proses semua kecamatan/OPT sekaligus, lalu hitung Equal Interval di atas seluruh batch).
 

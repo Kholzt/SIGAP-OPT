@@ -31,6 +31,9 @@ class ModelTrainer:
         tune_hyperparameters: bool = False,
     ) -> Dict[str, Any]:
         """Melatih model Random Forest pada data latih dan mengevaluasi pada data uji."""
+        if train_df.empty:
+            raise ValueError("Data latih (train_df) kosong, model tidak dapat dilatih.")
+
         feature_cols = DataPreprocessor.FEATURE_COLUMNS
         target_col = DataPreprocessor.TARGET_COLUMN
 
@@ -40,9 +43,10 @@ class ModelTrainer:
         if tune_hyperparameters:
             tscv = TimeSeriesSplit(n_splits=3)
             param_grid = {
-                "n_estimators": [100, 200, 300],
-                "max_depth": [10, 20, None],
-                "min_samples_split": [2, 5, 10],
+                "n_estimators": [100, 200],
+                "max_depth": [5, 6, 8, 10],
+                "min_samples_leaf": [5, 10, 15],
+                "max_features": ["sqrt", 1.0],
             }
             grid_search = GridSearchCV(
                 estimator=RandomForestRegressor(random_state=42, n_jobs=-1),
@@ -55,9 +59,10 @@ class ModelTrainer:
             best_params = grid_search.best_params_
         else:
             model = RandomForestRegressor(
-                n_estimators=100,
-                max_depth=15,
-                min_samples_split=2,
+                n_estimators=200,
+                max_depth=6,
+                min_samples_leaf=15,
+                max_features="sqrt",
                 random_state=42,
                 n_jobs=-1,
             )
@@ -88,7 +93,11 @@ class ModelTrainer:
             "best_params": {
                 k: str(v)
                 for k, v in best_params.items()
-                if k in ["n_estimators", "max_depth", "min_samples_split"]
+                if k in ["n_estimators", "max_depth", "min_samples_split", "min_samples_leaf", "max_features"]
+            },
+            "feature_importances": {
+                col: round(float(imp), 4)
+                for col, imp in zip(feature_cols, model.feature_importances_)
             },
             "model_path": self.model_path,
         }

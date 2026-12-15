@@ -9,7 +9,7 @@
 \input{config/preamble}
 \input{config/hyphenate}
 
-\newcommand{\Jenis}{Proposal} %Pilih salah satu antara Proposal atau Laporan
+\newcommand{\Jenis}{Laporan} %Pilih salah satu antara Proposal atau Laporan
 
 \begin{document}
 \ifthenelse{\equal{\Jenis}{Proposal}}{
@@ -19,7 +19,7 @@
 	\include{frontmatter/02-sampuldalam-proposal}
 	\include{frontmatter/03-persetujuan-proposal}
 
-	\begin{spacing}{1.2}
+	\begin{spacing}{1.5}
 		\include{frontmatter/10-daftar}
 	\end{spacing}
 
@@ -37,22 +37,20 @@
 	\pagenumbering{roman}
 	\pagestyle{plain}
 	\include{frontmatter/02-sampuldalam-laporan}
-
-	\begin{spacing}{1.2}
-		\include{frontmatter/06-abstrak}
-		\include{frontmatter/07-abstract}
-	\end{spacing}
+	\include{frontmatter/04-pengesahan}
 
 	\begin{spacing}{1.5}
 		\include{frontmatter/05-pernyataan}
 	\end{spacing}
 
-	\include{frontmatter/03-persetujuan-ujian}
-	\include{frontmatter/04-pengesahan}
-
 	\begin{spacing}{1.2}
 		\include{frontmatter/08-persembahan}
+		\include{frontmatter/07-abstract}
+		\include{frontmatter/06-abstrak}
 		\include{frontmatter/09-katapengantar}
+	\end{spacing}
+
+	\begin{spacing}{1.5}
 		\include{frontmatter/10-daftar}
 	\end{spacing}
 

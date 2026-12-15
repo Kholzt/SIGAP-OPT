@@ -32,7 +32,7 @@ kelompok utama, yaitu hama, penyakit tanaman, dan gulma. Hama merupakan
 organisme yang merusak bagian tanaman secara langsung, penyakit tanaman
 disebabkan oleh patogen seperti jamur, bakteri, dan virus, sedangkan
 gulma merupakan tumbuhan pengganggu yang bersaing dengan tanaman utama
-dalam memperoleh unsur hara, air, dan cahaya (Adisti \& Razak, 2024).
+dalam memperoleh unsur hara, air, dan cahaya \citep{Adisti2024}.
 
 Pada tanaman padi, serangan OPT menjadi salah satu faktor penghambat
 utama produktivitas karena dapat merusak tanaman pada berbagai fase
@@ -78,7 +78,7 @@ forecasting}) pada model \emph{machine learning}. Strategi ini bekerja
 dengan menerapkan model one-step ahead secara berulang, di mana pada
 setiap langkah nilai hasil prediksi dari langkah sebelumnya digunakan
 sebagai input tambahan untuk memprediksi langkah berikutnya tanpa
-mengubah model yang telah dilatih (Tyralis \& Papacharalampous, 2017).
+mengubah model yang telah dilatih \citep{Tyralis2017}.
 Dengan cara ini, prediksi untuk beberapa periode ke depan dapat
 dihasilkan secara berurutan hanya menggunakan satu model tunggal,
 sehingga strategi ini lebih efisien secara komputasi dibandingkan
@@ -88,7 +88,7 @@ strategi direct yang membutuhkan model terpisah untuk setiap
 Dalam penerapannya menggunakan algoritma \emph{Random Forest, recursive
 forecasting} memanfaatkan variabel \emph{lag} yaitu nilai historis dari
 variabel target pada periode-periode sebelumnya sebagai prediktor model.
-Tyralis \& Papacharalampous (2017) membuktikan bahwa performa prediksi
+\citet{Tyralis2017} membuktikan bahwa performa prediksi
 tertinggi \emph{Random Forest} diperoleh ketika menggunakan sejumlah
 kecil variabel \emph{lag} terbaru, karena penambahan jumlah variabel
 \emph{lag} secara langsung menyebabkan berkurangnya ukuran data latih
@@ -137,7 +137,7 @@ menghitung rata-rata dari seluruh pohon yang terbentuk \citep{Manurung2025}.
 pilihan tepat untuk penelitian ini, antara lain kemampuannya menangani
 data \emph{multivariat} dan hubungan \emph{nonlinier} antar variabel,
 risiko \emph{overfitting} yang lebih rendah, serta kemampuannya
-menghasilkan akurasi tinggi pada data pertanian yang kompleks \citep{Yasin2025}. Hal ini diperkuat oleh Manurung dkk. (2025) yang
+menghasilkan akurasi tinggi pada data pertanian yang kompleks \citep{Yasin2025}. Hal ini diperkuat oleh \citet{Manurung2025} yang
 membuktikan bahwa \emph{Random Forest Regressor} menghasilkan nilai MSE
 sebesar 0,0004 dan R\textsuperscript{2} sebesar 0,9918 dalam memprediksi produksi padi
 menggunakan 200 \emph{Decision Tree}, menunjukkan kemampuan \emph{Random
@@ -201,9 +201,10 @@ klasifikasi yang digunakan dalam pedoman LPHP.
 Rata-rata luas serangan terkena pada masing-masing kecamatan dihitung
 menggunakan persamaan berikut:
 
-\\(t_{j} = \frac{1}{m}\sum_{i=1}^{m} T_{ij}\)
-
-2. 1
+\begin{equation}
+t_{j} = \frac{1}{m}\sum_{i=1}^{m} T_{ij}
+\tag{2.1}\label{eq:tj}
+\end{equation}
 
 Keterangan:
 
@@ -222,9 +223,10 @@ k = jumlah kecamatan yang dianalisis.
 Selang klasifikasi rata-rata luas serangan terkena ditentukan
 menggunakan metode \emph{equal range} dengan persamaan:
 
-\(S_{t}\  = \frac{1}{3}Maks(T)\)...............................................
-
-2. 2
+\begin{equation}
+S_{t} = \frac{1}{3}\text{Maks}(T)
+\tag{2.2}\label{eq:st}
+\end{equation}
 
 Keterangan:
 
@@ -264,9 +266,10 @@ Tabel~\ref{tab:kt}.
 Rata-rata luas serangan puso pada masing-masing kecamatan dihitung
 menggunakan persamaan berikut:
 
-\(p_{j} = \ \frac{1}{m}\sum_{i = 1}^{m}P_{ij}\)..........................................
-
-2. 3
+\begin{equation}
+p_{j} = \frac{1}{m}\sum_{i=1}^{m} P_{ij}
+\tag{2.3}\label{eq:pj}
+\end{equation}
 
 Keterangan:
 
@@ -286,9 +289,10 @@ k = jumlah kecamatan yang dianalisis.
 Selang klasifikasi rata-rata luas serangan puso ditentukan menggunakan
 metode \emph{equal range} menggunakan persamaan:
 
-\(S_{p}\  = \frac{1}{3}Maks(P)\)......................................................
-
-2. 4
+\begin{equation}
+S_{p} = \frac{1}{3}\text{Maks}(P)
+\tag{2.4}\label{eq:sp}
+\end{equation}
 
 Keterangan:
 
@@ -327,9 +331,10 @@ Rasio puso menunjukkan proporsi luas puso terhadap luas serangan pada
 masing-masing kecamatan. Nilai rasio puso dihitung menggunakan persamaan
 berikut:
 
-\({Rp}_{j}\  = \frac{p_{j}}{t_{j}}\)..................................................
-
-2. 5
+\begin{equation}
+Rp_{j} = \frac{p_{j}}{t_{j}}
+\tag{2.5}\label{eq:rp}
+\end{equation}
 
 Keterangan:
 
@@ -348,9 +353,10 @@ luas serangan.
 Selang klasifikasi rasio puso ditentukan menggunakan metode \emph{equal
 range} dengan persamaan:
 
-\(SRp\  = \frac{1}{3}Maks(Rp)\)..........................................
-
-2. 6
+\begin{equation}
+SRp = \frac{1}{3}\text{Maks}(Rp)
+\tag{2.6}\label{eq:srp}
+\end{equation}
 
 Keterangan:
 
@@ -365,8 +371,100 @@ Berdasarkan nilai interval tersebut, klasifikasi rasio puso dibagi
 menjadi empat kelas, yaitu tidak ada serangan, rendah, menengah, dan
 tinggi sebagaimana disajikan pada Tabel~\ref{tab:krp}.
 
-Tabel 2. 3 Klasifikasi
-Rasio Puso (KRp)
+\begin{table}[H]
+\centering
+\small
+\setstretch{1.0}
+\caption{Klasifikasi Rasio Puso (KRp)}
+\label{tab:krp}
+\begin{tabularx}{\textwidth}{@{} c c >{\RaggedRight\arraybackslash}X @{}}
+\toprule
+\textbf{Kelas KRp\textsubscript{j}} & \textbf{Kisaran Nilai Rp\textsubscript{j}} & \textbf{Kriteria} \\
+\midrule
+0 & 0 & Tidak terdapat kejadian puso \\
+1 & 0 < Rp\textsubscript{j} $\le$ SRp & Rasio puso rendah \\
+2 & SRp < Rp\textsubscript{j} $\le$ 2SRp & Rasio puso menengah \\
+3 & 2SRp < Rp\textsubscript{j} $\le$ 3SRp & Rasio puso tinggi \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Frekuensi Serangan (F)}\label{frekuensi-serangan-f}
+
+Frekuensi serangan menunjukkan jumlah musim tanam yang mengalami serangan pada suatu kecamatan selama periode pengamatan. Frekuensi serangan dihitung berdasarkan jumlah musim tanam yang memiliki nilai luas serangan lebih besar dari nol menggunakan Persamaan~\eqref{eq:fj}:
+
+\begin{equation}
+F_{j} = \sum_{i=1}^{m} I(T_{ij} > 0)
+\tag{2.7}\label{eq:fj}
+\end{equation}
+
+\noindent Keterangan: \\
+$F_j$ = frekuensi serangan pada kecamatan ke-$j$. \\
+$m$ = jumlah musim tanam yang dianalisis. \\
+$T_{ij}$ = luas terkena pada kecamatan ke-$j$ pada musim tanam ke-$i$. \\
+$I(T_{ij} > 0)$ = fungsi indikator yang bernilai 1 apabila $T_{ij} > 0$ dan bernilai 0 apabila $T_{ij} = 0$.
+
+Selang klasifikasi frekuensi serangan ditentukan menggunakan metode \emph{equal range} dengan Persamaan~\eqref{eq:sf}:
+
+\begin{equation}
+S_{F} = \frac{1}{3}\text{Maks}(F)
+\tag{2.8}\label{eq:sf}
+\end{equation}
+
+\noindent Keterangan: \\
+$S_F$ = interval kelas frekuensi serangan. \\
+$\text{Maks}(F)$ = nilai frekuensi serangan tertinggi dari seluruh kecamatan yang dianalisis. \\
+Nilai 3 = jumlah kelas aktif, yaitu rendah, menengah, dan tinggi.
+
+Berdasarkan nilai interval tersebut, klasifikasi frekuensi serangan dibagi menjadi empat kelas, yaitu tidak ada serangan, rendah, menengah, dan tinggi sebagaimana disajikan pada Tabel~\ref{tab:kf}.
+
+\begin{table}[H]
+\centering
+\small
+\setstretch{1.0}
+\caption{Klasifikasi Frekuensi Serangan (KF)}
+\label{tab:kf}
+\begin{tabularx}{\textwidth}{@{} c c >{\RaggedRight\arraybackslash}X @{}}
+\toprule
+\textbf{Kelas KF\textsubscript{j}} & \textbf{Kisaran Nilai F\textsubscript{j}} & \textbf{Kriteria} \\
+\midrule
+0 & 0 & Tidak pernah mengalami serangan \\
+1 & 0 < F\textsubscript{j} $\le$ S\textsubscript{F} & Frekuensi serangan rendah \\
+2 & S\textsubscript{F} < F\textsubscript{j} $\le$ 2S\textsubscript{F} & Frekuensi serangan menengah \\
+3 & 2S\textsubscript{F} < F\textsubscript{j} $\le$ 3S\textsubscript{F} & Frekuensi serangan tinggi \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Penentuan Kategori Daerah Serangan (Status Endemis)}\label{penentuan-kategori-daerah-serangan}
+
+Tahap akhir penentuan status endemis dilakukan dengan menggabungkan keempat kelas indikator, yaitu kelas rata-rata luas serangan terkena ($Kt$), kelas rata-rata luas serangan puso ($Kp$), kelas rasio puso ($KRp$), dan kelas frekuensi serangan ($KF$). Nilai gabungan dihitung menggunakan Persamaan~\eqref{eq:ktprpf}:
+
+\begin{equation}
+KtpRpF_{j} = Kt_{j} + Kp_{j} + KRp_{j} + KF_{j}
+\tag{2.9}\label{eq:ktprpf}
+\end{equation}
+
+\noindent Keterangan: \\
+$Kt_j$ = kelas rata-rata luas serangan terkena pada kecamatan ke-$j$. \\
+$Kp_j$ = kelas rata-rata luas serangan puso pada kecamatan ke-$j$. \\
+$KRp_j$ = kelas rasio puso pada kecamatan ke-$j$. \\
+$KF_j$ = kelas frekuensi serangan pada kecamatan ke-$j$. \\
+$j = 1, 2, 3, \dots, k$; dan $k$ = jumlah kecamatan yang dianalisis.
+
+Nilai $KtpRpF_j$ memiliki rentang antara 0 sampai dengan 12 karena masing-masing indikator memiliki nilai kelas maksimum sebesar 3. Selang klasifikasi kategori daerah serangan ditentukan menggunakan metode \emph{equal range} pada Persamaan~\eqref{eq:sktprpf}:
+
+\begin{equation}
+S_{KtpRpF} = \frac{1}{3} \cdot 12
+\tag{2.10}\label{eq:sktprpf}
+\end{equation}
+
+\noindent Keterangan: \\
+$S_{KtpRpF}$ = interval kelas kategori daerah serangan. \\
+Nilai 12 = nilai maksimal tertinggi dari seluruh kecamatan yang dianalisis. \\
+Nilai 3 = jumlah kategori daerah serangan, yaitu potensial, sporadis, dan endemis.
+
+Berdasarkan nilai interval tersebut, klasifikasi status endemis dibagi menjadi empat kelas, yaitu aman, potensial, sporadis, dan endemis sebagaimana disajikan pada Tabel~\ref{tab:status_endemis}.
 
 \begin{table}[H]
 \centering
@@ -423,7 +521,7 @@ interaktif.
 
 \emph{Equal Interval Classification} atau klasifikasi kisaran sama merupakan metode yang membagi rentang nilai ke dalam beberapa kelas dengan lebar selang yang sama \citep{Esri2024}. Pada penelitian ini, metode tersebut diterapkan dalam dua konteks yang berbeda:
 \begin{enumerate}[label=\alph*.]
-    \item \textbf{Penentuan Status Endemis (Metode LPHP):} Panjang selang dihitung berdasarkan nilai maksimum teoritis setiap indikator ($, $, $, dan $) sesuai Petunjuk Teknis LPHP \citep{DirektoratPerlindunganTanamanPangan2017}, sebagaimana ditunjukkan pada Persamaan 2.5, sehingga kelas tidak dipengaruhi distribusi data aktual di lapangan; dan
+    \item \textbf{Penentuan Status Endemis (Metode LPHP):} Panjang selang dihitung berdasarkan nilai maksimum setiap indikator ($t_j$, $p_j$, $Rp_j$, dan $F_j$) sesuai Petunjuk Teknis LPHP \citep{DirektoratPerlindunganTanamanPangan2017}, sebagaimana ditunjukkan pada Persamaan~\eqref{eq:st}, \eqref{eq:sp}, \eqref{eq:srp}, dan \eqref{eq:sf}, sehingga kelas tidak dipengaruhi sebaran distribusi acak; dan
     \item \textbf{Klasifikasi Peta Risiko Prediksi (GIS):} Lebar selang dihitung berdasarkan selisih nilai maksimum dan minimum data prediksi dibagi jumlah kelas yang ditentukan \citep{Schlosser2024}, seperti ditunjukkan pada Persamaan~\eqref{eq:equal_interval}.
 \end{enumerate}
 
@@ -498,24 +596,21 @@ menjadi landasan pada proses penelitian ini.
 \midrule
 \endfirsthead
 
-\multicolumn{6}{@{}l}{\small\textit{Lanjutan Tabel \ref{tab:sota} Pemetaan Sintesis Riset Terdahulu (\emph{State of the Art})}} \\[4pt]
 \toprule
 \textbf{No.} & \textbf{Penulis} & \textbf{Judul / Tahun} & \textbf{Metode} & \textbf{Hasil} & \textbf{Keterbatasan / Pembeda} \\
 \midrule
 \endhead
 
-\midrule
-\multicolumn{6}{r}{\footnotesize\textit{Bersambung ke halaman berikutnya}} \\
 \bottomrule
 \endfoot
 
 \bottomrule
 \endlastfoot
 
-1 & \citet{Anugraha2026} & Model Prediksi Produktivitas Padi Menggunakan XGBoost dan \emph{Random Forest} (2026) & XGBoost, \emph{Random Forest} & Metode ansambel unggul pada data pertanian kompleks dan nonlinier. & Belum mengintegrasikan prediksi dengan GIS dan belum memiliki klasifikasi status endemis. \\ \midrule
-2 & \citet{Yasin2025} & \emph{Multivariate Forecasting of Paddy Production: A Comparative Study of Machine Learning Models} (2025) & \emph{Random Forest}, XGBoost, SVR, \emph{Linear Regression} & \emph{Random Forest} dan XGBoost unggul dibanding SVR pada data multivariat ($R^2$ hingga 0,997). & Masih memakai data produksi agregat, belum menganalisis spasial per kecamatan dan OPT. \\ \midrule
-3 & \citet{Manurung2025} & Prediksi Produksi Tanaman Padi di Indonesia dengan Algoritma \emph{Random Forest} Regressor (2025) & \emph{Random Forest} Regressor & Menghasilkan MSE 0,0004 dan $R^2$ 0,9918 pada data pertanian nasional. & Berfokus pada produksi padi, belum mencakup prediksi serangan OPT maupun status endemis. \\ \midrule
-4 & \citet{Wulandari2022} & Prediksi Luas Sebaran Hama Wereng dengan RNN \emph{Time Series} (2022) & RNN & Memprediksi sebaran hama wereng dengan RMSE 10,05 dan MAPE 16,64\%. & Terbatas pada satu jenis OPT (wereng) tanpa status endemis atau visualisasi GIS. \\ \midrule
+1 & \citet{Anugraha2026} & Model Prediksi Produktivitas Padi Menggunakan XGBoost dan \emph{Random Forest} (2026) & XGBoost, \emph{Random Forest} & Metode ansambel unggul pada data pertanian kompleks dan nonlinier. & Belum mengintegrasikan prediksi dengan GIS dan belum memiliki klasifikasi status endemis. \\ \addlinespace[4pt]
+2 & \citet{Yasin2025} & \emph{Multivariate Forecasting of Paddy Production: A Comparative Study of Machine Learning Models} (2025) & \emph{Random Forest}, XGBoost, SVR, \emph{Linear Regression} & \emph{Random Forest} dan XGBoost unggul dibanding SVR pada data multivariat ($R^2$ hingga 0,997). & Masih memakai data produksi agregat, belum menganalisis spasial per kecamatan dan OPT. \\ \addlinespace[4pt]
+3 & \citet{Manurung2025} & Prediksi Produksi Tanaman Padi di Indonesia dengan Algoritma \emph{Random Forest} Regressor (2025) & \emph{Random Forest} Regressor & Menghasilkan MSE 0,0004 dan $R^2$ 0,9918 pada data pertanian nasional. & Berfokus pada produksi padi, belum mencakup prediksi serangan OPT maupun status endemis. \\ \addlinespace[4pt]
+4 & \citet{Wulandari2022} & Prediksi Luas Sebaran Hama Wereng dengan RNN \emph{Time Series} (2022) & RNN & Memprediksi sebaran hama wereng dengan RMSE 10,05 dan MAPE 16,64\%. & Terbatas pada satu jenis OPT (wereng) tanpa status endemis atau visualisasi GIS. \\ \addlinespace[4pt]
 5 & \citet{Negara2022} & Prediksi Sebaran Hama Padi dengan Metode LSTM pada Pertanian Padi di Buleleng (2022) & LSTM & Menghasilkan galat rendah karena efektif menangkap pola temporal. & Terbatas pada analisis temporal, belum mengintegrasikan analisis spasial multi-OPT. \\
 \end{xltabular}
 \setstretch{1.5}

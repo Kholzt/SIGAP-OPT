@@ -1,42 +1,21 @@
-%==================================================================
-% Ini adalah bab 5
-% Silahkan edit sesuai kebutuhan, baik menambah atau mengurangi \section, \subsection
-%==================================================================
+\chapter[PENUTUP]{\\ PENUTUP}
 
-\chapter[KESIMPULAN DAN SARAN]{\\ KESIMPULAN DAN SARAN}
+\section{Kesimpulan}\label{kesimpulan}
 
-\section{Kesimpulan}
-Bagian kesimpulan menyajikan ringkasan dari temuan dan hasil yang diperoleh selama pelaksanaan proyek. Kesimpulan ini menjawab tujuan proyek dan masalah yang telah diidentifikasi di awal laporan, serta mengonfirmasi pencapaian yang telah diraih berdasarkan hasil implementasi dan pengujian. Kesimpulan harus ditarik secara objektif, didasarkan pada data dan hasil yang telah diperoleh, serta tidak memasukkan opini atau asumsi yang tidak didukung oleh hasil pengujian.
+Berdasarkan hasil implementasi, eksperimen, dan pengujian sistem prediksi serta pemetaan luas serangan dan status endemis Organisme Pengganggu Tanaman (OPT) padi di Kabupaten Bondowoso periode 2016--2025, dapat ditarik kesimpulan sebagai berikut:
 
-Kesimpulan harus dibuat dengan singkat dan jelas, mencakup poin-poin utama yang berhasil dicapai dalam proyek, seperti:
-\begin{packed_item}
-    \item Capaian utama yang menunjukkan bahwa proyek berhasil memenuhi spesifikasi yang ditetapkan
-    \item Efektivitas sistem dalam menjalankan fungsinya berdasarkan hasil pengujian
-    \item Kesesuaian hasil proyek dengan teori dan standar yang telah diuraikan sebelumnya
-\end{packed_item}
+\begin{enumerate}[label=\alph*.]
+\item Sistem prediksi luas serangan OPT padi untuk horizon enam bulan ke depan berbasis \emph{Random Forest} (\emph{recursive forecasting} dengan \emph{Climatology Engine}) dan layanan API FastAPI berhasil dibangun di atas 15.708 baris data fitur hasil \emph{in-memory zero-filling} pada 22 kecamatan dan 6 OPT prioritas. [Menunggu integrasi ringkasan visualisasi Web GIS Laravel + Leaflet.js.]
+\item [Menunggu hasil akhir perhitungan dan pemetaan status endemis LPHP per kecamatan dan jenis OPT pada Bab 4.]
+\item Evaluasi model \emph{Random Forest} terpilih (\texttt{n\_estimators=200}, \texttt{max\_depth=6}, \texttt{min\_samples\_leaf=15}, dan \texttt{max\_features='sqrt'}) pada data uji 2024--2025 menghasilkan nilai MAE sebesar 0,3228 hektar, RMSE sebesar 0,5825 hektar, dan $R^2$ sebesar 0,1400, dengan penambahan variabel curah hujan dan hari hujan terbukti menurunkan RMSE dari 0,5878 menjadi 0,5825 hektar.
+\end{enumerate}
 
-Selain itu, kesimpulan juga membahas keterkaitan dengan hasil-hasil penelitian atau proyek serupa yang telah dilakukan sebelumnya, untuk menunjukkan kontribusi dan relevansi dari proyek ini dalam konteks yang lebih luas. Bagian ini juga bisa mencakup hal-hal baru yang ditemukan selama proyek yang dapat memberikan kontribusi positif dalam pengembangan teknologi atau aplikasi di masa mendatang.
+\section{Saran}\label{saran}
 
-Secara keseluruhan, kesimpulan harus memberikan gambaran yang menyeluruh mengenai efektivitas, pencapaian, dan kontribusi proyek terhadap bidang yang diteliti, sekaligus merangkum seluruh hasil dengan ringkas namun komprehensif.
+Berdasarkan temuan teknis dan keterbatasan yang teridentifikasi selama penelitian, saran untuk pengembangan sistem selanjutnya adalah sebagai berikut:
 
-\section{Saran}
-Bagian saran menyajikan rekomendasi untuk pengembangan lebih lanjut yang dapat dilakukan berdasarkan temuan dan hasil yang diperoleh dalam proyek ini. Saran diberikan untuk membantu pembaca memahami langkah-langkah tambahan atau perbaikan yang dapat dilakukan untuk menyempurnakan proyek ini atau untuk membuka peluang penelitian atau pengembangan lebih lanjut.
-
-Saran yang diberikan sebaiknya mencakup hal-hal berikut:
-\begin{packed_item}
-    \item Pengembangan lanjutan pada sistem atau perangkat, seperti peningkatan teknologi atau penambahan fitur yang belum sempat diimplementasikan dalam proyek ini.
-    \item Pengujian lebih lanjut di berbagai kondisi atau lingkungan yang berbeda, untuk memastikan sistem mampu beradaptasi dalam berbagai situasi dan meningkatkan keandalannya.
-    \item Penelitian tambahan untuk menggali aspek-aspek yang belum sepenuhnya terjawab dalam proyek ini atau untuk memvalidasi hasil yang telah diperoleh.
-    \item Pengembangan aplikasi sistem yang lebih luas di bidang lain yang relevan, agar hasil proyek ini dapat memberikan manfaat yang lebih besar di luar bidang awal yang menjadi fokus.
-\end{packed_item}
-
-Selain itu, saran juga dapat mencakup rekomendasi untuk mengatasi keterbatasan yang ditemui selama proyek, seperti:
-\begin{packed_item}
-    \item Penyempurnaan metode atau pendekatan yang digunakan, jika ditemukan kelemahan dalam tahap implementasi atau pengujian
-    \item Peningkatan perangkat keras atau perangkat lunak untuk meningkatkan performa sistem secara keseluruhan
-    \item Pemanfaatan teknologi atau metode baru yang relevan untuk memperbaiki atau menambah kapabilitas sistem
-\end{packed_item}
-
-Saran harus dibahas dalam konteks tujuan proyek dan masalah yang diidentifikasi, serta didasarkan pada hasil yang diperoleh. Rekomendasi juga perlu realistis dan dapat diimplementasikan dalam kondisi praktis, agar memberikan panduan yang bermanfaat bagi pengembangan lebih lanjut atau implementasi yang lebih luas.
-
-Secara keseluruhan, saran ini bertujuan untuk memberikan arah bagi pengembangan proyek atau penelitian selanjutnya, sekaligus menunjukkan bagaimana hasil dari proyek ini dapat dioptimalkan dan memberikan kontribusi yang lebih besar dalam bidang yang terkait.
+\begin{enumerate}[label=\alph*.]
+\item Memperkaya variabel prediktor dengan data mikroklimat harian atau dasarian (seperti suhu udara dan kelembapan relatif), data luas serta fase tanam padi, dan riwayat aplikasi pengendalian lapangan agar model mampu menangkap pola serangan secara lebih detail dibandingkan data bulanan saat ini, serta mempertimbangkan skema pemodelan dua tahap (\emph{Two-Stage Hurdle}) untuk menangani tingginya proporsi data bernilai nol.
+\item Memperbarui basis data klimatologi dan melatih ulang model secara berkala menggunakan data serangan terbaru untuk menjaga akurasi terhadap perubahan pola iklim maupun pergeseran intensitas serangan antar tahun.
+\item [Menunggu tambahan saran praktis berdasarkan hasil evaluasi \emph{User Acceptance Testing} (UAT) bersama petugas Dinas Pertanian Kabupaten Bondowoso.]
+\end{enumerate}
